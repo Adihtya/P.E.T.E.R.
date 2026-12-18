@@ -65,3 +65,9 @@ The Python coordinator shares a TurnToken through capture, conversion and option
 ## M3G integration check
 
 The two-second 48 kHz synthetic fixture sends a 1 kHz sine through the same Clip.append conversion and final-buffer trimming used by the microphone. The benchmark passes its output to prepare_audio and the offline renderer. It bypasses device capture, permission prompts and audible output. The original one-second 8 kHz fixture remains a capture-only boundary test.
+
+## M4A recognition boundary
+
+AudioUtterance → bounded 16 kHz mono PCM16 → in-memory WAV → local recognizer stdin → Transcript. Keep text untrusted and separate from terminal controls and execution. Default CLI remains text-only. Missing runtime, invalid weights or inference failure must surface without recording or online fallback. Skip digital silence. Do not infer language or confidence from an unscored string.
+
+Evaluate English, Hindi and mixed speech separately. Record normalized word edits and exact matches per group, latency including startup and process memory. Report transliteration mismatches explicitly. Synthetic smoke tests cannot establish owner accuracy. Live evaluation needs separate consent.

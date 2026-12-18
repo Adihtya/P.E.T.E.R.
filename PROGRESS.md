@@ -79,3 +79,7 @@ Seven focused control tests passed in 0.006 s. Full native-enabled discovery pas
 Three focused tests and all 60 native-enabled tests passed (full run 2.679 s). One offline benchmark measured fixture generation 572.7 ms, conversion 85.5 ms and rendering 462.9 ms. Peak was 0.02008. Native stages include helper builds.
 
 One authorized two-second live capture and replay completed. Mono 48 kHz input yielded 192,000 bytes. Conversion produced 100 frames totaling 64,000 bytes at 16 kHz. Both contained nonzero PCM. Stage times were 2.592 s capture, 0.105 s conversion and 2.476 s playback including helper startup. No audio was saved or uploaded. This verifies M3C fixed capture and M3E playback completion. Audibility, live Enter-to-stop, physical cancellation latency and microphone indicator cleanup were not verified. No further live access authorized.
+
+## M4A · Recognition design
+
+Compared native CLI, Python and training options. Found whisper.cpp 1.9.6 installed and verified candidate metadata only. See DECISIONS.md.
