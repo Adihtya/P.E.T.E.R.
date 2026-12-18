@@ -75,3 +75,7 @@ Evaluate English, Hindi and mixed speech separately. Record normalized word edit
 ## M4H language hint
 
 The optional devanagari flag supplies a fixed bilingual example to whisper-cli as initial context. It does not force a script or rewrite output. The default passes no prompt. Keep all transcripts outside the action path. The comparison uses local synthetic clips and excludes synthesis and model integrity checks from per-phrase timing.
+
+## M4I model selection
+
+The transcription CLI passes an allowlisted model name through listen_once to LocalRecognizer. Preflight validates the selected local file before capture. Missing or corrupt weights fail without downloading or switching models. Both backends share the CPU command, WAV pipe and cancellation behavior. The comparison runs each model in its own Python worker so child peak memory excludes the other model and voice synthesis.

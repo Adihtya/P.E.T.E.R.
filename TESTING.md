@@ -73,3 +73,9 @@ With approved private weights and installed Samantha and Lekha voices, run `PETE
 ## M4H prompt comparison
 
 Run `python3 -B -m peter.asr_compare` with the same weights, voice and macOS access as M4G. No live audio is needed. The original Hindi and Hinglish cases select one setting per group by total word edits, then exact matches, then median latency. The selected setting and original baseline receive the same five fresh clips per group. Repeated experiments on these clips are regression checks. Future tuning needs new held-out data.
+
+## M4I model comparison
+
+Verify each model using `python3 -B -m peter.asr_model --model base` and `python3 -B -m peter.asr_model --model small`. For all tests use `PETER_TEST_SMALL=1 PETER_TEST_ASR=1 PETER_TEST_SWIFT=1 PETER_TEST_RENDER=1 python3 -B -m unittest discover -s tests -q` with native macOS audio access. This uses synthetic audio only.
+
+Run `python3 -B -m peter.asr_models_eval` in a quiet system workload. The first 15 references repeat M4G. The next 15 were new for M4I. Each pair shares one clip and uses the M4G language hint. Exact match and pooled word error rate ignore case and punctuation. Keep prompts disabled to isolate the model difference. Compare medians within groups. Run fresh speakers and new phrases before generalizing.

@@ -35,3 +35,12 @@ class ModelTests(TestCase):
     def test_verified(self):
         self.model.write_bytes(b"test")
         self.assertEqual(asr_model.preflight(), ("cli", self.model))
+
+    def test_small_never_falls_back_to_base(self):
+        self.model.write_bytes(b"test")
+        with self.assertRaisesRegex(AdapterError, "ggml-small.bin"):
+            asr_model.preflight("small")
+
+    def test_unlisted_model_rejected(self):
+        with self.assertRaises(ValueError):
+            asr_model.preflight("../other")

@@ -46,3 +46,9 @@ class RecognitionTests(TestCase):
         self.run.side_effect = OSError("private")
         with self.assertRaisesRegex(AdapterError, "^Offline recognition failed.$"):
             self.recognizer.transcribe(self.audio)
+
+    def test_corrupt_utf8_is_never_returned_as_text(self):
+        self.run.return_value = b"open \xeb calendar"
+        with self.assertRaises(AdapterError) as caught:
+            self.recognizer.transcribe(self.audio)
+        self.assertIsInstance(caught.exception.__cause__, UnicodeDecodeError)

@@ -60,3 +60,7 @@ With verified Base weights, run `python3 -B -m peter.transcribe --language en --
 [Multilingual evaluation](docs/evaluation/M4G.md) found frequent script and meaning errors in Hindi and Hinglish. The English sample is small. Treat every transcript as unverified.
 
 For experimental Hindi input, add `--language hi --devanagari` to the transcription command. [M4H results](docs/evaluation/M4H.md) show fewer Hindi word errors but worse held-out Hinglish results. No default changed. The hint can introduce words that were never spoken.
+
+## Compare local recognition models
+
+Base remains the default. To check the optional Small weights without recording, run `python3 -B -m peter.asr_model --model small`. For an explicit trial, run `python3 -B -m peter.transcribe --model small --language hi --limit 5` and press Enter only when ready. See [paired synthetic results](docs/evaluation/M4I.md). Neither profile authorizes commands.

@@ -12,3 +12,9 @@ class InferenceTests(TestCase):
         audio = synthesize("Hello Peter, open the calendar.", "Samantha")
         result = LocalRecognizer("en").transcribe(audio)
         self.assertIn("calendar", result.text.casefold())
+
+    @skipUnless(os.getenv("PETER_TEST_SMALL") == "1", "requires verified multilingual Small")
+    def test_small_english(self):
+        audio = synthesize("Hello Peter, open the calendar.", "Samantha")
+        result = LocalRecognizer("en", model="small").transcribe(audio)
+        self.assertIn("calendar", result.text.casefold())

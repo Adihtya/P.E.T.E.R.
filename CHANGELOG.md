@@ -14,3 +14,4 @@
 - M3G added a synthetic native pipeline benchmark and regression checks for silent and truncated output.
 - M4 added optional CPU-only local transcription, verified Base weights, synthetic language scoring and an explicit microphone command. Hindi and Hinglish remain experimental.
 - M4H added optional Devanagari context and paired Hindi and Hinglish evaluation with held-out cases.
+- M4I added checksum-verified optional multilingual Small and a paired CPU comparison. Base remains the default.

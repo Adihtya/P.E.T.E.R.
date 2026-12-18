@@ -1,5 +1,5 @@
-# Handover · M4H complete
+# Handover · M4I complete
 
-Read AGENTS.md and SECURITY.md. The verified model is multilingual Whisper Base. M4H added an optional --devanagari hint. See docs/evaluation/M4H.md and TESTING.md. Neither Hindi nor Hinglish is reliable for commands. The normal terminal remains text-only.
+Read AGENTS.md and SECURITY.md. Base and Small are verified under private/models. See docs/evaluation/M4I.md and TESTING.md. Base remains the default. Small is optional for reviewed transcription. Neither is reliable enough for unattended commands. The normal CLI stays text-only. No live consent remains.
 
-Next recognition experiment would compare multilingual Small with Base. Obtain approval before new weights, microphone access or training. M5 custom voice planning can proceed independently. Keep NED separate and verify every phase push.
+Next is M5 custom voice feasibility and licensing review. Keep samples private. Obtain approval before new weights, recording or training. Keep NED separate and verify each phase push.

@@ -43,3 +43,28 @@ class ComparisonTests(TestCase):
         command = run.call_args.args[0]
         self.assertEqual(command[command.index("--prompt")+1], SCRIPT_PROMPT)
         self.assertEqual(command[command.index("-l")+1], "auto")
+
+    def test_model_comparison_uses_new_references(self):
+        from peter.asr_models_eval import FRESH
+        prior = {tuple(words(p)) for _, _, seq in CASES.values() for p in seq}
+        prior.update(tuple(words(p)) for seq in HELD_OUT.values() for p in seq)
+        fresh = [tuple(words(p)) for seq in FRESH.values() for p in seq]
+        self.assertEqual(set(FRESH), set(CASES))
+        self.assertEqual(len(set(fresh)), 15)
+        self.assertTrue(prior.isdisjoint(fresh))
+
+    @patch("peter.asr_models_eval.backend")
+    def test_invalid_utf8_counts_as_full_deletion(self, backend):
+        from peter.asr_models_eval import measure
+        from peter.errors import AdapterError
+
+        error = AdapterError("failed")
+        error.__cause__ = UnicodeDecodeError("utf-8", b"\xeb ", 0, 1, "invalid continuation")
+        backend.return_value.transcribe.side_effect = error
+        audio = AudioUtterance((AudioFrame(b"ab"),))
+        row, _ = measure("base", "hi", "दिन बताओ", audio)
+        self.assertEqual((row.edits, row.words), (2, 2))
+        self.assertIn("no usable text", row.text)
+        backend.return_value.transcribe.side_effect = AdapterError("runtime missing")
+        with self.assertRaises(AdapterError):
+            measure("base", "hi", "दिन बताओ", audio)

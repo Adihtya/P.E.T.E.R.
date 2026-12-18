@@ -28,13 +28,13 @@ SCRIPT_PROMPT = "नमस्कार। हम हिंदी में ब�
 
 class LocalRecognizer:
     def __init__(self, language: str = "auto", token: TurnToken | None = None,
-                 *, devanagari: bool = False):
+                 *, devanagari: bool = False, model: str = "base"):
         if language not in ("auto", "en", "hi"):
             raise ValueError("Select auto, en or hi")
         self.devanagari = devanagari
         self.language = language
         self.token = token or TurnToken()
-        self.executable, self.model = preflight()
+        self.executable, self.model = preflight(model)
 
     def transcribe(self, audio: AudioUtterance) -> Transcript:
         self.token.checkpoint()

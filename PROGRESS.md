@@ -111,3 +111,7 @@ Added separate one-turn transcription with explicit consent, preflight before ca
 ## 2026-12-19 · M4H
 
 Compared four decoding settings across ten development phrases, then two settings across ten fresh phrases. All 60 synthetic trials used Lekha and the same verified multilingual Base model. [Full results](docs/evaluation/M4H.md). Hindi held-out WER fell from 104% to 64%. Hinglish WER rose from 100% to 109.5%. Neither setting exactly matched any fresh phrase. The prompted Hinglish output for “नया project शुरू करें” contained only “रहे हैं।” which also appears in the hint. The experiment cannot establish causation. Kept the hint opt-in. No microphone or new model.
+
+## 2026-12-19 · M4I
+
+Verified both local checksums. [Paired comparison](docs/evaluation/M4I.md) covers 30 synthetic clips and 60 completed trials. An initial run stopped on invalid UTF-8. Added strict decoding regression tests and reran the entire comparison counting unusable output as a full deletion. Base returned no usable text on one fresh Hindi clip. On fresh English, both wrote 7 for seven. Small reduced Hindi WER from 104.3% to 34.8% and Hinglish from 82.6% to 52.2%. Small matched just one fresh Hindi and zero fresh Hinglish phrases. Keep Base default. All 88 tests passed in 13.090 s with both models and native checks enabled. No microphone use.
