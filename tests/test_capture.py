@@ -14,7 +14,7 @@ from peter.errors import AdapterError, OperationCancelled
 
 
 class CaptureTests(TestCase):
-    @patch("peter.capture.subprocess.Popen")
+    @patch("peter.audio_process.subprocess.Popen")
     def test_preflight(self, spawn):
         with self.assertRaises(AdapterError):
             capture(1, consent=False)
@@ -35,11 +35,11 @@ class CaptureTests(TestCase):
                 _decode(packet, 2)
 
     def test_denial_and_device_failure(self):
-        for code, reason in [(3, "access"), (4, "audio input")]:
+        for code, reason in [(3, "access"), (4, "audio device")]:
             with self.assertRaisesRegex(AdapterError, reason):
                 _run([sys.executable, "-c", f"exit({code})"], 5, TurnToken())
 
-    @patch("peter.capture.subprocess.Popen")
+    @patch("peter.audio_process.subprocess.Popen")
     def test_cancellation_kills_helper(self, spawn):
         token = TurnToken()
         child = spawn.return_value.__enter__.return_value

@@ -47,3 +47,7 @@ for seconds in (1, 30):
     print(seconds, perf_counter() - start, len(frames), sum(len(f.samples) for f in frames))
 PY
 ```
+
+## M3E playback
+
+Run `PETER_TEST_RENDER=1 PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -q` with macOS audio engine access. All automated audio is synthetic and offline. Restricted sandboxes may prevent player initialization. Omit PETER_TEST_RENDER to skip that check. Audible testing is separate and requires consent. Completion cannot verify physical audibility.

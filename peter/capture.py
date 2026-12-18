@@ -1,11 +1,10 @@
 """Explicit, one-shot native-rate capture. No audio files or automatic retries."""
 import argparse
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
-from time import monotonic
 
+from .audio_process import _run
 from .cancellation import TurnToken
 from .config import AssistantConfig
 from .contracts import AudioFrame
@@ -17,31 +16,6 @@ def _decode(data: bytes, seconds: int) -> AudioFrame:
     if not 1 <= rate <= 192000 or len(data) != 4 + rate * seconds * 2:
         raise AdapterError("Incomplete or invalid microphone data.")
     return AudioFrame(data[4:], sample_rate=rate)
-
-
-def _run(command: list[str], timeout: float, token: TurnToken) -> bytes:
-    token.checkpoint()
-    deadline = monotonic() + timeout
-    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as child:
-        try:
-            while True:
-                token.checkpoint()
-                if monotonic() >= deadline:
-                    raise AdapterError("Audio helper timed out.")
-                try:
-                    data, _ = child.communicate(timeout=0.05)
-                    break
-                except subprocess.TimeoutExpired:
-                    continue
-        finally:
-            if child.poll() is None:
-                child.kill()
-        token.checkpoint()
-        if child.returncode == 3:
-            raise AdapterError("Microphone access unavailable. Check macOS privacy settings.")
-        if child.returncode:
-            raise AdapterError("Audio helper failed. Check Swift tools and audio input.")
-        return data
 
 
 def capture(seconds: int, *, consent: bool, token: TurnToken | None = None,

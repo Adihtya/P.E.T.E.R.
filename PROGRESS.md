@@ -65,3 +65,7 @@ Six focused tests passed in 0.643 s and all 37 passed in 1.154 s with native che
 ## 2026-12-19 · M3D
 
 Seven focused tests passed in 0.042 s. All 44 tests passed in 0.836 s with native checks enabled. Synthetic 48 kHz conversion took 37 ms for one second and 1.191 s for 30 seconds (1,500 frames, 960,000 bytes), single observations after tone tests. Interior RMS for 1 and 12 kHz test tones was 8,485 and 0 PCM units respectively. These are synthetic measurements. M3C live consent remains pending.
+
+## 2026-12-19 · M3E
+
+All 50 tests passed in 2.323 s including native offline rendering. The 440 Hz diagnostic produced 4,000 samples at 16 kHz with peak 0.01999. One approved live tone completed with exit 0 in 0.842 s including compilation and 250 ms playback. Audibility and physical stop latency were not measured. No microphone use. Next is M3F push-to-talk.

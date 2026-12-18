@@ -49,3 +49,9 @@ The limit counts captured samples. A stalled tap has one extra second of wall-cl
 prepare_audio accepts a complete mono clip at 16, 32, 44.1, 48, 88.2 or 96 kHz. It checks duration before conversion. At 16 kHz it preserves the bytes. For higher rates it evaluates a Blackman-windowed sinc filter with a 7.4 kHz cutoff at the output sample positions. Integer division tracks fractional positions without cumulative drift. Cached coefficients depend only on rate and phase. Boundary samples repeat outside the clip.
 
 Output length rounds up to a whole sample. Framing preserves the final short block. Cancellation is checked every 320 converted samples and before return. This is whole-clip processing. Independently converting adjacent chunks would introduce artificial boundaries. Future streaming needs persistent filter history and phase.
+
+## M3E playback
+
+play(utterance, token) accepts up to 30 seconds of mono PCM16 at 8–192 kHz. The Python adapter compiles a temporary Swift helper, joins frames in order and sends audio through stdin. The player converts to float and uses AVAudioEngine's mixer at the source format. Live mode waits for dataPlayedBack. Offline mode manually renders into memory. Both modes require macOS audio components.
+
+Capture and playback share audio_process._run. It polls cancellation during compilation and I/O, terminates the helper on timeout or cancellation and discards raw error output. Whole-clip buffering and compilation add latency. Future push-to-talk integration must pass the active cancellation token. No audio adapter runs automatically.

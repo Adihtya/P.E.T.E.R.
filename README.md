@@ -34,3 +34,7 @@ Only when ready to record, run `python3 -B -m peter.capture --record 2`. This ex
 ## Prepare a captured block
 
 Call `peter.resample.prepare_audio(frame)` to convert a mono PCM16 AudioFrame to a 16 kHz AudioUtterance in memory. The default block duration is 20 ms. This function does not start recording or speech recognition.
+
+## Playback diagnostic
+
+On macOS, `python3 -B -m peter.playback --offline` renders a test tone to memory. Apple audio components must be accessible. For audible output only, `python3 -B -m peter.playback --tone` plays one 250 ms tone on the current default output. Check headphone volume first. The diagnostic leaves system settings alone. Ctrl-C cancels.
