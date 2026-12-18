@@ -37,3 +37,7 @@ Added per-turn cancellation and recoverable adapter errors. Cancellation takes e
 ## M2E · Core integration
 
 Integrated text and optional synthetic audio turns. Known adapter failures emit a fixed message. Unexpected errors propagate after state cleanup. Only terminal input can issue /quit.
+
+## M2F · Verification
+
+Five focused integration tests passed on Python 3.14.7. Best of five 100,000-turn runs measured 1.13 µs per in-memory greeting. A separate 100,000-turn process peaked at 18,235,392 bytes RSS via resource.getrusage. See TESTING.md. No audio, inference or terminal I/O was timed.

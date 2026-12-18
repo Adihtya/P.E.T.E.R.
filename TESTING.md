@@ -3,3 +3,18 @@
 From the repository root use `python3 -B -m unittest discover -s tests -v`. Add `-p 'test_core.py'` for a focused run. Use synthetic fixtures only. Reproduce failures before fixes and keep assertions.
 
 Smoke test with `printf 'Hi\nopen Safari\n/quit\n' | python3 -B -m peter`. Expect greeting, fallback and clean exit. Record Python version, input, repetitions and units for benchmarks. Never extrapolate voice latency from terminal timings.
+
+## M2F synthetic measurements on macOS
+
+Run from the project root. The memory command reports process peak RSS in bytes on macOS, including the interpreter. It runs separately from the timing test.
+
+```sh
+python3 -B -m timeit -n 100000 -r 5 -s 'from peter.core import Assistant, basic_reply; a = Assistant(lambda: "Hi", basic_reply, lambda text: None)' 'a.turn()'
+python3 -B -c 'import resource
+from peter.core import Assistant,basic_reply
+a=Assistant(lambda:"Hi",basic_reply,lambda text:None)
+for _ in range(100000): a.turn()
+print(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)'
+```
+
+The integration suite simulates recognition with synthetic silence and a mock transcript. It checks cancellation while a worker waits, silent responses, terminal-only quit, missing recognition and CLI behavior.
