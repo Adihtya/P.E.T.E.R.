@@ -30,3 +30,20 @@ Run `python3 -B -m unittest discover -s tests -p test_devices.py -v` for synthet
 ## M3C synthetic capture
 
 Run `PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -p test_capture.py -v`. The native synthetic branch bypasses permissions and the microphone. Failure exits simulate denial and device errors. After explicit consent only, use the README diagnostic and verify byte count equals twice the rate times seconds. Check the microphone indicator clears. Never commit recordings.
+
+## M3D synthetic benchmark
+
+Run `python3 -B -m unittest discover -s tests -p test_resample.py -v`. The tone tests measure the middle 1,400 of 1,600 output samples to exclude edges. Reproduce the timing with a synthetic 48 kHz mono byte pattern. Each duration runs once.
+
+```sh
+python3 -B - <<'PY'
+from time import perf_counter
+from peter.contracts import AudioFrame
+from peter.resample import prepare_audio
+for seconds in (1, 30):
+    source = AudioFrame(bytes(range(256)) * (375 * seconds), 48000)
+    start = perf_counter()
+    frames = prepare_audio(source).frames
+    print(seconds, perf_counter() - start, len(frames), sum(len(f.samples) for f in frames))
+PY
+```

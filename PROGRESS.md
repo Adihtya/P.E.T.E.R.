@@ -61,3 +61,7 @@ Five focused tests passed. Full discovery with PETER_TEST_SWIFT=1 passed 31 test
 ## 2026-12-19 · M3C implementation
 
 Six focused tests passed in 0.643 s and all 37 passed in 1.154 s with native checks enabled. Two synthetic 4,096-sample buffers yielded exactly 8,000 samples (16,000 bytes) at 8 kHz. Tested bounds, cancellation, timeout, malformed payloads and simulated permission/device failures. Live authorization, recording and stop latency remain unverified. No microphone accessed.
+
+## 2026-12-19 · M3D
+
+Seven focused tests passed in 0.042 s. All 44 tests passed in 0.836 s with native checks enabled. Synthetic 48 kHz conversion took 37 ms for one second and 1.191 s for 30 seconds (1,500 frames, 960,000 bytes), single observations after tone tests. Interior RMS for 1 and 12 kHz test tones was 8,485 and 0 PCM units respectively. These are synthetic measurements. M3C live consent remains pending.

@@ -8,3 +8,4 @@
 - M3A added a raw audio byte budget and optional Python-to-AVFoundation compatibility check.
 - M3B added a read-only macOS endpoint inventory with a separate diagnostic command.
 - M3C added an explicit macOS microphone diagnostic with in-memory PCM, duration limits and cancellation. Live verification pending.
+- M3D added bounded mono conversion to 16 kHz with anti-alias filtering and lossless framing of partial tails.

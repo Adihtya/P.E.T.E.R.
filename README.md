@@ -30,3 +30,7 @@ Run `python3 -B -m peter.devices` on macOS with Swift command line tools. This s
 ## One-shot microphone diagnostic (macOS)
 
 Only when ready to record, run `python3 -B -m peter.capture --record 2`. This explicitly requests two seconds from the current default microphone. macOS may request permission. Use Ctrl-C to cancel. Valid durations are whole seconds from 1 to 30. The command prints only the rate, byte count and whether any samples were nonzero. It does not play or save audio. Nonzero samples do not establish speech quality. Normal assistant startup never starts capture.
+
+## Prepare a captured block
+
+Call `peter.resample.prepare_audio(frame)` to convert a mono PCM16 AudioFrame to a 16 kHz AudioUtterance in memory. The default block duration is 20 ms. This function does not start recording or speech recognition.

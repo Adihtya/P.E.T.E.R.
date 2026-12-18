@@ -43,3 +43,9 @@ Run discovery on demand outside the turn loop. Recheck the default and actual fo
 capture(seconds, consent=True, token=...) builds a temporary native helper with an embedded microphone usage description. The helper checks AVFoundation authorization before opening the default input. The tap takes channel zero from planar float buffers, clamps to signed PCM16 and trims the final buffer. On success the engine stops before writing a little-endian UInt32 rate and exactly rate × seconds × 2 PCM bytes to a private pipe. Python validates the payload and returns one native-rate AudioFrame. At 48 kHz the 30 s raw limit is 2,880,000 bytes before temporary copies. M3D will resample and frame.
 
 The limit counts captured samples. A stalled tap has one extra second of wall-clock timeout. Python polls for cancellation every 50 ms while waiting and kills the helper on cancellation. This is a polling interval, not measured stop latency. Recompilation and permission prompts add startup time. Capture is separate from the assistant loop.
+
+## M3D recognition input
+
+prepare_audio accepts a complete mono clip at 16, 32, 44.1, 48, 88.2 or 96 kHz. It checks duration before conversion. At 16 kHz it preserves the bytes. For higher rates it evaluates a Blackman-windowed sinc filter with a 7.4 kHz cutoff at the output sample positions. Integer division tracks fractional positions without cumulative drift. Cached coefficients depend only on rate and phase. Boundary samples repeat outside the clip.
+
+Output length rounds up to a whole sample. Framing preserves the final short block. Cancellation is checked every 320 converted samples and before return. This is whole-clip processing. Independently converting adjacent chunks would introduce artificial boundaries. Future streaming needs persistent filter history and phase.
