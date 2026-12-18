@@ -52,3 +52,7 @@ Run `python3 -B -m peter.audio_check` on macOS with Swift tools and audio engine
 ## Recognition readiness
 
 Run `python3 -B -m peter.asr_model` to check the CLI and pinned local model file. It does not download anything or use the microphone. See [candidate rationale](DECISIONS.md).
+
+## Transcribe one spoken phrase
+
+With verified Base weights, run `python3 -B -m peter.transcribe --language en --limit 5` in a Mac terminal. Use hi for Hindi or auto for automatic detection. Press Enter to confirm recording, wait for the prompt and press Enter again to finish early. Ctrl-C cancels. Text stays in terminal scrollback. No automatic actions. Mixed-language results can be unreliable.

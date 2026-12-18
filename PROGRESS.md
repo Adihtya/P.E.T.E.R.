@@ -99,3 +99,7 @@ Aditya approved multilingual Base. Verified pinned SHA-256 locally. The initial 
 ## M4E · Hindi and mixed speech
 
 Added five synthetic prompts per group and Unicode-aware word edit scoring. First Hindi question returned an incorrect English statement despite the hi hint. The mixed-script sample returned another script in auto mode. Treat these as failures. No execution or translation enabled.
+
+## M4F · Microphone interface
+
+Added separate one-turn transcription with explicit consent, preflight before capture, cancellation and text-only output. Four focused tests passed using simulated input. No live recording used in these tests.
