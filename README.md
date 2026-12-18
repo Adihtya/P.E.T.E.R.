@@ -1,6 +1,6 @@
 # P.E.T.E.R
 
-Aditya Chaudhari's local Mac assistant project. Milestone 1 is a terminal harness for testing one conversation turn at a time. V1 is still in development.
+Aditya Chaudhari's local Mac assistant project. Milestone 2 provides a terminal harness with lifecycle checks, cooperative cancellation and a synthetic audio test path. V1 is still in development.
 
 ## Try it
 

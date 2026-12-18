@@ -14,7 +14,7 @@ python3 -m timeit -n 100000 -r 5 -s 'from peter.core import Assistant, basic_rep
 
 Passing functions into Assistant lets a test supply a transcript without recording sound. Which two functions would you replace to keep the same reply logic while adding voice?
 
-## Next · Milestone 2
+## Original audio plan · rescheduled to M3
 
 Discuss local audio dependencies, then build push-to-talk capture and playback. Verify microphone permission denial, clean stop and a local round trip before adding recognition and custom synthesis. V1 still requires offline voice, basic conversation, persistent memory and permission-controlled Mac commands.
 
@@ -41,3 +41,11 @@ Integrated text and optional synthetic audio turns. Known adapter failures emit 
 ## M2F · Verification
 
 Five focused integration tests passed on Python 3.14.7. Best of five 100,000-turn runs measured 1.13 µs per in-memory greeting. A separate 100,000-turn process peaked at 18,235,392 bytes RSS via resource.getrusage. See TESTING.md. No audio, inference or terminal I/O was timed.
+
+## 2026-12-18 · M2G complete
+
+M2A–F commit sequence on main: 9145c11, a899e96, 080454e, df63a06, 5ec09eb, 943a572. Full discovery passed 23 tests. CORE-1 through CORE-3 and SEC-1 are covered by the text and synthetic paths. No real device or execution adapter exists. Cancellation is cooperative.
+
+A fresh token keeps a previous turn's cancellation separate from the next turn. Why must a future player also check for cancellation between audio chunks?
+
+Next is M3 audio dependency review, then push-to-talk capture and playback.

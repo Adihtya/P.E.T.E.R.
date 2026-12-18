@@ -2,9 +2,19 @@
 
 ## Current turn
 
-Terminal input → trimmed transcript → basic_reply → printed reply
+One owner runs Assistant.turn() synchronously. Inject listen, respond and speak functions. Terminal text bypasses recognition. A supplied AudioUtterance requires an injected SpeechRecognizer. Tests supply a fake recognizer. There is no microphone or real playback.
 
-Assistant receives three functions at construction. listen takes no arguments and returns text. respond maps text to text. speak consumes a reply. Each turn finishes before another starts, so future blocking playback can finish before recording resumes. Blank input skips processing. /quit ends the loop. The terminal handles EOF and interruption. Other errors propagate to the caller.
+```text
+IDLE → LISTENING → [TRANSCRIBING] → THINKING → [SPEAKING] → IDLE
+active → CANCELLING or ERROR → IDLE
+IDLE → STOPPED
+```
+
+Blank input skips response. Only terminal text can issue /quit. EOF and keyboard interruption stop the loop. A responder returns a string or AssistantResponse. Silent responses skip output. AdapterError reports a fixed message without raw details. Unexpected exceptions propagate after cleanup. The state machine rejects invalid transitions before changing state. CONFIRMING and EXECUTING are reserved and inaccessible.
+
+Each turn owns a fresh TurnToken. Another thread may call cancel(). Checkpoints discard results when cancellation is observed. This cannot interrupt blocking input, retract output already started or guarantee an atomic stop between a check and a callback. Future streaming adapters need checks between chunks.
+
+Contracts describe signed little-endian PCM16 buffers. AudioFrame checks byte alignment and positive dimensions. An AudioUtterance requires one consistent format. AssistantConfig defines proposed capture limits, including 640 bytes per default frame and a 30-second maximum. Future capture code must enforce these limits. The current core accepts synthetic utterances directly.
 
 ## Planned V1 boundaries
 
