@@ -87,3 +87,7 @@ Compared native CLI, Python and training options. Found whisper.cpp 1.9.6 instal
 ## M4B · Candidate preflight
 
 Local CLI discovery and pinned base integrity checks passed four synthetic tests. Git ignores the private model path. Preflight rejected absent weights as expected. No automatic install or download.
+
+## M4C · Offline adapter
+
+Five mocked adapter tests passed. WAV bytes travel through stdin. Language choices are auto, en and hi. A successful fixture test does not verify real inference. No weights installed during adapter development.
