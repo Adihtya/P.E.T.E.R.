@@ -95,3 +95,7 @@ Five mocked adapter tests passed. WAV bytes travel through stdin. Language choic
 ## M4D · English smoke test
 
 Aditya approved multilingual Base. Verified pinned SHA-256 locally. The initial CLI call returned empty stdout despite exit 0. Explicit -otxt -of - returned “Hello Peter, open the calendar.” from a Samantha fixture with no output file. Added a real opt-in regression test. The ignored weights stay local.
+
+## M4E · Hindi and mixed speech
+
+Added five synthetic prompts per group and Unicode-aware word edit scoring. First Hindi question returned an incorrect English statement despite the hi hint. The mixed-script sample returned another script in auto mode. Treat these as failures. No execution or translation enabled.

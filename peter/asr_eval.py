@@ -21,3 +21,28 @@ def synthesize(text: str, voice: str) -> AudioUtterance:
     if not any(pcm):
         raise AdapterError("Empty synthetic speech. Check local voice availability.")
     return prepare_audio(AudioFrame(pcm))
+
+
+CASES = {
+    "English": ("Samantha", "en", (
+        "Hello Peter, open the calendar.",
+        "What time is it now?",
+        "Please remember my favorite color is blue.",
+        "Show me my notes for today.",
+        "Stop talking now.",
+    )),
+    "Hindi": ("Lekha", "hi", (
+        "नमस्ते पीटर आज कौन सा दिन है",
+        "अभी कितने बजे हैं",
+        "मेरा नाम आदित्य है",
+        "मुझे कल सुबह याद दिलाना",
+        "कृपया बोलना बंद करो",
+    )),
+    "Hinglish": ("Lekha", "auto", (
+        "Peter मेरा calendar खोलो",
+        "आज की meeting कब है",
+        "मेरे notes दिखाओ",
+        "मुझे एक reminder लगाना है",
+        "music बंद करो",
+    )),
+}
