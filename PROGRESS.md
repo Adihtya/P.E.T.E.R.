@@ -25,3 +25,7 @@ Established project instructions, decisions, roadmap, security and test procedur
 ## M2B · Contracts
 
 Added immutable records, adapter protocols and offline configuration. The default 20 ms mono PCM16 frame is 640 bytes. No device is opened.
+
+## M2C · Lifecycle
+
+Four state tests cover text and audio paths, recovery, rejected transitions and terminal shutdown. Confirmation and execution remain unreachable.
