@@ -56,3 +56,5 @@ Run `python3 -B -m peter.asr_model` to check the CLI and pinned local model file
 ## Transcribe one spoken phrase
 
 With verified Base weights, run `python3 -B -m peter.transcribe --language en --limit 5` in a Mac terminal. Use hi for Hindi or auto for automatic detection. Press Enter to confirm recording, wait for the prompt and press Enter again to finish early. Ctrl-C cancels. Text stays in terminal scrollback. No automatic actions. Mixed-language results can be unreliable.
+
+[Multilingual evaluation](docs/evaluation/M4G.md) found frequent script and meaning errors in Hindi and Hinglish. The English sample is small. Treat every transcript as unverified.

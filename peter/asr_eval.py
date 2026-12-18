@@ -46,3 +46,43 @@ CASES = {
         "music बंद करो",
     )),
 }
+
+
+def benchmark() -> None:
+    import resource
+    from statistics import median
+    from time import perf_counter
+
+    from .asr_scores import score
+    from .recognition import LocalRecognizer
+
+    print("# M4G · Synthetic speech results\n")
+    print("CPU, multilingual Base, whisper.cpp 1.9.6. Each CLI invocation reloads the model.")
+    print("Latency includes WAV encoding and CLI startup, excluding voice generation and preflight.")
+    print("Exact matches ignore punctuation and case. Script differences count as errors.")
+    print("Five synthetic examples per group cannot estimate personal accuracy.\n")
+    for group, (voice, language, phrases) in CASES.items():
+        backend = LocalRecognizer(language)
+        edits = total = matches = 0
+        times = []
+        print(f"## {group} · {voice} · {language}\n")
+        print("| Reference | Transcript | Edits | ms |")
+        print("|---|---|---:|---:|")
+        for phrase in phrases:
+            audio = synthesize(phrase, voice)
+            start = perf_counter()
+            text = backend.transcribe(audio).text
+            times.append((perf_counter() - start) * 1000)
+            errors, count = score(phrase, text)
+            edits += errors
+            total += count
+            matches += errors == 0
+            print(f"| {phrase} | {text.replace('|', '&#124;')} | {errors} | {times[-1]:.0f} |")
+        print(f"\n{matches}/{len(phrases)} exact, {edits}/{total} word edits "
+              f"({edits/total:.1%} WER), median {median(times):.0f} ms.\n")
+    rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    print(f"macOS child-process peak RSS including voice tools: {rss/1048576:.1f} MiB.")
+
+
+if __name__ == "__main__":
+    benchmark()

@@ -65,3 +65,7 @@ Expect 192,000 input bytes, 100 mono 640-byte blocks, 32,000 rendered samples an
 ## M4 preflight and adapter
 
 Use unittest discovery with test_asr_model.py and test_recognition.py. The tests use synthetic checksums and simulated CLI output. Run python3 -B -m peter.asr_model separately to verify actual prerequisites. Do not report recognition quality from mock results.
+
+## M4G local inference
+
+With approved private weights and installed Samantha and Lekha voices, run `PETER_TEST_ASR=1 PETER_TEST_SWIFT=1 PETER_TEST_RENDER=1 python3 -B -m unittest discover -s tests -q`. Run `python3 -B -m peter.asr_eval` for the 15 synthetic cases. Temporary WAV files contain generated phrases only. No live recording in either command. WER divides total word insertions, deletions and substitutions by total reference words. Insertions can push it above 100%. Changing scripts counts as a mismatch. Do not tune and claim independent validation on this same set.

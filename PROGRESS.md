@@ -103,3 +103,7 @@ Added five synthetic prompts per group and Unicode-aware word edit scoring. Firs
 ## M4F · Microphone interface
 
 Added separate one-turn transcription with explicit consent, preflight before capture, cancellation and text-only output. Four focused tests passed using simulated input. No live recording used in these tests.
+
+## 2026-12-19 · M4G baseline
+
+[All 15 synthetic trials](docs/evaluation/M4G.md). English matched 5/5, Hindi and Hinglish each matched 0/5. Script mismatch and meaning changes make Base unsuitable for unattended commands. Voice and language hints differ across groups. Full suite passed 77 tests before benchmark reporting. One authorized three-second English microphone attempt returned nonempty text in 4.906 seconds including preflight, capture and inference. Accuracy unknown. No user audio or text saved. Approval spent.
