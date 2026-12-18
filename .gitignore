@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.DS_Store
+private/
+*.wav
+*.m4a
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.sqlite*
+.env

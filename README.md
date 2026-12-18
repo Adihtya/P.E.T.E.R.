@@ -1,0 +1,18 @@
+# P.E.T.E.R
+
+Aditya Chaudhari's local Mac assistant project. Milestone 1 is a terminal harness for testing one conversation turn at a time. V1 is still in development.
+
+## Try it
+
+From the project directory with Python 3.14 (tested on 3.14.7), run the following commands. Only the Python standard library is used.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m peter
+```
+
+Try Hi, Hello, Namaste or नमस्ते. Type /quit to leave. Other text gets a fixed fallback. The harness has no audio, learned model, persistent memory or computer controls. It makes no network calls and writes no transcripts. Terminal scrollback may retain text.
+
+Keep future recordings, weights and databases under private/. Ignore rules are a precaution, not access control.
+
+See [architecture](docs/ARCHITECTURE.md) and [progress](PROGRESS.md).

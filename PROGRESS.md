@@ -1,0 +1,19 @@
+# Progress
+
+## 2026-12-18 · Milestone 1 complete
+
+Built a replaceable turn loop and terminal harness to test control flow before selecting audio dependencies. Created README.md, PROGRESS.md, docs/ARCHITECTURE.md, .gitignore, peter/{__init__,__main__,core}.py and tests/test_core.py.
+
+Python 3.14.7 ran four passing unittest methods. Piped Hi, open Safari and /quit through the CLI and observed a greeting, fallback and clean exit.
+
+Best of five runs of 100,000 in-memory greeting turns was 77.3 ns per turn. This excludes terminal I/O, audio and inference. Memory use remains unmeasured.
+
+```sh
+python3 -m timeit -n 100000 -r 5 -s 'from peter.core import Assistant, basic_reply; a = Assistant(lambda: "Hi", basic_reply, lambda text: None)' 'a.turn()'
+```
+
+Passing functions into Assistant lets a test supply a transcript without recording sound. Which two functions would you replace to keep the same reply logic while adding voice?
+
+## Next · Milestone 2
+
+Discuss local audio dependencies, then build push-to-talk capture and playback. Verify microphone permission denial, clean stop and a local round trip before adding recognition and custom synthesis. V1 still requires offline voice, basic conversation, persistent memory and permission-controlled Mac commands.
