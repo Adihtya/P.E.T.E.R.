@@ -69,3 +69,7 @@ Use unittest discovery with test_asr_model.py and test_recognition.py. The tests
 ## M4G local inference
 
 With approved private weights and installed Samantha and Lekha voices, run `PETER_TEST_ASR=1 PETER_TEST_SWIFT=1 PETER_TEST_RENDER=1 python3 -B -m unittest discover -s tests -q`. Run `python3 -B -m peter.asr_eval` for the 15 synthetic cases. Temporary WAV files contain generated phrases only. No live recording in either command. WER divides total word insertions, deletions and substitutions by total reference words. Insertions can push it above 100%. Changing scripts counts as a mismatch. Do not tune and claim independent validation on this same set.
+
+## M4H prompt comparison
+
+Run `python3 -B -m peter.asr_compare` with the same weights, voice and macOS access as M4G. No live audio is needed. The original Hindi and Hinglish cases select one setting per group by total word edits, then exact matches, then median latency. The selected setting and original baseline receive the same five fresh clips per group. Repeated experiments on these clips are regression checks. Future tuning needs new held-out data.

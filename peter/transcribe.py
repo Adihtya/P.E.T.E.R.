@@ -11,11 +11,11 @@ from .resample import prepare_audio
 
 
 def listen_once(seconds: int, language: str, *, consent: bool, token: TurnToken,
-                interactive: bool = False) -> Transcript:
+                interactive: bool = False, devanagari: bool = False) -> Transcript:
     if consent is not True:
         raise AdapterError("Recording requires explicit consent.")
     token.checkpoint()
-    recognizer = LocalRecognizer(language, token)
+    recognizer = LocalRecognizer(language, token, devanagari=devanagari)
     source = capture(seconds, consent=True, token=token, interactive=interactive)
     try:
         audio = prepare_audio(source, token=token)
@@ -29,6 +29,8 @@ def listen_once(seconds: int, language: str, *, consent: bool, token: TurnToken,
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--language", choices=("auto", "en", "hi"), default="auto")
+    parser.add_argument("--devanagari", action="store_true",
+                        help="Experimental Hindi and English script hint")
     parser.add_argument("--limit", type=int, choices=range(1, 31), default=5, metavar="1-30")
     args = parser.parse_args()
     if not sys.stdin.isatty():
@@ -38,7 +40,7 @@ def main() -> None:
             return
         print("Checking model. Wait for the recording prompt.", flush=True)
         result = listen_once(args.limit, args.language, consent=True,
-                             token=TurnToken(), interactive=True)
+                             token=TurnToken(), interactive=True, devanagari=args.devanagari)
         print(result.text or "[No text returned]")
     except (AdapterError, OperationCancelled) as exc:
         sys.exit(str(exc) or "Cancelled.")

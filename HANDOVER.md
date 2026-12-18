@@ -1,5 +1,5 @@
-# Handover · M4 baseline
+# Handover · M4H complete
 
-Verified multilingual Whisper Base under private/models. No new downloads or recordings authorized. See TESTING.md and docs/evaluation/M4G.md. The default terminal is text-only. The separate transcription command never executes actions.
+Read AGENTS.md and SECURITY.md. The verified model is multilingual Whisper Base. M4H added an optional --devanagari hint. See docs/evaluation/M4H.md and TESTING.md. Neither Hindi nor Hinglish is reliable for commands. The normal terminal remains text-only.
 
-English synthetic smoke tests passed. Hindi and Hinglish are unreliable. Next evaluate script prompting and language hints on synthetic inputs with held-out cases before recommending a larger model. Keep this limitation visible through M5 custom voice planning. No NED changes.
+Next recognition experiment would compare multilingual Small with Base. Obtain approval before new weights, microphone access or training. M5 custom voice planning can proceed independently. Keep NED separate and verify every phase push.

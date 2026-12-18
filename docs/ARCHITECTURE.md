@@ -71,3 +71,7 @@ The two-second 48 kHz synthetic fixture sends a 1 kHz sine through the same Clip
 AudioUtterance → bounded 16 kHz mono PCM16 → in-memory WAV → local recognizer stdin → Transcript. Keep text untrusted and separate from terminal controls and execution. Default CLI remains text-only. Missing runtime, invalid weights or inference failure must surface without recording or online fallback. Skip digital silence. Do not infer language or confidence from an unscored string.
 
 Evaluate English, Hindi and mixed speech separately. Record normalized word edits and exact matches per group, latency including startup and process memory. Report transliteration mismatches explicitly. Synthetic smoke tests cannot establish owner accuracy. Live evaluation needs separate consent.
+
+## M4H language hint
+
+The optional devanagari flag supplies a fixed bilingual example to whisper-cli as initial context. It does not force a script or rewrite output. The default passes no prompt. Keep all transcripts outside the action path. The comparison uses local synthetic clips and excludes synthesis and model integrity checks from per-phrase timing.

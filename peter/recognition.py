@@ -23,10 +23,15 @@ def wav_bytes(audio: AudioUtterance) -> bytes:
     return stream.getvalue()
 
 
+SCRIPT_PROMPT = "नमस्कार। हम हिंदी में बात कर रहे हैं। English words भी इस्तेमाल होते हैं।"
+
+
 class LocalRecognizer:
-    def __init__(self, language: str = "auto", token: TurnToken | None = None):
+    def __init__(self, language: str = "auto", token: TurnToken | None = None,
+                 *, devanagari: bool = False):
         if language not in ("auto", "en", "hi"):
             raise ValueError("Select auto, en or hi")
+        self.devanagari = devanagari
         self.language = language
         self.token = token or TurnToken()
         self.executable, self.model = preflight()
@@ -38,6 +43,8 @@ class LocalRecognizer:
             return Transcript("")
         command = [self.executable, "-m", str(self.model), "-l", self.language,
                    "-ng", "-nt", "-np", "-otxt", "-of", "-", "-f", "-"]
+        if self.devanagari:
+            command[1:1] = ["--prompt", SCRIPT_PROMPT]
         try:
             raw = _run(command, 90, self.token, data)
             text = raw.decode("utf-8")

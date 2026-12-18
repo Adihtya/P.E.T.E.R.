@@ -107,3 +107,7 @@ Added separate one-turn transcription with explicit consent, preflight before ca
 ## 2026-12-19 · M4G baseline
 
 [All 15 synthetic trials](docs/evaluation/M4G.md). English matched 5/5, Hindi and Hinglish each matched 0/5. Script mismatch and meaning changes make Base unsuitable for unattended commands. Voice and language hints differ across groups. Full suite passed 77 tests before benchmark reporting. One authorized three-second English microphone attempt returned nonempty text in 4.906 seconds including preflight, capture and inference. Accuracy unknown. No user audio or text saved. Approval spent.
+
+## 2026-12-19 · M4H
+
+Compared four decoding settings across ten development phrases, then two settings across ten fresh phrases. All 60 synthetic trials used Lekha and the same verified multilingual Base model. [Full results](docs/evaluation/M4H.md). Hindi held-out WER fell from 104% to 64%. Hinglish WER rose from 100% to 109.5%. Neither setting exactly matched any fresh phrase. The prompted Hinglish output for “नया project शुरू करें” contained only “रहे हैं।” which also appears in the hint. The experiment cannot establish causation. Kept the hint opt-in. No microphone or new model.

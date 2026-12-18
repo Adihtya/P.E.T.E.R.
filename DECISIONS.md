@@ -18,3 +18,7 @@ Candidate [converted weights](https://huggingface.co/ggerganov/whisper.cpp/blob/
 ## M4D · Selected backend
 
 Use the existing MIT whisper.cpp 1.9.6 CLI and approved multilingual Base in CPU mode. Explicit text stdout is required with stdin input on this installation.
+
+## M4H · Keep script prompting experimental
+
+Retain the original defaults. A fixed prompt improved Hindi word edits but degraded held-out mixed speech. Compare multilingual Small only after separate approval, using the same audio across candidates and additional unseen phrases. Include script-aware review and measured latency before considering adoption.

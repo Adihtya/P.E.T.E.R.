@@ -30,7 +30,7 @@ class TranscribeTests(TestCase):
         recognize = self.model.return_value.transcribe
         recognize.return_value = Transcript("/quit")
         result = listen_once(1, "hi", consent=True, token=self.token)
-        self.model.assert_called_once_with("hi", self.token)
+        self.model.assert_called_once_with("hi", self.token, devanagari=False)
         self.assertEqual(recognize.call_args.args[0].frames, (AudioFrame(bytes(640)),))
         self.assertEqual(result.text, "/quit")
 
@@ -39,3 +39,7 @@ class TranscribeTests(TestCase):
         with self.assertRaises(OperationCancelled):
             listen_once(1, "auto", consent=True, token=self.token)
         self.capture.assert_not_called()
+
+    def test_opt_in_script_hint(self):
+        listen_once(1, "hi", consent=True, token=self.token, devanagari=True)
+        self.model.assert_called_once_with("hi", self.token, devanagari=True)
