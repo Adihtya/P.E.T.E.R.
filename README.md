@@ -48,3 +48,7 @@ Add `--play` only if you want the processed voice replayed once on the default o
 ## Verify the audio pipeline
 
 Run `python3 -B -m peter.audio_check` on macOS with Swift tools and audio engine access. This generates two seconds of synthetic audio, converts it to 16 kHz and renders to memory. No recording or audible output. See [M3G results](PROGRESS.md) for the separate one-time live test. Speech recognition remains pending.
+
+## Recognition readiness
+
+Run `python3 -B -m peter.asr_model` to check the CLI and pinned local model file. It does not download anything or use the microphone. See [candidate rationale](DECISIONS.md).

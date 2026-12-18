@@ -83,3 +83,7 @@ One authorized two-second live capture and replay completed. Mono 48 kHz input y
 ## M4A · Recognition design
 
 Compared native CLI, Python and training options. Found whisper.cpp 1.9.6 installed and verified candidate metadata only. See DECISIONS.md.
+
+## M4B · Candidate preflight
+
+Local CLI discovery and pinned base integrity checks passed four synthetic tests. Git ignores the private model path. Preflight rejected absent weights as expected. No automatic install or download.
