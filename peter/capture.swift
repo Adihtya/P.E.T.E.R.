@@ -1,12 +1,15 @@
 import AVFoundation
 import Foundation
+import Darwin
 
 // The tap has a single writer. Only publish completed bytes, never partial audio.
 final class Clip {
     let rate: Int
     let limit: Int
+    let stop = DispatchSemaphore(value: 0)
     let done = DispatchSemaphore(value: 0)
     private(set) var samples = [Int16]()
+    private(set) var invalid = false
     private var finished = false
 
     init(rate: Int, seconds: Int) {
@@ -19,6 +22,7 @@ final class Clip {
         guard !finished else { return }
         guard buffer.format.sampleRate == Double(rate),
               !buffer.format.isInterleaved, let channel = buffer.floatChannelData?[0] else {
+            invalid = true
             finished = true
             done.signal()
             return
@@ -28,14 +32,26 @@ final class Clip {
             let x = channel[i].isFinite ? max(-1, min(1, channel[i])) : 0
             samples.append(Int16(clamping: Int((x * 32768).rounded())))
         }
-        if samples.count == limit {
+        if samples.count == limit || stop.wait(timeout: .now()) == .success {
             finished = true
             done.signal()
         }
     }
 }
 
-func record(_ seconds: Int) -> Clip? {
+enum StopKey { case waiting, finish, abort }
+
+func stopKey(_ fd: Int32) -> StopKey {
+    var key = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+    let status = poll(&key, 1, 20)
+    if status == 0 { return .waiting }
+    var byte: UInt8 = 0
+    guard status > 0, key.revents == Int16(POLLIN), read(fd, &byte, 1) == 1,
+          byte == 10 else { return .abort }
+    return .finish
+}
+
+func record(_ seconds: Int, interactive: Bool) -> Clip? {
     let engine = AVAudioEngine()
     let input = engine.inputNode
     let format = input.outputFormat(forBus: 0)
@@ -54,8 +70,26 @@ func record(_ seconds: Int) -> Clip? {
         input.removeTap(onBus: 0)
     }
     do { try engine.start() } catch { return nil }
-    guard clip.done.wait(timeout: .now() + .seconds(seconds + 1)) == .success,
-          clip.samples.count == clip.limit else { return nil }
+    let deadline = DispatchTime.now() + .seconds(seconds + 1)
+    var stopped = false
+    if interactive {
+        FileHandle.standardError.write(Data("Recording. Press Enter to finish or Ctrl-C to discard.\n".utf8))
+        while clip.done.wait(timeout: .now()) != .success {
+            guard DispatchTime.now() < deadline else { return nil }
+            let key = stopKey(STDIN_FILENO)
+            if key == .abort { return nil }
+            if key == .finish {
+                clip.stop.signal()
+                stopped = true
+                guard clip.done.wait(timeout: min(deadline, .now() + .seconds(1))) == .success
+                    else { return nil }
+                break
+            }
+        }
+    } else if clip.done.wait(timeout: deadline) != .success {
+        return nil
+    }
+    guard !clip.invalid, !clip.samples.isEmpty, stopped || clip.samples.count == clip.limit else { return nil }
     return clip
 }
 
@@ -69,6 +103,17 @@ func synthetic() -> Clip {
     samples[0] = -1
     samples[1] = 1
     samples[2] = 0.5
+    let early = Clip(rate: 8000, seconds: 1)
+    let keys = Pipe()
+    let fd = keys.fileHandleForReading.fileDescriptor
+    precondition(stopKey(fd) == .waiting)
+    keys.fileHandleForWriting.write(Data([10, 120]))
+    precondition(stopKey(fd) == .finish)
+    early.stop.signal()
+    precondition(stopKey(fd) == .abort)
+    early.append(buffer)
+    early.append(buffer)
+    precondition(early.done.wait(timeout: .now()) == .success && early.samples.count == 4096)
     clip.append(buffer)
     clip.append(buffer)
     return clip
@@ -80,15 +125,17 @@ let result: Clip
 if args.count == 2 && args[1] == "--synthetic" {
     result = synthetic()
 } else {
-    guard args.count == 3, args[1] == "--record", let seconds = Int(args[2]),
+    guard args.count == 3, ["--record", "--talk"].contains(args[1]), let seconds = Int(args[2]),
           (1...30).contains(seconds) else { exit(2) }
+    let interactive = args[1] == "--talk"
+    if interactive && isatty(STDIN_FILENO) == 0 { exit(5) }
     if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
         let ready = DispatchSemaphore(value: 0)
         AVCaptureDevice.requestAccess(for: .audio) { _ in ready.signal() }
         guard ready.wait(timeout: .now() + 30) == .success else { exit(3) }
     }
     guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else { exit(3) }
-    guard let clip = record(seconds) else { exit(4) }
+    guard let clip = record(seconds, interactive: interactive) else { exit(4) }
     result = clip
 }
 var rate = UInt32(result.rate).littleEndian

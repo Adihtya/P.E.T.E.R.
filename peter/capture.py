@@ -11,24 +11,29 @@ from .contracts import AudioFrame
 from .errors import AdapterError
 
 
-def _decode(data: bytes, seconds: int) -> AudioFrame:
+def _decode(data: bytes, seconds: int, *, variable: bool = False) -> AudioFrame:
     rate = int.from_bytes(data[:4], "little")
-    if not 1 <= rate <= 192000 or len(data) != 4 + rate * seconds * 2:
+    size = len(data) - 4
+    limit = rate * seconds * 2
+    if (not 1 <= rate <= 192000 or not 0 < size <= limit or size % 2
+            or (not variable and size != limit)):
         raise AdapterError("Incomplete or invalid microphone data.")
     return AudioFrame(data[4:], sample_rate=rate)
 
 
 def capture(seconds: int, *, consent: bool, token: TurnToken | None = None,
-            config: AssistantConfig = AssistantConfig()) -> AudioFrame:
+            interactive: bool = False, config: AssistantConfig = AssistantConfig()) -> AudioFrame:
     """Call only after explicit consent. The returned block uses the device rate."""
     if consent is not True:
         raise AdapterError("Recording requires explicit consent.")
     if type(seconds) is not int or not 1 <= seconds <= config.max_recording_seconds:
         raise ValueError("Recording duration outside configured limits.")
-    return _capture(seconds, token or TurnToken(), synthetic=False)
+    if interactive and not sys.stdin.isatty():
+        raise AdapterError("Interactive capture requires a terminal.")
+    return _capture(seconds, token or TurnToken(), synthetic=False, interactive=interactive)
 
 
-def _capture(seconds: int, token: TurnToken, *, synthetic: bool) -> AudioFrame:
+def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bool = False) -> AudioFrame:
     try:
         with tempfile.TemporaryDirectory() as tmp:
             binary = str(Path(tmp) / "capture")
@@ -38,9 +43,10 @@ def _capture(seconds: int, token: TurnToken, *, synthetic: bool) -> AudioFrame:
                   "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker",
                   "__info_plist", "-Xlinker", str(source.with_suffix(".plist")),
                   "-o", binary], 120, token)
-            args = ["--synthetic"] if synthetic else ["--record", str(seconds)]
-            data = _run([binary, *args], seconds + 35, token)
-            return _decode(data, seconds)
+            mode = "--talk" if interactive else "--record"
+            args = ["--synthetic"] if synthetic else [mode, str(seconds)]
+            data = _run([binary, *args], seconds + 35, token, interactive=interactive)
+            return _decode(data, seconds, variable=interactive)
     except OSError as exc:
         raise AdapterError("Unable to launch native capture helper.") from exc
 

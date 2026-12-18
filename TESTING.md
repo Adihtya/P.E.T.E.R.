@@ -51,3 +51,7 @@ PY
 ## M3E playback
 
 Run `PETER_TEST_RENDER=1 PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -q` with macOS audio engine access. All automated audio is synthetic and offline. Restricted sandboxes may prevent player initialization. Omit PETER_TEST_RENDER to skip that check. Audible testing is separate and requires consent. Completion cannot verify physical audibility.
+
+## M3F terminal controls
+
+Run `python3 -B -m unittest discover -s tests -p test_talk.py -v`. The opt-in native synthetic capture test also exercises the stop-key reader using a pipe, plus early completion on synthetic input. Piped input to the public talk command must fail before microphone access. Live recording and replay require separate consent. Check early stop, automatic stop, cancellation and indicator cleanup during live validation.

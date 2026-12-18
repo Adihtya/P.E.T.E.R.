@@ -7,11 +7,14 @@ from .errors import AdapterError
 
 
 def _run(command: list[str], timeout: float, token: TurnToken,
-         payload: bytes | None = None) -> bytes:
+         payload: bytes | None = None, *, interactive: bool = False) -> bytes:
     token.checkpoint()
     deadline = monotonic() + timeout
     stdin = subprocess.PIPE if payload is not None else subprocess.DEVNULL
-    with subprocess.Popen(command, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as child:
+    if interactive:
+        stdin = None
+    with subprocess.Popen(command, stdin=stdin, stdout=subprocess.PIPE,
+                          stderr=None if interactive else subprocess.DEVNULL) as child:
         try:
             while True:
                 token.checkpoint()
@@ -30,6 +33,8 @@ def _run(command: list[str], timeout: float, token: TurnToken,
             if child.poll() is None:
                 child.kill()
         token.checkpoint()
+        if child.returncode == 5:
+            raise AdapterError("Recording cancelled or too short.")
         if child.returncode == 3:
             raise AdapterError("Microphone access unavailable. Check macOS privacy settings.")
         if child.returncode:

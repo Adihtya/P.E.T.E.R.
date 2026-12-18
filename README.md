@@ -38,3 +38,9 @@ Call `peter.resample.prepare_audio(frame)` to convert a mono PCM16 AudioFrame to
 ## Playback diagnostic
 
 On macOS, `python3 -B -m peter.playback --offline` renders a test tone to memory. Apple audio components must be accessible. For audible output only, `python3 -B -m peter.playback --tone` plays one 250 ms tone on the current default output. Check headphone volume first. The diagnostic leaves system settings alone. Ctrl-C cancels.
+
+## One terminal voice turn
+
+Run `python3 -B -m peter.talk --limit 5` in a macOS terminal. Press Enter to authorize one recording, or type q and Enter to quit. Wait for “Recording” before speaking. Press Enter again to finish early. The default limit is 30 seconds. Ctrl-C discards the turn. The command reports duration and frame count, then exits.
+
+Add `--play` only if you want the processed voice replayed once on the default output. Check the output and headphone level first. Audio stays in memory. This is a two-press control, with no global shortcut or speech recognition.

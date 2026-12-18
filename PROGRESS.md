@@ -69,3 +69,7 @@ Seven focused tests passed in 0.042 s. All 44 tests passed in 0.836 s with nativ
 ## 2026-12-19 · M3E
 
 All 50 tests passed in 2.323 s including native offline rendering. The 440 Hz diagnostic produced 4,000 samples at 16 kHz with peak 0.01999. One approved live tone completed with exit 0 in 0.842 s including compilation and 250 ms playback. Audibility and physical stop latency were not measured. No microphone use. Next is M3F push-to-talk.
+
+## 2026-12-19 · M3F
+
+Seven focused control tests passed in 0.006 s. Full native-enabled discovery passed 57 tests in 1.437 s. The synthetic Swift helper checked wait, newline and invalid input and stopped after 4,096 of 8,000 possible samples. Piped CLI input was rejected with exit 1. No live microphone or speaker use. Physical stop latency remains unknown.

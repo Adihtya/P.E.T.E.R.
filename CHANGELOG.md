@@ -10,3 +10,4 @@
 - M3C added an explicit macOS microphone diagnostic with in-memory PCM, duration limits and cancellation. Live verification pending.
 - M3D added bounded mono conversion to 16 kHz with anti-alias filtering and lossless framing of partial tails.
 - M3E added explicit macOS playback, a ramped diagnostic tone, offline rendering and shared cancellable helper I/O.
+- M3F added an interactive Enter-to-start and Enter-to-finish command with optional replay and a 30-second ceiling.

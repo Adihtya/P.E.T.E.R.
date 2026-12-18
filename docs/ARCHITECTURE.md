@@ -55,3 +55,9 @@ Output length rounds up to a whole sample. Framing preserves the final short blo
 play(utterance, token) accepts up to 30 seconds of mono PCM16 at 8–192 kHz. The Python adapter compiles a temporary Swift helper, joins frames in order and sends audio through stdin. The player converts to float and uses AVAudioEngine's mixer at the source format. Live mode waits for dataPlayedBack. Offline mode manually renders into memory. Both modes require macOS audio components.
 
 Capture and playback share audio_process._run. It polls cancellation during compilation and I/O, terminates the helper on timeout or cancellation and discards raw error output. Whole-clip buffering and compilation add latency. Future push-to-talk integration must pass the active cancellation token. No audio adapter runs automatically.
+
+## M3F terminal control
+
+peter.talk uses a terminal start prompt, then delegates stop detection to the native helper. Only interactive capture inherits terminal input. After engine startup the helper polls for Enter in 20 ms intervals. A semaphore requests completion at the next tap buffer. Invalid input, timeout or a format failure discards the clip. The sample cap still applies. Fixed-duration capture requires the exact sample count.
+
+The Python coordinator shares a TurnToken through capture, conversion and optional playback. Ctrl-C interrupts the active operation and subprocess cleanup kills a running helper. There is one turn per invocation. No recording starts from the normal assistant CLI.
