@@ -22,3 +22,7 @@ The integration suite simulates recognition with synthetic silence and a mock tr
 ## M3A optional native check
 
 On macOS with Apple Swift command line tools, run `PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -v`. Check that test_native_pcm_round_trip ran. Without opt-in or the toolchain it skips. Compilation can take longer on a cold cache. Only synthetic samples enter the temporary WAV. The test never records or plays sound.
+
+## M3B device inventory
+
+Run `python3 -B -m unittest discover -s tests -p test_devices.py -v` for synthetic tests. Separately compare `python3 -B -m peter.devices` with `system_profiler SPAudioDataType` in a device-visible macOS terminal. Compare directions, defaults, channels and current rates. Only the probe lists nominal rate ranges. Avoid saving personal device names.

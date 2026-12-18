@@ -53,3 +53,7 @@ Next is M3 audio dependency review, then push-to-talk capture and playback.
 ## M3A · Audio format and dependency review
 
 Python wrote a synthetic 640-byte PCM16 block in a WAV container. Apple Swift 6.4.2 and AVFoundation decoded identical bytes on arm64 macOS 27.3. Three focused tests passed in 0.832 s and all 26 passed in 0.364 s with the native test enabled. These times include compilation and are not audio latency. The 30-second default budget is 960,000 raw bytes. No devices, downloads or new packages. M3B will investigate device discovery.
+
+## M3B · Device discovery
+
+Five focused tests passed. Full discovery with PETER_TEST_SWIFT=1 passed 31 tests in 0.691 s. A live read-only comparison matched System Profiler for two inputs and two outputs, their defaults, channels and 48 kHz current rates. Neither input advertised 16 kHz. One diagnostic run took 2.220 s including compilation. No capture or playback. Next is M3C microphone permission and bounded capture.

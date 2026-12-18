@@ -22,3 +22,7 @@ See [architecture](docs/ARCHITECTURE.md) and [progress](PROGRESS.md).
 See [roadmap](ROADMAP.md), [requirements](REQUIREMENTS.md), [testing](TESTING.md), [security](SECURITY.md) and [handover](HANDOVER.md).
 
 M3A verifies the audio format using synthetic samples. See [testing](TESTING.md) for the optional macOS Swift check. The terminal still uses text only.
+
+## List audio devices
+
+Run `python3 -B -m peter.devices` on macOS with Swift command line tools. This separate diagnostic prints input and output names, defaults, channel counts, current stream rates and advertised device rates. It opens no audio streams. Device names may be personal, so review output before sharing.

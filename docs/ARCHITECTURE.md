@@ -31,3 +31,9 @@ English, Hindi and Hinglish need separate speech and conversation evaluations. M
 The recognition boundary uses mono signed little-endian PCM16 at 16 kHz. A 20 ms processing block contains 320 samples or 640 bytes. A hardware callback may have a different format or length. Future adapters must convert before framing, preserve sample alignment and cap the final block at the remaining byte budget. Playback may retain a different rate.
 
 The optional Swift test reads a temporary synthetic WAV via AVFoundation and returns PCM on standard output. It exercises file decoding only. Production microphone audio should stay in memory.
+
+## M3B device discovery
+
+The Python diagnostic compiles devices.swift into a temporary directory and reads its JSON snapshot over stdout. The Swift helper queries Core Audio properties only. Each device contributes one row per active direction with streams. Names may repeat. Current rates describe virtual streams, while nominal ranges are device-wide. Neither proves that every format will work during capture. A missing default marker may mean the default property was unavailable.
+
+Run discovery on demand outside the turn loop. Recheck the default and actual format at capture time. Handle route changes and convert supported input to the recognition format before framing. Never treat an empty sandbox inventory as proof that hardware is absent.

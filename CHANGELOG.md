@@ -6,3 +6,4 @@
 - M1 introduced the offline greeting loop.
 - M2B–G added contracts, configuration validation, state transitions, cancellation, adapter error recovery and synthetic integration tests. No dependency changes.
 - M3A added a raw audio byte budget and optional Python-to-AVFoundation compatibility check.
+- M3B added a read-only macOS endpoint inventory with a separate diagnostic command.
