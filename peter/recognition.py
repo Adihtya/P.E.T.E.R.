@@ -37,7 +37,7 @@ class LocalRecognizer:
         if not any(any(f.samples) for f in audio.frames):
             return Transcript("")
         command = [self.executable, "-m", str(self.model), "-l", self.language,
-                   "-ng", "-nt", "-np", "-f", "-"]
+                   "-ng", "-nt", "-np", "-otxt", "-of", "-", "-f", "-"]
         try:
             raw = _run(command, 90, self.token, data)
             text = raw.decode("utf-8")

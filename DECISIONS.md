@@ -14,3 +14,7 @@ Prefer the installed whisper.cpp 1.9.6 CLI for an isolated trial. It accepts a l
 [Upstream estimates](https://github.com/ggml-org/whisper.cpp#memory-usage) for multilingual base are 142 MiB storage and about 388 MB memory. Small increases these to 466 MiB and about 852 MB. Neither figure measures this Mac. Start with base, compare larger models only after separate approval. [OpenAI licenses the weights under MIT](https://github.com/openai/whisper#license). The English-only variants cannot serve the multilingual target.
 
 Candidate [converted weights](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin) have 147951465 bytes and SHA-256 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe from publisher metadata. No automatic download or redistribution.
+
+## M4D · Selected backend
+
+Use the existing MIT whisper.cpp 1.9.6 CLI and approved multilingual Base in CPU mode. Explicit text stdout is required with stdin input on this installation.

@@ -20,6 +20,7 @@ class RecognitionTests(TestCase):
         self.assertEqual(self.recognizer.transcribe(self.audio), Transcript("VS Code खोलो"))
         command, _, _, payload = self.run.call_args.args
         self.assertEqual(command[-2:], ["-f", "-"])
+        self.assertEqual(command[-5:], ["-otxt", "-of", "-", "-f", "-"])
         with wave.open(BytesIO(payload)) as wav:
             self.assertEqual(wav.getparams()[:4], (1, 2, 16000, 2))
             self.assertEqual(wav.readframes(2), b"abcd")

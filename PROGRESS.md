@@ -91,3 +91,7 @@ Local CLI discovery and pinned base integrity checks passed four synthetic tests
 ## M4C · Offline adapter
 
 Five mocked adapter tests passed. WAV bytes travel through stdin. Language choices are auto, en and hi. A successful fixture test does not verify real inference. No weights installed during adapter development.
+
+## M4D · English smoke test
+
+Aditya approved multilingual Base. Verified pinned SHA-256 locally. The initial CLI call returned empty stdout despite exit 0. Explicit -otxt -of - returned “Hello Peter, open the calendar.” from a Samantha fixture with no output file. Added a real opt-in regression test. The ignored weights stay local.
