@@ -33,3 +33,7 @@ Four state tests cover text and audio paths, recovery, rejected transitions and 
 ## M2D · Cancellation
 
 Added per-turn cancellation and recoverable adapter errors. Cancellation takes effect at checkpoints. It cannot preempt blocking calls.
+
+## M2E · Core integration
+
+Integrated text and optional synthetic audio turns. Known adapter failures emit a fixed message. Unexpected errors propagate after state cleanup. Only terminal input can issue /quit.
