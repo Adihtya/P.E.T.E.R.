@@ -21,3 +21,7 @@ Discuss local audio dependencies, then build push-to-talk capture and playback. 
 ## M2A · Documentation
 
 Established project instructions, decisions, roadmap, security and test procedures. No runtime change.
+
+## M2B · Contracts
+
+Added immutable records, adapter protocols and offline configuration. The default 20 ms mono PCM16 frame is 640 bytes. No device is opened.
