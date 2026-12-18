@@ -29,3 +29,7 @@ Added immutable records, adapter protocols and offline configuration. The defaul
 ## M2C · Lifecycle
 
 Four state tests cover text and audio paths, recovery, rejected transitions and terminal shutdown. Confirmation and execution remain unreachable.
+
+## M2D · Cancellation
+
+Added per-turn cancellation and recoverable adapter errors. Cancellation takes effect at checkpoints. It cannot preempt blocking calls.
