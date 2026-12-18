@@ -35,3 +35,8 @@ class AssistantConfig:
     @property
     def frame_bytes(self) -> int:
         return self.sample_rate * self.frame_duration_ms // 1000 * self.sample_width
+
+    @property
+    def max_recording_bytes(self) -> int:
+        """Raw PCM budget, independent of how capture callbacks split frames."""
+        return self.sample_rate * self.channels * self.sample_width * self.max_recording_seconds

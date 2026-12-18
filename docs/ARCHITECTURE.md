@@ -25,3 +25,9 @@ Contracts describe signed little-endian PCM16 buffers. AudioFrame checks byte al
 - NED stays in its own project. A future experimental adapter may expose story generation through a text function. It has no authority to run commands.
 
 English, Hindi and Hinglish need separate speech and conversation evaluations. Matching greetings does not establish language understanding.
+
+## M3A audio format
+
+The recognition boundary uses mono signed little-endian PCM16 at 16 kHz. A 20 ms processing block contains 320 samples or 640 bytes. A hardware callback may have a different format or length. Future adapters must convert before framing, preserve sample alignment and cap the final block at the remaining byte budget. Playback may retain a different rate.
+
+The optional Swift test reads a temporary synthetic WAV via AVFoundation and returns PCM on standard output. It exercises file decoding only. Production microphone audio should stay in memory.

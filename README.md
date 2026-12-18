@@ -20,3 +20,5 @@ See [architecture](docs/ARCHITECTURE.md) and [progress](PROGRESS.md).
 ## Development
 
 See [roadmap](ROADMAP.md), [requirements](REQUIREMENTS.md), [testing](TESTING.md), [security](SECURITY.md) and [handover](HANDOVER.md).
+
+M3A verifies the audio format using synthetic samples. See [testing](TESTING.md) for the optional macOS Swift check. The terminal still uses text only.

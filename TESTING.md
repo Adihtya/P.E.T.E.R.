@@ -18,3 +18,7 @@ print(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)'
 ```
 
 The integration suite simulates recognition with synthetic silence and a mock transcript. It checks cancellation while a worker waits, silent responses, terminal-only quit, missing recognition and CLI behavior.
+
+## M3A optional native check
+
+On macOS with Apple Swift command line tools, run `PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -v`. Check that test_native_pcm_round_trip ran. Without opt-in or the toolchain it skips. Compilation can take longer on a cold cache. Only synthetic samples enter the temporary WAV. The test never records or plays sound.

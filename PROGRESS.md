@@ -49,3 +49,7 @@ M2A–F commit sequence on main: 9145c11, a899e96, 080454e, df63a06, 5ec09eb, 94
 A fresh token keeps a previous turn's cancellation separate from the next turn. Why must a future player also check for cancellation between audio chunks?
 
 Next is M3 audio dependency review, then push-to-talk capture and playback.
+
+## M3A · Audio format and dependency review
+
+Python wrote a synthetic 640-byte PCM16 block in a WAV container. Apple Swift 6.4.2 and AVFoundation decoded identical bytes on arm64 macOS 27.3. Three focused tests passed in 0.832 s and all 26 passed in 0.364 s with the native test enabled. These times include compilation and are not audio latency. The 30-second default budget is 960,000 raw bytes. No devices, downloads or new packages. M3B will investigate device discovery.
