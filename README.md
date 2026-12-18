@@ -16,3 +16,7 @@ Try Hi, Hello, Namaste or नमस्ते. Type /quit to leave. Other text ge
 Keep future recordings, weights and databases under private/. Ignore rules are a precaution, not access control.
 
 See [architecture](docs/ARCHITECTURE.md) and [progress](PROGRESS.md).
+
+## Development
+
+See [roadmap](ROADMAP.md), [requirements](REQUIREMENTS.md), [testing](TESTING.md), [security](SECURITY.md) and [handover](HANDOVER.md).

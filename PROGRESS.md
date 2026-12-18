@@ -17,3 +17,7 @@ Passing functions into Assistant lets a test supply a transcript without recordi
 ## Next · Milestone 2
 
 Discuss local audio dependencies, then build push-to-talk capture and playback. Verify microphone permission denial, clean stop and a local round trip before adding recognition and custom synthesis. V1 still requires offline voice, basic conversation, persistent memory and permission-controlled Mac commands.
+
+## M2A · Documentation
+
+Established project instructions, decisions, roadmap, security and test procedures. No runtime change.
