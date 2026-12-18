@@ -26,3 +26,7 @@ On macOS with Apple Swift command line tools, run `PETER_TEST_SWIFT=1 python3 -B
 ## M3B device inventory
 
 Run `python3 -B -m unittest discover -s tests -p test_devices.py -v` for synthetic tests. Separately compare `python3 -B -m peter.devices` with `system_profiler SPAudioDataType` in a device-visible macOS terminal. Compare directions, defaults, channels and current rates. Only the probe lists nominal rate ranges. Avoid saving personal device names.
+
+## M3C synthetic capture
+
+Run `PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -p test_capture.py -v`. The native synthetic branch bypasses permissions and the microphone. Failure exits simulate denial and device errors. After explicit consent only, use the README diagnostic and verify byte count equals twice the rate times seconds. Check the microphone indicator clears. Never commit recordings.

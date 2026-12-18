@@ -26,3 +26,7 @@ M3A verifies the audio format using synthetic samples. See [testing](TESTING.md)
 ## List audio devices
 
 Run `python3 -B -m peter.devices` on macOS with Swift command line tools. This separate diagnostic prints input and output names, defaults, channel counts, current stream rates and advertised device rates. It opens no audio streams. Device names may be personal, so review output before sharing.
+
+## One-shot microphone diagnostic (macOS)
+
+Only when ready to record, run `python3 -B -m peter.capture --record 2`. This explicitly requests two seconds from the current default microphone. macOS may request permission. Use Ctrl-C to cancel. Valid durations are whole seconds from 1 to 30. The command prints only the rate, byte count and whether any samples were nonzero. It does not play or save audio. Nonzero samples do not establish speech quality. Normal assistant startup never starts capture.

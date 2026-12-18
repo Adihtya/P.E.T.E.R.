@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.peter.capture</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Capture a short local microphone sample when you explicitly request it.</string>
+</dict>
+</plist>

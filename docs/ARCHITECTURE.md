@@ -37,3 +37,9 @@ The optional Swift test reads a temporary synthetic WAV via AVFoundation and ret
 The Python diagnostic compiles devices.swift into a temporary directory and reads its JSON snapshot over stdout. The Swift helper queries Core Audio properties only. Each device contributes one row per active direction with streams. Names may repeat. Current rates describe virtual streams, while nominal ranges are device-wide. Neither proves that every format will work during capture. A missing default marker may mean the default property was unavailable.
 
 Run discovery on demand outside the turn loop. Recheck the default and actual format at capture time. Handle route changes and convert supported input to the recognition format before framing. Never treat an empty sandbox inventory as proof that hardware is absent.
+
+## M3C one-shot capture
+
+capture(seconds, consent=True, token=...) builds a temporary native helper with an embedded microphone usage description. The helper checks AVFoundation authorization before opening the default input. The tap takes channel zero from planar float buffers, clamps to signed PCM16 and trims the final buffer. On success the engine stops before writing a little-endian UInt32 rate and exactly rate × seconds × 2 PCM bytes to a private pipe. Python validates the payload and returns one native-rate AudioFrame. At 48 kHz the 30 s raw limit is 2,880,000 bytes before temporary copies. M3D will resample and frame.
+
+The limit counts captured samples. A stalled tap has one extra second of wall-clock timeout. Python polls for cancellation every 50 ms while waiting and kills the helper on cancellation. This is a polling interval, not measured stop latency. Recompilation and permission prompts add startup time. Capture is separate from the assistant loop.

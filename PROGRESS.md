@@ -57,3 +57,7 @@ Python wrote a synthetic 640-byte PCM16 block in a WAV container. Apple Swift 6.
 ## M3B · Device discovery
 
 Five focused tests passed. Full discovery with PETER_TEST_SWIFT=1 passed 31 tests in 0.691 s. A live read-only comparison matched System Profiler for two inputs and two outputs, their defaults, channels and 48 kHz current rates. Neither input advertised 16 kHz. One diagnostic run took 2.220 s including compilation. No capture or playback. Next is M3C microphone permission and bounded capture.
+
+## 2026-12-19 · M3C implementation
+
+Six focused tests passed in 0.643 s and all 37 passed in 1.154 s with native checks enabled. Two synthetic 4,096-sample buffers yielded exactly 8,000 samples (16,000 bytes) at 8 kHz. Tested bounds, cancellation, timeout, malformed payloads and simulated permission/device failures. Live authorization, recording and stop latency remain unverified. No microphone accessed.
