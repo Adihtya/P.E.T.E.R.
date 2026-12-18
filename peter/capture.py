@@ -34,6 +34,8 @@ def capture(seconds: int, *, consent: bool, token: TurnToken | None = None,
 
 
 def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bool = False) -> AudioFrame:
+    if synthetic and seconds not in (1, 2):
+        raise ValueError("Synthetic fixtures are one or two seconds long")
     try:
         with tempfile.TemporaryDirectory() as tmp:
             binary = str(Path(tmp) / "capture")
@@ -44,7 +46,10 @@ def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bo
                   "__info_plist", "-Xlinker", str(source.with_suffix(".plist")),
                   "-o", binary], 120, token)
             mode = "--talk" if interactive else "--record"
-            args = ["--synthetic"] if synthetic else [mode, str(seconds)]
+            if synthetic:
+                args = ["--pipeline-fixture" if seconds == 2 else "--synthetic"]
+            else:
+                args = [mode, str(seconds)]
             data = _run([binary, *args], seconds + 35, token, interactive=interactive)
             return _decode(data, seconds, variable=interactive)
     except OSError as exc:

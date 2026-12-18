@@ -73,3 +73,9 @@ All 50 tests passed in 2.323 s including native offline rendering. The 440 Hz di
 ## 2026-12-19 · M3F
 
 Seven focused control tests passed in 0.006 s. Full native-enabled discovery passed 57 tests in 1.437 s. The synthetic Swift helper checked wait, newline and invalid input and stopped after 4,096 of 8,000 possible samples. Piped CLI input was rejected with exit 1. No live microphone or speaker use. Physical stop latency remains unknown.
+
+## 2026-12-19 · M3G integration
+
+Three focused tests and all 60 native-enabled tests passed (full run 2.679 s). One offline benchmark measured fixture generation 572.7 ms, conversion 85.5 ms and rendering 462.9 ms. Peak was 0.02008. Native stages include helper builds.
+
+One authorized two-second live capture and replay completed. Mono 48 kHz input yielded 192,000 bytes. Conversion produced 100 frames totaling 64,000 bytes at 16 kHz. Both contained nonzero PCM. Stage times were 2.592 s capture, 0.105 s conversion and 2.476 s playback including helper startup. No audio was saved or uploaded. This verifies M3C fixed capture and M3E playback completion. Audibility, live Enter-to-stop, physical cancellation latency and microphone indicator cleanup were not verified. No further live access authorized.

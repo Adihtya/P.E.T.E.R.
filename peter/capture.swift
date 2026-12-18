@@ -119,11 +119,29 @@ func synthetic() -> Clip {
     return clip
 }
 
+// Feed the actual tap buffer handler without requesting microphone access.
+func pipelineFixture() -> Clip {
+    let clip = Clip(rate: 48000, seconds: 2)
+    let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1)!
+    let block = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1024)!
+    block.frameLength = 1024
+    let channel = block.floatChannelData![0]
+    for start in stride(from: 0, to: clip.limit, by: 1024) {
+        for i in 0..<1024 {
+            channel[i] = 0.02 * Float(sin(2 * Double.pi * Double(start + i) / 48))
+        }
+        clip.append(block)
+    }
+    return clip
+}
+
 let args = CommandLine.arguments
 guard isatty(STDOUT_FILENO) == 0 else { exit(2) }
 let result: Clip
 if args.count == 2 && args[1] == "--synthetic" {
     result = synthetic()
+} else if args.count == 2 && args[1] == "--pipeline-fixture" {
+    result = pipelineFixture()
 } else {
     guard args.count == 3, ["--record", "--talk"].contains(args[1]), let seconds = Int(args[2]),
           (1...30).contains(seconds) else { exit(2) }

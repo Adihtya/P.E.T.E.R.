@@ -61,3 +61,7 @@ Capture and playback share audio_process._run. It polls cancellation during comp
 peter.talk uses a terminal start prompt, then delegates stop detection to the native helper. Only interactive capture inherits terminal input. After engine startup the helper polls for Enter in 20 ms intervals. A semaphore requests completion at the next tap buffer. Invalid input, timeout or a format failure discards the clip. The sample cap still applies. Fixed-duration capture requires the exact sample count.
 
 The Python coordinator shares a TurnToken through capture, conversion and optional playback. Ctrl-C interrupts the active operation and subprocess cleanup kills a running helper. There is one turn per invocation. No recording starts from the normal assistant CLI.
+
+## M3G integration check
+
+The two-second 48 kHz synthetic fixture sends a 1 kHz sine through the same Clip.append conversion and final-buffer trimming used by the microphone. The benchmark passes its output to prepare_audio and the offline renderer. It bypasses device capture, permission prompts and audible output. The original one-second 8 kHz fixture remains a capture-only boundary test.

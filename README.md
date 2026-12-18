@@ -44,3 +44,7 @@ On macOS, `python3 -B -m peter.playback --offline` renders a test tone to memory
 Run `python3 -B -m peter.talk --limit 5` in a macOS terminal. Press Enter to authorize one recording, or type q and Enter to quit. Wait for “Recording” before speaking. Press Enter again to finish early. The default limit is 30 seconds. Ctrl-C discards the turn. The command reports duration and frame count, then exits.
 
 Add `--play` only if you want the processed voice replayed once on the default output. Check the output and headphone level first. Audio stays in memory. This is a two-press control, with no global shortcut or speech recognition.
+
+## Verify the audio pipeline
+
+Run `python3 -B -m peter.audio_check` on macOS with Swift tools and audio engine access. This generates two seconds of synthetic audio, converts it to 16 kHz and renders to memory. No recording or audible output. See [M3G results](PROGRESS.md) for the separate one-time live test. Speech recognition remains pending.

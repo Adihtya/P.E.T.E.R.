@@ -55,3 +55,9 @@ Run `PETER_TEST_RENDER=1 PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s t
 ## M3F terminal controls
 
 Run `python3 -B -m unittest discover -s tests -p test_talk.py -v`. The opt-in native synthetic capture test also exercises the stop-key reader using a pipe, plus early completion on synthetic input. Piped input to the public talk command must fail before microphone access. Live recording and replay require separate consent. Check early stop, automatic stop, cancellation and indicator cleanup during live validation.
+
+## M3G integration
+
+Run `python3 -B -m peter.audio_check` for a single offline benchmark or `PETER_TEST_RENDER=1 PETER_TEST_SWIFT=1 python3 -B -m unittest discover -s tests -q` for all native checks. The benchmark includes Swift compilation and process startup in the first and last stages. The fixture is generated without waiting two seconds. Results do not predict conversational latency.
+
+Expect 192,000 input bytes, 100 mono 640-byte blocks, 32,000 rendered samples and peak 0.019–0.021. Live testing requires fresh consent. The previous one-time recording and playback permission is spent.
