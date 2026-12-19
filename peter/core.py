@@ -85,5 +85,5 @@ class Assistant:
 
 def basic_reply(text: str) -> str:
     if text.casefold() in {"hello", "hi", "namaste", "नमस्ते"}:
-        return "Hello, Aditya!"
+        return "Hello, Boss!"
     return "I can only respond to greetings so far."

@@ -118,6 +118,29 @@ Only explicit --play invokes playback. Missing clips fail without substitution.
 Reusing the exact audio preserves delivery without running a model. New sentences
 still require synthesis and separate evaluation. The normal CLI is unchanged.
 
+## M5E · Qwen comparison
+
+The standalone process sets Hugging Face offline mode before loading MLX.
+VoiceRouter passes an authorized English reference to QwenReference. Both
+weight files must pass size and SHA-256 checks. Qwen receives normalized
+PCM and the transcript in memory. Only the PCM chunk conversion helper is
+shared with peter.maya. No Maya weights are loaded. The sink rejects constant
+or full-scale output and matches the previous previews' peak amplitude of
+4400 before saving. Peak matching does not guarantee equal perceived loudness.
+
+## Preferred address
+
+basic_reply uses “Boss” for supported greetings. The address is presentation only and grants no permissions.
+
+## M5F · Offline voice trials
+
+voice_eval renders two fixed lines with one backend, closes it, then scores the
+24 kHz clips using in-memory 16 kHz conversion and Whisper Small. English
+requires the optional Qwen adapter. No silent substitution occurs. Trials
+write new private previews without changing the selected greetings.
+For subprocess input, a worker owns one communicate call while the caller checks
+the deadline and cancellation. This avoids losing pending writes on Python 3.12.
+
 ## V1 voice scope
 
 Plan only an English route for the conversational voice loop. Keep the language

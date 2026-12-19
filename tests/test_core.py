@@ -25,7 +25,7 @@ class TurnTests(unittest.TestCase):
 
     def test_greetings(self):
         for text in ("Hi", "HELLO", "नमस्ते", "Namaste"):
-            self.assertEqual(basic_reply(text), "Hello, Aditya!")
+            self.assertEqual(basic_reply(text), "Hello, Boss!")
 
     def test_command_is_only_text(self):
         self.assertEqual(basic_reply("open Safari"),

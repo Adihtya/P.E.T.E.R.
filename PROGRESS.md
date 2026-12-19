@@ -159,6 +159,31 @@ passed in 0.003 s and 125 full tests passed in 11.403 s. No playback.
 These are delivery references for future speech. Can a fixed recording alone
 control the tone of a new sentence?
 
+## 2026-12-20 · M5E Qwen comparison
+
+Maya2 previews did not meet the owner's realism goal. Preserved Maya2 and
+tested two English Qwen takes. Six focused tests passed in 0.002 s and 122
+full tests passed in 11.539 s on the independent Qwen branch. Both weight
+hashes matched. Output lengths were 2.480 and 2.160 s. Times including
+verification, loading and writing were 10.290 and 5.265 s. Peak footprints
+were 11.16 and 11.08 GB. Both local Whisper models matched both greetings.
+Transformers warned of a model type mismatch on both loads. Naturalness
+and speaker similarity await listening. No playback or training.
+
+Why can two clips with the same peak level sound different in loudness?
+
+## 2026-12-20 · Preferred address
+
+Changed greetings to “Boss”. The CLI smoke check and 20 focused tests passed. All 121 tests passed in 9.388 s. Both private greeting replacements matched their prompts with Whisper Small. No playback.
+
+## 2026-12-20 · M5F
+
+[Six trials](docs/evaluation/M5F.md) completed after fixing the Python 3.12
+slow pipe timeout. Seven evaluation tests passed in 0.143 s on system Python
+and 0.141 s on Python 3.12. Seven resampling tests passed. All 132 tests passed
+in 11.648 s. Both English lines matched. Hindi and mixed speech need listening
+review. Why might an accurate spoken English word score as an edit in Hinglish?
+
 ## 2026-12-20 · English voice scope
 
 The owner chose English only for V1 after reviewing the M5F trials. Hindi and
