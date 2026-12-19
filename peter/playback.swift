@@ -46,7 +46,13 @@ func run() throws {
             let count = min(remaining, block.frameCapacity)
             guard try engine.renderOffline(count, to: block) == .success,
                   block.frameLength == count else { exit(4) }
-            for i in 0..<Int(count) { peak = max(peak, abs(block.floatChannelData![0][i])) }
+            let offset = Int(clip.frameLength - remaining)
+            let rendered = block.floatChannelData![0]
+            for i in 0..<Int(count) {
+                // Reject any change large enough to alter a rounded PCM16 sample.
+                guard abs(rendered[i] - channel[offset + i]) < 0.5 / 32768 else { exit(6) }
+                peak = max(peak, abs(rendered[i]))
+            }
             remaining -= count
         }
         print(clip.frameLength, peak)

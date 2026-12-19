@@ -5,7 +5,7 @@ import wave
 
 from .contracts import AudioFrame, AudioUtterance
 from .errors import AdapterError
-from .playback import play
+from .playback import play, verify_offline
 from .voice_reference import ROOT
 
 TONES = ("professional", "friendly")
@@ -35,10 +35,15 @@ def greeting(tone: str) -> AudioUtterance:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("tone", choices=TONES)
-    parser.add_argument("--play", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--play", action="store_true")
+    mode.add_argument("--offline", action="store_true")
     args = parser.parse_args(argv)
     clip = greeting(args.tone)
-    if args.play:
+    if args.offline:
+        count, peak = verify_offline(clip)
+        print(f"{args.tone}: {count} samples, peak {peak:.5f}, no playback")
+    elif args.play:
         play(clip)
     else:
         print(f"{args.tone}: {len(clip.frames[0].samples)/48000:.3f} s, no playback")

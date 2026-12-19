@@ -55,3 +55,28 @@ class PlaybackTests(TestCase):
         count, peak = result.split()
         self.assertEqual(int(count), 4000)
         self.assertAlmostEqual(float(peak), 655 / 32768, places=5)
+
+    @patch("peter.playback._render")
+    def test_invalid_offline_report(self, render):
+        from peter.playback import verify_offline
+        for report in (b"", b"3999 0.2", b"4000 nan", b"4000 1.1"):
+            render.return_value = report
+            with self.assertRaises(AdapterError):
+                verify_offline(AudioUtterance((tone(),)))
+            self.assertTrue(render.call_args.kwargs["offline"])
+
+    @patch("peter.playback._run")
+    def test_offline_cancel_before_launch(self, run):
+        from peter.playback import verify_offline
+        token = TurnToken()
+        token.cancel()
+        with self.assertRaises(OperationCancelled):
+            verify_offline(AudioUtterance((tone(),)), token)
+        run.assert_not_called()
+
+    @skipUnless(os.getenv("PETER_TEST_RENDER") == "1", "requires offline engine")
+    def test_offline_speech_rate_partial_tail(self):
+        from peter.playback import verify_offline
+        pcm = struct.pack("<hhhh", -32768, -10, 40, 32767) * 512 + b"\x01\x00"
+        clip = AudioUtterance((AudioFrame(pcm[:510], 24000), AudioFrame(pcm[510:], 24000)))
+        self.assertEqual(verify_offline(clip), (2049, 1.0))

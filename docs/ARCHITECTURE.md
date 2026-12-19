@@ -141,6 +141,13 @@ write new private previews without changing the selected greetings.
 For subprocess input, a worker owns one communicate call while the caller checks
 the deadline and cancellation. This avoids losing pending writes on Python 3.12.
 
+## Offline render verification
+
+verify_offline uses the existing Swift manual renderer. Each output block is
+compared at its absolute offset to the input float buffer with a tolerance of
+half a PCM16 step. A mismatch fails the check. Python validates the sample count
+and peak. The greeting command makes --offline and --play mutually exclusive.
+
 ## V1 voice scope
 
 Plan only an English route for the conversational voice loop. Keep the language
