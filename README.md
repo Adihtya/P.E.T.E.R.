@@ -107,3 +107,9 @@ new owner-only WAV under private/voices. It uses the shared MLX environment.
 No playback, enrollment or change to the default assistant occurs.
 
 The default greeting addresses the owner as “Boss”.
+
+## M5F · Multilingual voice evaluation
+
+See the [six private preview trials](docs/evaluation/M5F.md) and TESTING.md.
+This diagnostic leaves the CLI and approved greetings unchanged. English needs
+the Qwen adapter from PR #3. Hindi and Hinglish use the installed Maya2 engine.

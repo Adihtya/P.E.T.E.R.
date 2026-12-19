@@ -1,4 +1,5 @@
 """Bounded subprocess communication for local audio adapters."""
+from concurrent.futures import ThreadPoolExecutor
 import subprocess
 from time import monotonic
 
@@ -15,23 +16,26 @@ def _run(command: list[str], timeout: float, token: TurnToken,
         stdin = None
     with subprocess.Popen(command, stdin=stdin, stdout=subprocess.PIPE,
                           stderr=None if interactive else subprocess.DEVNULL) as child:
-        try:
-            while True:
-                token.checkpoint()
-                if monotonic() >= deadline:
-                    raise AdapterError("Audio helper timed out.")
-                try:
-                    if payload is None:
-                        data, _ = child.communicate(timeout=0.05)
-                    else:
-                        data, _ = child.communicate(payload, timeout=0.05)
-                    break
-                except subprocess.TimeoutExpired:
-                    # communicate retains pending input across retries.
-                    payload = None
-        finally:
-            if child.poll() is None:
-                child.kill()
+        # Python 3.12 can stop writing pending input after a communicate timeout.
+        # Keep one writer and poll its future so cancellation stays responsive.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            try:
+                pending = pool.submit(child.communicate, payload) if payload is not None else None
+                while True:
+                    token.checkpoint()
+                    if monotonic() >= deadline:
+                        raise AdapterError("Audio helper timed out.")
+                    try:
+                        if pending is None:
+                            data, _ = child.communicate(timeout=0.05)
+                        else:
+                            data, _ = pending.result(timeout=0.05)
+                        break
+                    except (subprocess.TimeoutExpired, TimeoutError):
+                        continue
+            finally:
+                if child.poll() is None:
+                    child.kill()
         token.checkpoint()
         if child.returncode == 5:
             raise AdapterError("Recording cancelled or too short.")

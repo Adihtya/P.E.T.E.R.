@@ -124,3 +124,15 @@ For a permitted comparison run the README command twice under /usr/bin/time -l.
 Check each preview is ignored by Git, mode 0600, mono PCM16 at 24 kHz. Use
 temporary private 16 kHz copies for Whisper Base and Small. Compare lowercase
 English word sequences to PROMPT without logging the transcript.
+
+## M5F
+
+Run `python3 -B -m unittest discover -s tests -p test_voice_eval.py` and repeat
+under private/maya-env/bin/python. Check test_resample.py and test_playback.py
+including the slow pipe test on Python 3.12. With authorized reference files,
+Maya2 and Whisper Small available, run
+`private/maya-env/bin/python -B -m peter.voice_eval hi --reference sample --authorized`.
+Repeat with hinglish. For en the local Qwen weights and peter/qwen.py from
+PR #3 are required. Run one language at a time. Each creates two private WAVs.
+Only metrics and random file names are printed by the evaluator. Never log
+reference or recognition text. See docs/evaluation/M5F.md for limitations.

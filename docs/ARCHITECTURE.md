@@ -131,3 +131,12 @@ or full-scale output and matches the previous previews' peak amplitude of
 ## Preferred address
 
 basic_reply uses “Boss” for supported greetings. The address is presentation only and grants no permissions.
+
+## M5F · Offline voice trials
+
+voice_eval renders two fixed lines with one backend, closes it, then scores the
+24 kHz clips using in-memory 16 kHz conversion and Whisper Small. English
+requires the optional Qwen adapter. No silent substitution occurs. Trials
+write new private previews without changing the selected greetings.
+For subprocess input, a worker owns one communicate call while the caller checks
+the deadline and cancellation. This avoids losing pending writes on Python 3.12.

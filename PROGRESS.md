@@ -175,3 +175,11 @@ Why can two clips with the same peak level sound different in loudness?
 ## 2026-12-20 · Preferred address
 
 Changed greetings to “Boss”. The CLI smoke check and 20 focused tests passed. All 121 tests passed in 9.388 s. Both private greeting replacements matched their prompts with Whisper Small. No playback.
+
+## 2026-12-20 · M5F
+
+[Six trials](docs/evaluation/M5F.md) completed after fixing the Python 3.12
+slow pipe timeout. Seven evaluation tests passed in 0.143 s on system Python
+and 0.141 s on Python 3.12. Seven resampling tests passed. All 132 tests passed
+in 11.648 s. Both English lines matched. Hindi and mixed speech need listening
+review. Why might an accurate spoken English word score as an edit in Hinglish?

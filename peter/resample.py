@@ -60,7 +60,7 @@ def prepare_audio(source: AudioFrame, config: AssistantConfig = AssistantConfig(
     token.checkpoint()
     if source.channels != 1 or config.sample_rate != TARGET:
         raise ValueError("Expected mono input and a 16 kHz target")
-    if source.sample_rate not in (16000, 32000, 44100, 48000, 88200, 96000):
+    if source.sample_rate not in (16000, 24000, 32000, 44100, 48000, 88200, 96000):
         raise ValueError("Unsupported input rate")
     if len(source.samples) > source.sample_rate * source.sample_width * config.max_recording_seconds:
         raise ValueError("Capture exceeds duration limit")
