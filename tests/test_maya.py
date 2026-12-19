@@ -42,3 +42,41 @@ class MayaTests(unittest.TestCase):
     def test_no_substitution(self):
         with self.assertRaisesRegex(AdapterError, "preset"):
             maya.MayaPreset(maya.Speaker("other"), "en", maya.TurnToken())
+
+    def test_preset_default(self):
+        self.assertEqual(maya.select([]), (maya.MayaPreset, maya.Speaker("Siddhant")))
+
+    def test_requires_both_flags_before_reading(self):
+        with patch("peter.maya.prepare") as read, patch("sys.stderr"):
+            for args in (["--reference", "test"], ["--authorized"], ["--reference", "test", "--auth"]):
+                with self.assertRaises(SystemExit):
+                    maya.select(args)
+            read.assert_not_called()
+
+    def test_reference_never_defaults_to_preset(self):
+        with self.assertRaises(AdapterError):
+            maya.MayaReference.parameters(maya.Speaker("Siddhant"), "en")
+
+    def test_conditioning(self):
+        from peter.synthesis import Reference
+        ref = Reference(maya.AudioFrame(bytes([0, 128]) * 72000, 24000),
+                        "Synthetic fixture", "en", True)
+        with patch("peter.maya.prepare", return_value=(ref, None)) as read:
+            backend, speaker = maya.select(["--reference", "test", "--authorized"])
+            read.assert_called_once_with("test", "en", authorized=True)
+        options = backend.parameters(speaker, "en")
+        self.assertNotIn("voice", options)
+        self.assertEqual(options["conditioning"], "icl")
+        self.assertEqual(options["ref_audio"][0], -1)
+        self.assertEqual(options["ref_text"], ref.transcript)
+        with self.assertRaises(AdapterError):
+            backend.parameters(speaker, "hi")
+
+    def test_private_unique_wav(self):
+        import wave
+        with TemporaryDirectory() as d, patch("peter.maya.ROOT", Path(d)):
+            first = maya.save_preview(bytes(480))
+            self.assertNotEqual(first, maya.save_preview(bytes(240)))
+            self.assertEqual(first.stat().st_mode & 0o777, 0o600)
+            with wave.open(str(first)) as wav:
+                self.assertEqual(wav.getparams()[:4], (1, 2, 24000, 240))

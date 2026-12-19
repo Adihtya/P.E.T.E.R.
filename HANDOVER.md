@@ -1,5 +1,8 @@
-# Handover · M5D preset verified
+# Handover · M5E private preview generated
 
-Read AGENTS.md and SECURITY.md. Use separate PR branches and leave merging to Aditya. Maya2 Native and Mimi are local. See TESTING.md and PROGRESS.md for the preset check. The normal CLI remains text-only. No recording or playback permission is active.
-
-Next is M5E reference conditioning. The authorized local reference passed preparation. Check speaker encoder requirements and discuss any additional weights before use. Keep references, generated audio, transcripts and embeddings private. Preserve NED and unrelated files.
+Read AGENTS.md and SECURITY.md. Leave PR merges to Aditya unless explicitly requested.
+Maya2 and Mimi are local. Reference-only conditioning worked for one English
+greeting. No new speaker encoder, enrollment or playback. No live consent is
+active. Keep all voice material private. See TESTING.md and PROGRESS.md.
+Next is M5F English, Hindi and Hinglish evaluation. Ask before audible review.
+Keep NED separate and preserve unrelated files.

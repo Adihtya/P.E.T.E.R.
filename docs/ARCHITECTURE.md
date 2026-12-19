@@ -99,3 +99,13 @@ RMS is the square root of the mean squared sample amplitude. Both peak and RMS d
 ## M5D · English preset diagnostic
 
 Run peter.maya as a separate process so offline Hugging Face settings precede MLX imports. MayaPreset checks both local shards and the tokenizer against pinned sizes and SHA-256 values before loading. The preset accepts only Siddhant and English and rejects reference profiles. VoiceRouter bounds the PCM16 chunks. The engine generates a whole result before splitting, so cancellation can be delayed during inference. The measuring sink discards the clip after reporting levels and time. Offline library settings are not a network sandbox.
+
+## M5E · In-context reference
+
+The diagnostic requires both flags before calling prepare. MayaReference reuses
+the preset lifecycle but supplies normalized PCM, exact text and English language
+codes instead of a voice name. Maya2 uses the example during generation (icl).
+It needs no separate speaker encoder and makes no permanent weight changes.
+The router bounds output before level checks and a unique 0600 WAV write.
+The normal assistant has no access to the authorization flag. Offline settings
+apply to the standalone process. File permissions do not encrypt the preview.
