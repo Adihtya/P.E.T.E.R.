@@ -110,6 +110,24 @@ The router bounds output before level checks and a unique 0600 WAV write.
 The normal assistant has no access to the authorization flag. Offline settings
 apply to the standalone process. File permissions do not encrypt the preview.
 
+## Fixed greetings
+
+peter.greetings maps professional and friendly to same-named private WAVs.
+It validates the file and returns an AudioUtterance for the existing player.
+Only explicit --play invokes playback. Missing clips fail without substitution.
+Reusing the exact audio preserves delivery without running a model. New sentences
+still require synthesis and separate evaluation. The normal CLI is unchanged.
+
+## M5E · Qwen comparison
+
+The standalone process sets Hugging Face offline mode before loading MLX.
+VoiceRouter passes an authorized English reference to QwenReference. Both
+weight files must pass size and SHA-256 checks. Qwen receives normalized
+PCM and the transcript in memory. Only the PCM chunk conversion helper is
+shared with peter.maya. No Maya weights are loaded. The sink rejects constant
+or full-scale output and matches the previous previews' peak amplitude of
+4400 before saving. Peak matching does not guarantee equal perceived loudness.
+
 ## Preferred address
 
 basic_reply uses “Boss” for supported greetings. The address is presentation only and grants no permissions.
