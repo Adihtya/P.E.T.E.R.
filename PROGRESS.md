@@ -140,6 +140,25 @@ Repeat verification passed 6 focused tests in 0.004 s and all 116 tests in 10.20
 
 Why might loading the model for every reply make a conversation slower?
 
+## M5E · English reference preview
+
+11 focused tests passed in 0.006 s and 121 full tests in 11.422 s. One local icl
+run produced 2.800 s of audio at −17.9 dBFS peak in 10.269 s including model
+verification and load. Peak footprint was 7,049,892,832 bytes. Verified Git
+exclusion and mode 0600. Whisper Small matched the nine-word prompt exactly after
+normalization. Base returned nine words without an exact match. No listening
+test or speaker similarity assessment. Next is M5F multilingual evaluation.
+
+Why can two voices transcribe to the same words and still sound different?
+
+## 2026-12-20 · Approved English greetings
+
+Preserved both approved Qwen takes as private WAVs and verified byte equality.
+Professional lasts 2.880 s and friendly lasts 3.520 s. Four focused tests
+passed in 0.003 s and 125 full tests passed in 11.403 s. No playback.
+These are delivery references for future speech. Can a fixed recording alone
+control the tone of a new sentence?
+
 ## 2026-12-20 · M5E Qwen comparison
 
 Maya2 previews did not meet the owner's realism goal. Preserved Maya2 and

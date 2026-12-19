@@ -101,6 +101,19 @@ python3 -B -m timeit -n 1 -r 3 -s 'from peter.resample import AudioFrame, refere
 Run `python3 -B -m unittest discover -s tests -p test_maya.py` without weights.
 For the approved Mac experiment use Python 3.12 with mlx-audio==0.6.12, [Maya2 Native](https://huggingface.co/maya-research/maya2-native/tree/87a83efdd6551e038246b6b37836a6264713eec3) under private/models/maya2-native including backbone, voices and config files. Cache the Mimi tokenizer `tokenizer-e351c8d8-checkpoint125.safetensors` from kyutai/moshiko-pytorch-bf16 under HF_HOME=$PWD/private/maya-cache. Run `/usr/bin/time -l private/maya-env/bin/python -B -m peter.maya`. Require successful exit and nonconstant audio. Record duration, peak, wall time and maximum resident size. This does not measure speaker similarity.
 
+## M5E · Private preview
+
+Repeat M5D focused tests. With explicit reference permission follow README.md.
+Check the output is ignored by Git, mode 0600, 24 kHz mono PCM16 and nonconstant.
+For intelligibility, resample a temporary private copy to 16 kHz and compare
+English Whisper Base and Small words with the fixed greeting, lowercasing and
+ignoring punctuation. Discard the copy. Do not log transcripts. This check cannot
+measure speaker similarity. Audible review requires fresh consent.
+
+Run `python3 -B -m unittest discover -s tests -p test_greetings.py` for temporary
+fixtures and mocked playback. Use the README commands without --play to check
+the two local files silently.
+
 ## M5E · Qwen comparison
 
 Use the M5D Python environment. With approval, provision the JSON, TXT and
