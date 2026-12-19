@@ -113,3 +113,14 @@ measure speaker similarity. Audible review requires fresh consent.
 Run `python3 -B -m unittest discover -s tests -p test_greetings.py` for temporary
 fixtures and mocked playback. Use the README commands without --play to check
 the two local files silently.
+
+## M5E · Qwen comparison
+
+Use the M5D Python environment. With approval, provision the JSON, TXT and
+safetensors files from [Qwen3-TTS 0.6B Base BF16](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16/tree/1eccf1cb2519b5a4e8a95b5f0544f3303568164f)
+(Apache 2.0) preserving the speech_tokenizer directory under private/models/qwen3-tts-base.
+Run `python3 -B -m unittest discover -s tests -p test_qwen.py` without weights.
+For a permitted comparison run the README command twice under /usr/bin/time -l.
+Check each preview is ignored by Git, mode 0600, mono PCM16 at 24 kHz. Use
+temporary private 16 kHz copies for Whisper Base and Small. Compare lowercase
+English word sequences to PROMPT without logging the transcript.

@@ -11,3 +11,5 @@ The owner prefers both Qwen greetings. Preserve professional for planning
 and friendly for returning to work as suggested uses. See README.md.
 No automatic playback. Evaluate both styles on new sentences before claiming
 general tone control. Keep Maya files and the shared environment intact.
+
+The Qwen adapter is available for English. Check the model-type warning and memory footprint before integration.

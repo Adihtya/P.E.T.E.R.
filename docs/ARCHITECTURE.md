@@ -117,3 +117,13 @@ It validates the file and returns an AudioUtterance for the existing player.
 Only explicit --play invokes playback. Missing clips fail without substitution.
 Reusing the exact audio preserves delivery without running a model. New sentences
 still require synthesis and separate evaluation. The normal CLI is unchanged.
+
+## M5E · Qwen comparison
+
+The standalone process sets Hugging Face offline mode before loading MLX.
+VoiceRouter passes an authorized English reference to QwenReference. Both
+weight files must pass size and SHA-256 checks. Qwen receives normalized
+PCM and the transcript in memory. Only the PCM chunk conversion helper is
+shared with peter.maya. No Maya weights are loaded. The sink rejects constant
+or full-scale output and matches the previous previews' peak amplitude of
+4400 before saving. Peak matching does not guarantee equal perceived loudness.
