@@ -47,3 +47,11 @@ class Greetings(unittest.TestCase):
         path.symlink_to(self.folder / "professional.wav")
         with self.assertRaises(g.AdapterError):
             g.greeting("friendly")
+
+    def test_offline_never_plays(self):
+        with patch.object(g, "verify_offline", return_value=(1, 0.1)) as verify, patch("builtins.print"):
+            g.main(["friendly", "--offline"])
+            verify.assert_called_once_with(g.greeting("friendly"))
+        with patch("sys.stderr"), self.assertRaises(SystemExit):
+            g.main(["friendly", "--offline", "--play"])
+        self.play.assert_not_called()

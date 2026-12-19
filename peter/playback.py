@@ -41,6 +41,19 @@ def _render(audio: AudioUtterance, token: TurnToken, *, offline: bool) -> bytes:
         raise AdapterError("Unable to launch playback helper.") from exc
 
 
+def verify_offline(audio: AudioUtterance, token: TurnToken | None = None) -> tuple[int, float]:
+    """Verify the native render without opening the physical output."""
+    result = _render(audio, token or TurnToken(), offline=True)
+    try:
+        count, peak = result.split()
+        samples, level = int(count), float(peak)
+    except ValueError as exc:
+        raise AdapterError("Invalid offline render report.") from exc
+    if samples != sum(len(f.samples) // 2 for f in audio.frames) or not 0 <= level <= 1:
+        raise AdapterError("Unexpected offline sample count or level.")
+    return samples, level
+
+
 def play(audio: AudioUtterance, token: TurnToken | None = None) -> None:
     """Play a bounded utterance at its own rate on the default output."""
     _render(audio, token or TurnToken(), offline=False)
@@ -55,8 +68,8 @@ def main() -> None:
     audio = AudioUtterance((test_tone(),))
     try:
         if args.offline:
-            frames, peak = _render(audio, TurnToken(), offline=True).split()
-            print(f"Offline: {int(frames)} samples, peak {float(peak):.5f}")
+            frames, peak = verify_offline(audio)
+            print(f"Offline: {frames} samples, peak {peak:.5f}")
         else:
             play(audio)
     except AdapterError as exc:

@@ -125,6 +125,15 @@ Check each preview is ignored by Git, mode 0600, mono PCM16 at 24 kHz. Use
 temporary private 16 kHz copies for Whisper Base and Small. Compare lowercase
 English word sequences to PROMPT without logging the transcript.
 
+## M5H offline rendering
+
+Run unittest discovery for test_greetings.py and test_playback.py with
+PETER_TEST_RENDER=1. Use the two README offline greeting checks. For saved
+24 kHz mono PCM16 previews, split PCM at 15,360-byte boundaries, preserve the
+last partial frame, and pass the AudioUtterance to playback.verify_offline.
+Compare the count with the WAV header. No live consent is required for these
+memory-only tests. See docs/evaluation/M5H.md.
+
 ## M5F
 
 Run `python3 -B -m unittest discover -s tests -p test_voice_eval.py` and repeat

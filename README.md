@@ -93,6 +93,12 @@ This uses the local WAV and matching text described above. Each run saves a new
 owner-only preview under private/voices. It persists until removed. No playback
 or enrollment occurs. Omitting both flags runs the preset diagnostic.
 
+## Verify English greetings silently
+
+Run `python3 -B -m peter.greetings professional --offline` or replace professional
+with friendly. This checks native rendering in memory. See the
+[M5H results](docs/evaluation/M5H.md).
+
 ## Approved greetings
 
 Use `python3 -B -m peter.greetings professional` for the morning greeting or

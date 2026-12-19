@@ -184,6 +184,13 @@ and 0.141 s on Python 3.12. Seven resampling tests passed. All 132 tests passed
 in 11.648 s. Both English lines matched. Hindi and mixed speech need listening
 review. Why might an accurate spoken English word score as an edit in Hinglish?
 
+## 2026-12-20 · M5H offline acceptance
+
+[Five clips](docs/evaluation/M5H.md) passed offline rendering. Five greeting tests
+passed in 0.005 s, nine playback tests in 1.738 s and all 142 tests on the M5H
+branch in 10.097 s. This branch was tested independently of pending PR #8.
+What can still delay audible speech after the first audio frame is available?
+
 ## 2026-12-20 · English voice scope
 
 The owner chose English only for V1 after reviewing the M5F trials. Hindi and
