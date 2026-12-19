@@ -78,3 +78,11 @@ Run `python3 -B -m peter.voice_reference sample --language en --authorized` only
 ## M5D · Offline Maya2 preset check
 
 The optional preset diagnostic uses Python 3.12 and mlx-audio 0.6.12 in an isolated environment. After provisioning, run `private/maya-env/bin/python -B -m peter.maya`. It measures one English greeting in memory. It does not play sound, read a reference or enable speech in the normal CLI. See TESTING.md for prerequisites.
+
+## M5E · Private English preview
+
+With the M5D setup and permission for the specific speaker, run
+`private/maya-env/bin/python -B -m peter.maya --reference sample --authorized`.
+This uses the local WAV and matching text described above. Each run saves a new
+owner-only preview under private/voices. It persists until removed. No playback
+or enrollment occurs. Omitting both flags runs the preset diagnostic.

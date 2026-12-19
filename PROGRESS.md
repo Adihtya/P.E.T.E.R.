@@ -139,3 +139,14 @@ Six focused tests passed in 0.003 s. All 116 tests passed in 10.915 s including 
 Repeat verification passed 6 focused tests in 0.004 s and all 116 tests in 10.208 s. A second process generated 2.560 s at −8.7 dBFS in 8.058 s including verification and loading. Peak footprint was 5,932,127,032 bytes. These two timings do not isolate generation speed.
 
 Why might loading the model for every reply make a conversation slower?
+
+## M5E · English reference preview
+
+11 focused tests passed in 0.006 s and 121 full tests in 11.422 s. One local icl
+run produced 2.800 s of audio at −17.9 dBFS peak in 10.269 s including model
+verification and load. Peak footprint was 7,049,892,832 bytes. Verified Git
+exclusion and mode 0600. Whisper Small matched the nine-word prompt exactly after
+normalization. Base returned nine words without an exact match. No listening
+test or speaker similarity assessment. Next is M5F multilingual evaluation.
+
+Why can two voices transcribe to the same words and still sound different?
