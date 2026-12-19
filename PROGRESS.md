@@ -150,3 +150,11 @@ normalization. Base returned nine words without an exact match. No listening
 test or speaker similarity assessment. Next is M5F multilingual evaluation.
 
 Why can two voices transcribe to the same words and still sound different?
+
+## 2026-12-20 · Approved English greetings
+
+Preserved both approved Qwen takes as private WAVs and verified byte equality.
+Professional lasts 2.880 s and friendly lasts 3.520 s. Four focused tests
+passed in 0.003 s and 125 full tests passed in 11.403 s. No playback.
+These are delivery references for future speech. Can a fixed recording alone
+control the tone of a new sentence?
