@@ -158,3 +158,11 @@ Professional lasts 2.880 s and friendly lasts 3.520 s. Four focused tests
 passed in 0.003 s and 125 full tests passed in 11.403 s. No playback.
 These are delivery references for future speech. Can a fixed recording alone
 control the tone of a new sentence?
+
+## 2026-12-20 · M5F
+
+[Six trials](docs/evaluation/M5F.md) completed after fixing the Python 3.12
+slow pipe timeout. Seven evaluation tests passed in 0.143 s on system Python
+and 0.141 s on Python 3.12. Seven resampling tests passed. All 132 tests passed
+in 11.648 s. Both English lines matched. Hindi and mixed speech need listening
+review. Why might an accurate spoken English word score as an edit in Hinglish?

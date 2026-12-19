@@ -117,3 +117,12 @@ It validates the file and returns an AudioUtterance for the existing player.
 Only explicit --play invokes playback. Missing clips fail without substitution.
 Reusing the exact audio preserves delivery without running a model. New sentences
 still require synthesis and separate evaluation. The normal CLI is unchanged.
+
+## M5F · Offline voice trials
+
+voice_eval renders two fixed lines with one backend, closes it, then scores the
+24 kHz clips using in-memory 16 kHz conversion and Whisper Small. English
+requires the optional Qwen adapter. No silent substitution occurs. Trials
+write new private previews without changing the selected greetings.
+For subprocess input, a worker owns one communicate call while the caller checks
+the deadline and cancellation. This avoids losing pending writes on Python 3.12.

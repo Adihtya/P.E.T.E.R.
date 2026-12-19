@@ -93,3 +93,9 @@ Use `python3 -B -m peter.greetings professional` for the morning greeting or
 `python3 -B -m peter.greetings friendly` for the welcome back greeting.
 Both commands check the file silently. Add `--play` to play once on the default
 output. The local files under private/voices/greetings are excluded from Git.
+
+## M5F · Multilingual voice evaluation
+
+See the [six private preview trials](docs/evaluation/M5F.md) and TESTING.md.
+This diagnostic leaves the CLI and approved greetings unchanged. English needs
+the Qwen adapter from PR #3. Hindi and Hinglish use the installed Maya2 engine.
