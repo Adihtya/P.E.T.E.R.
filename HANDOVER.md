@@ -1,5 +1,5 @@
-# Handover · M5C tooling verified
+# Handover · M5D preset verified
 
-Read AGENTS.md and SECURITY.md. All 110 tests passed. See README.md and TESTING.md. No voice selected, authorized or enrolled. No recording or playback permission is active. Existing Base and Small are recognition models only.
+Read AGENTS.md and SECURITY.md. Use separate PR branches and leave merging to Aditya. Maya2 Native and Mimi are local. See TESTING.md and PROGRESS.md for the preset check. The normal CLI remains text-only. No recording or playback permission is active.
 
-Resolve voice direction before using a reference. Synthetic voices can skip reference preparation. A real reference needs speaker permission and exact matching text. The checker creates no profile or saved conversion. Next is M5D local synthesis, subject to model, dependency and license review and explicit approval. Do not download weights, install packages, record, play or train without authorization. Preserve NED and unrelated files.
+Next is M5E reference conditioning. The authorized local reference passed preparation. Check speaker encoder requirements and discuss any additional weights before use. Keep references, generated audio, transcripts and embeddings private. Preserve NED and unrelated files.
