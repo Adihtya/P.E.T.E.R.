@@ -190,3 +190,12 @@ The owner chose English only for V1 after reviewing the M5F trials. Hindi and
 Hinglish are deferred. Keep prior results, models and voice samples local.
 M5G will evaluate English delivery, latency and memory use. This documentation
 change leaves runtime behavior unchanged.
+
+## 2026-12-20 · M5G
+
+[18 English generations](docs/evaluation/M5G.md) across six processes.
+Median first PCM over four follow-up replies fell from 1.776 s to 0.316 s
+with limited streaming. Peak footprint was about 4.35 GB. Four benchmark
+tests and six Qwen tests passed. All 142 tests passed in 11.093 s.
+The model-type warning remains. Why does earlier PCM availability help
+only if the player can consume chunks?
