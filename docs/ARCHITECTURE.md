@@ -99,3 +99,13 @@ RMS is the square root of the mean squared sample amplitude. Both peak and RMS d
 ## M5D · English preset diagnostic
 
 Run peter.maya as a separate process so offline Hugging Face settings precede MLX imports. MayaPreset checks both local shards and the tokenizer against pinned sizes and SHA-256 values before loading. The preset accepts only Siddhant and English and rejects reference profiles. VoiceRouter bounds the PCM16 chunks. The engine generates a whole result before splitting, so cancellation can be delayed during inference. The measuring sink discards the clip after reporting levels and time. Offline library settings are not a network sandbox.
+
+## M5E · Qwen comparison
+
+The standalone process sets Hugging Face offline mode before loading MLX.
+VoiceRouter passes an authorized English reference to QwenReference. Both
+weight files must pass size and SHA-256 checks. Qwen receives normalized
+PCM and the transcript in memory. Only the PCM chunk conversion helper is
+shared with peter.maya. No Maya weights are loaded. The sink rejects constant
+or full-scale output and matches the previous previews' peak amplitude of
+4400 before saving. Peak matching does not guarantee equal perceived loudness.

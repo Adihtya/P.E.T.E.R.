@@ -100,3 +100,14 @@ python3 -B -m timeit -n 1 -r 3 -s 'from peter.resample import AudioFrame, refere
 
 Run `python3 -B -m unittest discover -s tests -p test_maya.py` without weights.
 For the approved Mac experiment use Python 3.12 with mlx-audio==0.6.12, [Maya2 Native](https://huggingface.co/maya-research/maya2-native/tree/87a83efdd6551e038246b6b37836a6264713eec3) under private/models/maya2-native including backbone, voices and config files. Cache the Mimi tokenizer `tokenizer-e351c8d8-checkpoint125.safetensors` from kyutai/moshiko-pytorch-bf16 under HF_HOME=$PWD/private/maya-cache. Run `/usr/bin/time -l private/maya-env/bin/python -B -m peter.maya`. Require successful exit and nonconstant audio. Record duration, peak, wall time and maximum resident size. This does not measure speaker similarity.
+
+## M5E · Qwen comparison
+
+Use the M5D Python environment. With approval, provision the JSON, TXT and
+safetensors files from [Qwen3-TTS 0.6B Base BF16](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16/tree/1eccf1cb2519b5a4e8a95b5f0544f3303568164f)
+(Apache 2.0) preserving the speech_tokenizer directory under private/models/qwen3-tts-base.
+Run `python3 -B -m unittest discover -s tests -p test_qwen.py` without weights.
+For a permitted comparison run the README command twice under /usr/bin/time -l.
+Check each preview is ignored by Git, mode 0600, mono PCM16 at 24 kHz. Use
+temporary private 16 kHz copies for Whisper Base and Small. Compare lowercase
+English word sequences to PROMPT without logging the transcript.

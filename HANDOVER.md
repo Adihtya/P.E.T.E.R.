@@ -1,5 +1,8 @@
-# Handover · M5D preset verified
+# Handover · Qwen English comparison
 
-Read AGENTS.md and SECURITY.md. Use separate PR branches and leave merging to Aditya. Maya2 Native and Mimi are local. See TESTING.md and PROGRESS.md for the preset check. The normal CLI remains text-only. No recording or playback permission is active.
-
-Next is M5E reference conditioning. The authorized local reference passed preparation. Check speaker encoder requirements and discuss any additional weights before use. Keep references, generated audio, transcripts and embeddings private. Preserve NED and unrelated files.
+Read AGENTS.md and SECURITY.md. This branch starts from M5D independently
+of the Maya reference PR. Reconcile docs if merging both. Keep all Maya files
+and the shared Python environment. Two private Qwen takes passed recognition.
+Await listener feedback before selecting a backend. Review the Transformers
+warning and memory footprint before integration. No live consent remains.
+Keep references, transcripts, models and previews private. Preserve NED.

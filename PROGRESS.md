@@ -139,3 +139,16 @@ Six focused tests passed in 0.003 s. All 116 tests passed in 10.915 s including 
 Repeat verification passed 6 focused tests in 0.004 s and all 116 tests in 10.208 s. A second process generated 2.560 s at −8.7 dBFS in 8.058 s including verification and loading. Peak footprint was 5,932,127,032 bytes. These two timings do not isolate generation speed.
 
 Why might loading the model for every reply make a conversation slower?
+
+## 2026-12-20 · M5E Qwen comparison
+
+Maya2 previews did not meet the owner's realism goal. Preserved Maya2 and
+tested two English Qwen takes. Six focused tests passed in 0.002 s and 122
+full tests passed in 11.539 s on the independent Qwen branch. Both weight
+hashes matched. Output lengths were 2.480 and 2.160 s. Times including
+verification, loading and writing were 10.290 and 5.265 s. Peak footprints
+were 11.16 and 11.08 GB. Both local Whisper models matched both greetings.
+Transformers warned of a model type mismatch on both loads. Naturalness
+and speaker similarity await listening. No playback or training.
+
+Why can two clips with the same peak level sound different in loudness?
