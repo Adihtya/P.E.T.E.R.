@@ -86,3 +86,10 @@ With the M5D setup and permission for the specific speaker, run
 This uses the local WAV and matching text described above. Each run saves a new
 owner-only preview under private/voices. It persists until removed. No playback
 or enrollment occurs. Omitting both flags runs the preset diagnostic.
+
+## Approved greetings
+
+Use `python3 -B -m peter.greetings professional` for the morning greeting or
+`python3 -B -m peter.greetings friendly` for the welcome back greeting.
+Both commands check the file silently. Add `--play` to play once on the default
+output. The local files under private/voices/greetings are excluded from Git.

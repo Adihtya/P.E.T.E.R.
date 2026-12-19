@@ -109,3 +109,11 @@ It needs no separate speaker encoder and makes no permanent weight changes.
 The router bounds output before level checks and a unique 0600 WAV write.
 The normal assistant has no access to the authorization flag. Offline settings
 apply to the standalone process. File permissions do not encrypt the preview.
+
+## Fixed greetings
+
+peter.greetings maps professional and friendly to same-named private WAVs.
+It validates the file and returns an AudioUtterance for the existing player.
+Only explicit --play invokes playback. Missing clips fail without substitution.
+Reusing the exact audio preserves delivery without running a model. New sentences
+still require synthesis and separate evaluation. The normal CLI is unchanged.

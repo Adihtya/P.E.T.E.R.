@@ -109,3 +109,7 @@ For intelligibility, resample a temporary private copy to 16 kHz and compare
 English Whisper Base and Small words with the fixed greeting, lowercasing and
 ignoring punctuation. Discard the copy. Do not log transcripts. This check cannot
 measure speaker similarity. Audible review requires fresh consent.
+
+Run `python3 -B -m unittest discover -s tests -p test_greetings.py` for temporary
+fixtures and mocked playback. Use the README commands without --play to check
+the two local files silently.
