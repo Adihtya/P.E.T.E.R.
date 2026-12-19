@@ -125,3 +125,9 @@ The original M5A comparison covered eight TTS approaches. M5B supersedes the mul
 13 focused tests passed. All 101 tests passed in 26.490 s with native and both ASR profiles enabled. Silent routing took 3.16 µs per call in the best of five 10,000-call runs. This excludes speech generation, actual model loading and audio I/O. No real reference, TTS weights, live recording or playback. See TESTING.md.
 
 The consumer requests one chunk at a time, so a slower consumer naturally limits production. Why does the whole-clip bridge still delay the first audible sound? Next is M5C reference preparation after speaker choice and consent.
+
+## M5C · Reference tooling
+
+Built an opt-in reference checker with in-memory conversion, source level reporting and authorization checks. Nine focused tests passed in 0.331 s, seven recognition resampling tests passed and all 110 native-enabled tests passed in 11.615 s. The first fixture dropped four samples at 44.1 kHz. Corrected the fixture and covered one sample below the minimum. Five seconds of synthetic audio converted in 197 ms best of three. No real reference used, no speaker selected or enrolled.
+
+Why would sending a voice reference through the 16 kHz recognition path first lose detail that conversion back to 24 kHz cannot restore?

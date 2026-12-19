@@ -87,3 +87,11 @@ Run `python3 -B -m unittest discover -s tests -p test_synthesis.py -v`. The mock
 ```sh
 python3 -B -m timeit -n 10000 -r 5 -s 'from peter.synthesis import VoiceRouter, SilentMock, Speaker, deliver_clip, TurnToken; r=VoiceRouter({"en":SilentMock},deliver_clip(lambda clip,t:None));r.register(Speaker("mock"));s=r.bind("mock","en")' 's("hello",TurnToken())'
 ```
+
+## M5C reference preparation
+
+Run `python3 -B -m unittest discover -s tests -p test_voice_reference.py -v` and repeat with test_resample.py. Fixtures are synthetic temporary files. Time only the 5 s, 48 kHz to 24 kHz conversion with the following command.
+
+```sh
+python3 -B -m timeit -n 1 -r 3 -s 'from peter.resample import AudioFrame, reference_audio, TurnToken; frame=AudioFrame(bytes(range(256))*1875,48000)' 'reference_audio(frame,TurnToken())'
+```

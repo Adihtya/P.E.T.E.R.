@@ -68,3 +68,9 @@ Base remains the default. To check the optional Small weights without recording,
 ## Voice synthesis architecture
 
 M5B adds an optional [voice router](peter/synthesis.py) and silent test backend. No custom speech is generated yet. The normal CLI remains text-only. See [architecture](docs/ARCHITECTURE.md) and the [reviewed candidate comparison](docs/research/M5A-TTS-Comparison.md).
+
+## Optional voice reference check
+
+Skip this step for a preset or original synthetic voice. For an authorized speaker, place a clean 3–10 second single-speaker mono PCM16 WAV and its exact UTF-8 transcript under ignored `private/voices/` with the same stem, such as `sample.wav` and `sample.txt`. Use English (en) or Hindi (hi) and a source rate of 24, 32, 44.1, 48, 88.2 or 96 kHz. Use only a voice you have permission to synthesize.
+
+Run `python3 -B -m peter.voice_reference sample --language en --authorized` only when authorized. The command reports duration and source levels. Full-scale samples can suggest clipping. The checker cannot establish identity, permission, speech quality or transcript accuracy. It leaves the original files in place and discards the converted copy on exit. No enrollment, recording or playback occurs.

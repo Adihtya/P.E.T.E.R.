@@ -16,3 +16,4 @@
 - M4H added optional Devanagari context and paired Hindi and Hinglish evaluation with held-out cases.
 - M4I added checksum-verified optional multilingual Small and a paired CPU comparison. Base remains the default.
 - M5B added optional single-backend voice routing, in-memory profiles, bounded synthesis chunks, cancellation and test-only silent output. Corrected M5A model and licensing assumptions.
+- M5C added a private, opt-in WAV and transcript checker with 24 kHz in-memory reference preparation.
