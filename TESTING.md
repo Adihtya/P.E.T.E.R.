@@ -4,6 +4,16 @@ From the repository root use `python3 -B -m unittest discover -s tests -v`. Add 
 
 Smoke test with `printf 'Hi\nopen Safari\n/quit\n' | python3 -B -m peter`. Expect greeting, fallback and clean exit. Record Python version, input, repetitions and units for benchmarks. Never extrapolate voice latency from terminal timings.
 
+## M6A
+
+Run `python3 -B -m unittest discover -s tests -p test_voice_turn.py`.
+The tests mock recording, recognition, synthesis and playback. For the local
+integration check use the README voice_turn command without --live under
+/usr/bin/time -l. Require both normalized greeting matches and an offline
+render count equal to generated PCM length. The Samantha input fixture uses
+a temporary WAV. The generated reply stays in memory. Live mode requires
+fresh consent and is excluded from automated tests.
+
 ## M2F synthetic measurements on macOS
 
 Run from the project root. The memory command reports process peak RSS in bytes on macOS, including the interpreter. It runs separately from the timing test.

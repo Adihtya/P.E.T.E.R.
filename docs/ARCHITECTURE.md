@@ -1,5 +1,21 @@
 # Architecture
 
+## M6A · Single English voice turn
+
+The standalone voice_turn process configures offline Hugging Face mode and a
+256 MiB MLX free cache limit. Assistant.turn receives either synthetic or
+explicitly authorized microphone audio. LocalRecognizer uses English Base.
+Only a greeting with an optional Peter suffix selects the Boss greeting.
+Other nonempty transcripts select fixed fallback text. Neither route echoes
+the transcript or dispatches actions. VoiceRouter passes the selected reply
+to Qwen and checks the entire waveform before output. Empty recognition,
+cancellation or failure cannot trigger retries.
+
+The silent path uses the native manual renderer and transcribes the generated
+PCM independently. The live path collects separate terminal consent for one
+capture and reply. Playback starts after the whole reply is generated.
+This is a single process per turn with no background listener.
+
 ## Current turn
 
 One owner runs Assistant.turn() synchronously. Inject listen, respond and speak functions. Terminal text bypasses recognition. A supplied AudioUtterance requires an injected SpeechRecognizer. Tests supply a fake recognizer. There is no microphone or real playback.

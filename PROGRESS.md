@@ -1,5 +1,22 @@
 # Progress
 
+## 2026-12-20 · M6A English voice turn
+
+Two synthetic turns passed with Whisper Base, Qwen and silent native rendering.
+Elapsed times were 9.508 and 7.322 s, including preparation, fixture creation,
+model load, rendering and two recognition passes. Replies lasted 0.880 and
+0.960 s. Reported peak footprints were 5.223 and 5.242 GB. Transformers still
+warned about the model type. Seven focused tests passed in 0.005 s. All 145
+tests on this branch passed in 8.883 s. PRs #8 and #9 were separate at test
+time. These times cannot predict live latency.
+
+One separately authorized live turn completed in 10.423 s including capture
+and playback. No transcript or response choice was logged. The cue may have
+arrived late. Recognition correctness and audible delivery remain unconfirmed.
+Permission was single-use and has expired.
+
+Why should the assistant finish recording before playing its reply?
+
 ## 2026-12-18 · Milestone 1 complete
 
 Built a replaceable turn loop and terminal harness to test control flow before selecting audio dependencies. Created README.md, PROGRESS.md, docs/ARCHITECTURE.md, .gitignore, peter/{__init__,__main__,core}.py and tests/test_core.py.
