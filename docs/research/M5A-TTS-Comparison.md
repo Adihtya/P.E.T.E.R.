@@ -6,16 +6,19 @@
 
 ---
 
-## Executive Summary
+## M5B review supersedes the original shortlist
 
-This document compares locally runnable speech synthesis technologies for P.E.T.E.R Milestone 5. All candidates are evaluated against the project constraints: no external APIs, no paid services without approval, no unauthorized voice cloning, Apple Silicon (MPS/MLX) compatibility, offline operation, and support for English, Hindi, and Hinglish.
+Evaluate one multilingual backend first. No TTS model has been installed, measured or approved. The remaining M5A comparison is preliminary desk research. Treat compatibility, performance and license entries as leads requiring artifact-specific verification.
 
-**Top 3 Recommendations for MacBook Air M5 (16GB):**
-1. **MLX-Audio (Kokoro + Qwen3-TTS + Maya2 + Chatterbox)** — Best overall: native MLX, streaming, multilingual incl. Hindi, voice cloning, low memory
-2. **Piper (ONNX)** — Best for pure offline simplicity: MIT engine, 100+ languages incl. Hindi, no PyTorch, but requires fine-tuning for custom voice (no zero-shot)
-3. **F5-TTS (PyTorch + MPS)** — Best flow-matching quality: Hindi model available, streaming, zero-shot cloning, CC-BY-NC license limits commercial use
+1. [Maya2 Native](https://huggingface.co/maya-research/maya2-native) is the first candidate for continuity across English and Hindi. Its publisher lists English plus 11 Indic languages, 24 kHz output, cloning and streaming. Pronunciation of English inside Indic text varies. Neither Hinglish quality nor consistent identity is verified here.
+2. [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) Base is an English reference-cloning alternative. Hindi is absent from its supported languages. CustomVoice selects preset speakers. VoiceDesign creates voices from descriptions.
+3. Evaluate Kokoro only for preset playback. Switching models could change the perceived speaker. No automatic fallback.
 
----
+[MLX-Audio's Maya2 implementation](https://github.com/Neywa-Labs/mlx-audio/blob/main/mlx_audio/tts/models/maya2/README.md) documents streaming and reference conditioning. Before adoption, pin and review the runtime, tokenizer, weights, codec and speaker encoder. Maya2 weights and reference implementation use Apache-2.0. Mimi codec weights use CC BY 4.0. ECAPA-TDNN uses Apache-2.0. Preserve component notices. The publisher notes first-use component downloads. Require a local-only test with network unavailable before declaring offline support.
+
+### Resource correction
+
+The original 1.6 GB combined runtime estimate is withdrawn. The publisher lists about 5.0 GB of BF16 weights for 2.50B parameters. Four bits per parameter would imply 1.25 GB of raw payload alone, assuming complete quantization. Neither number accounts for auxiliary models, cache, activations, allocator overhead or macOS. No particular 4-bit artifact has been verified. Measure actual peak memory, pressure and swap on the target Mac before enabling residency.
 
 ## Detailed Comparison Matrix
 
@@ -27,14 +30,14 @@ This document compares locally runnable speech synthesis technologies for P.E.T.
 | **Model Size** | 14M–2.5B params | 40–150 MB ONNX | 0.5B–1.5B | 0.5B | 0.6B/1.7B | 1.5B+ | 0.5B+converter | 82M |
 | **Languages** | 100+ (varies by model) | 100+ | 14+ incl. Hindi | 23 | 4+ (ZH,EN,JA,KO) | 1100+ | 6 native + cross-lingual | 8 (EN,JA,ZH,FR,ES,IT,PT,HI) |
 | **Hindi Support** | ✅ Maya2, Kokoro, Chatterbox | ✅ hi_IN voices | ✅ F5-TTS Small @ hi | ✅ 23 langs incl. Hindi | ❌ No native Hindi | ✅ | ❌ Not native (cross-lingual only) | ✅ Native |
-| **Hinglish Support** | ✅ Maya2 (Indic+EN) | ⚠️ Script-dependent | ⚠️ Mixed handling | ⚠️ Via multilingual | ❌ | ⚠️ | ⚠️ Cross-lingual | ❌ |
+| **Hinglish Support** | ⚠️ Maya2 mixed speech unverified | ⚠️ Script-dependent | ⚠️ Mixed handling | ⚠️ Via multilingual | ❌ | ⚠️ | ⚠️ Cross-lingual | ❌ |
 | **Voice Cloning** | ✅ Zero-shot (Qwen3, Maya2, Chatterbox, Audio8) | ❌ Requires fine-tuning | ✅ Zero-shot (flow matching) | ✅ Zero-shot + emotion | ✅ Zero-shot (Base model) | ✅ Zero-shot + cross-lingual | ✅ Zero-shot (tone color) | ❌ Preset voices only |
 | **Authorized Samples** | ✅ Reference audio + transcript | ❌ Not supported | ✅ Reference audio | ✅ Reference audio | ✅ Reference audio + transcript | ✅ Reference audio | ✅ Reference audio | ❌ Not supported |
 | **Emotion/Style Control** | ✅ Qwen3 (instruct), Chatterbox (exaggeration), Maya2 | ❌ | ⚠️ Limited (sway, cfg) | ✅ Exaggeration 0–1 | ✅ Instruct parameter | ✅ Temperature, top_k/p | ✅ Style via base speaker | ❌ Speed only |
 | **Streaming** | ✅ Qwen3, Maya2, Voxtral, Phonon, CSM | ✅ Sentence-level | ✅ Chunk generator | ❌ Not in MLX port | ✅ Native streaming | ✅ <200ms latency | ❌ Not documented | ❌ |
 | **Time to First Audio** | ~100–300ms (streaming) | ~200–500ms | ~300–800ms | ~200–400ms | ~150–400ms | <200ms (claimed) | ~500ms–1s | ~100–200ms |
 | **Real-Time Factor** | 0.1–0.5x (MLX) | 0.05–0.2x (ONNX) | 0.3–1.0x (MPS) | 0.2–0.5x | 0.2–0.6x | 0.5–2.0x (CPU) | 0.5–1.5x | 0.05–0.15x |
-| **Licensing** | Apache 2.0 / MIT (per model) | GPL-3.0 engine, voices vary | MIT code, CC-BY-NC models | Apache 2.0 (ResembleAI) | Apache 2.0 (Alibaba) | Coqui Public Model License | MIT (V1+V2) | Apache 2.0 |
+| **Licensing** | Component-specific | GPL-3.0 engine, voices vary | MIT code, CC-BY-NC models | MIT repository, verify port | Apache 2.0 (Alibaba) | Coqui Public Model License | MIT (V1+V2) | Apache 2.0 |
 | **Commercial Use** | ✅ Most models | ⚠️ Voice-dependent | ❌ CC-BY-NC (non-commercial) | ✅ | ✅ | ⚠️ CPML restrictions | ✅ MIT | ✅ |
 | **Offline Operation** | ✅ Fully local | ✅ Fully local | ✅ Fully local | ✅ Fully local | ✅ Fully local | ✅ Fully local | ✅ Fully local | ✅ Fully local |
 | **Maintainability** | ✅ Active, unified CLI/API | ✅ Stable, mature | ✅ Active | ✅ Via mlx-audio | ✅ Via mlx-audio | ⚠️ Coqui sunset risk | ⚠️ Two-repo dep | ✅ Via mlx-audio |
@@ -54,36 +57,14 @@ This document compares locally runnable speech synthesis technologies for P.E.T.
 |-------|------|-------|-----------|---------|---------|---------|
 | **Kokoro** | 82M | ✅ | ❌ | ❌ | ❌ | Apache 2.0 |
 | **Qwen3-TTS** | 0.6B/1.7B | ❌ | ✅ | ✅ | ✅ (instruct) | Apache 2.0 |
-| **Maya2 Native** | 2.5B | ✅ (11 Indic) | ✅ | ✅ | ⚠️ | Custom |
-| **Chatterbox v3** | 0.5B | ✅ (23 langs) | ❌ | ✅ | ✅ (exaggeration) | Apache 2.0 |
+| **Maya2 Native** | 2.5B | ✅ (11 Indic) | ✅ | ✅ | ⚠️ | Apache-2.0 plus component terms |
+| **Chatterbox** | 0.5B | ✅ (23 langs) | ❌ | ✅ | ✅ (exaggeration) | Check port |
 | **Audio8 TTS** | 0.6B | ✅ (23 langs) | ❌ | ✅ | ⚠️ | Apache 2.0 |
 | **Voxtral TTS** | 4B | ✅ | ✅ | ❌ | ⚠️ | Apache 2.0 |
 | **Svara TTS** | 3B | ✅ (19 Indic) | ✅ | ❌ | ✅ (tags) | Apache 2.0 |
 | **rumik-oss** | 3B | ✅ (22 Indic) | ✅ | ❌ | ✅ (tags) | Apache 2.0 |
 | **Phonon** | 4.5M–31M | ❌ | ✅ | ❌ | ❌ | Apache 2.0 |
 | **CSM/MisoTTS** | 1B/8B | ❌ | ✅ | ✅ | ✅ | Apache 2.0 |
-
-**Architecture Fit:**
-- Single `load_model()` call works for all models
-- Streaming via generator pattern: `for chunk in model.generate(stream=True, ...)`
-- Voice cloning: `model.generate(text, ref_audio="ref.wav", ref_text="transcript")`
-- Emotion/style: `model.generate_custom_voice(text, speaker, language, instruct="happy")` (Qwen3) or `exaggeration=0.9` (Chatterbox)
-- Quantized variants (4-bit, 6-bit, 8-bit) fit comfortably in 16GB unified memory
-- MLX-Audio-Swift provides native Swift SDK for future integration
-
-**Resource Estimate (combined with Whisper):**
-| Component | Model | RAM (est.) | Storage |
-|-----------|-------|------------|---------|
-| ASR (Base) | Whisper Base | 388 MB | 148 MB |
-| ASR (Small) | Whisper Small | 857 MB | 488 MB |
-| TTS Primary | Maya2 4-bit | ~1.2 GB | ~1.3 GB |
-| TTS Fallback | Kokoro 4-bit | ~150 MB | ~50 MB |
-| **Total (Base+Maya2)** | | **~1.6 GB** | **~1.5 GB** |
-| **Total (Small+Maya2)** | | **~2.1 GB** | **~1.8 GB** |
-
-**Verdict**: Best architectural fit. Native MLX, streaming, multilingual incl. Hindi, zero-shot cloning with authorized samples, Apache 2.0 licensing, single unified API.
-
----
 
 ### 2. Piper (ONNX) — Recommended Fallback
 
@@ -156,7 +137,7 @@ This document compares locally runnable speech synthesis technologies for P.E.T.
 - 0.5B params, 23 languages including Hindi
 - Fine-grained emotion control via `exaggeration` parameter (0.0–1.0)
 - Zero-shot voice cloning with reference audio
-- Apache 2.0 license (commercial OK)
+- [Upstream repository](https://github.com/resemble-ai/chatterbox) is MIT. Verify conversion terms separately.
 - Native MLX via mlx-audio
 
 **Limitations:**
@@ -173,10 +154,10 @@ This document compares locally runnable speech synthesis technologies for P.E.T.
 **Repository**: `mlx-community/Qwen3-TTS-*` (Alibaba)
 
 **Strengths:**
-- Two variants: Base (0.6B, cloning) and CustomVoice (1.7B, voice design + emotion)
+- Base and CustomVoice each have 0.6B and 1.7B versions. VoiceDesign is 1.7B.
 - Native streaming with `stream=True`, `streaming_interval=0.32` (~4 tokens @ 12.5Hz)
 - Zero-shot cloning: `generate(text, ref_audio, ref_text)`
-- Voice design: `generate_custom_voice(text, speaker, language, instruct="happy")`
+- Preset style control: `generate_custom_voice(text, speaker, language, instruct="happy")`
 - Apache 2.0 license
 - Quantized variants: BF16, 6-bit, 4-bit
 
@@ -248,59 +229,3 @@ This document compares locally runnable speech synthesis technologies for P.E.T.
 **Verdict**: Perfect low-resource fallback for preset-voice scenarios; pair with cloning model.
 
 ---
-
-## Recommendation Summary
-
-### Primary Stack: MLX-Audio Multi-Model
-```
-┌─────────────────────────────────────────────────────────────┐
-│  P.E.T.E.R Speech Synthesis Engine (M5B Architecture)      │
-├─────────────────────────────────────────────────────────────┤
-│  Primary (English + Streaming + Cloning): Qwen3-TTS 1.7B   │
-│  Primary (Hindi/Hinglish + Streaming + Cloning): Maya2 2.5B│
-│  Fallback (Preset voices, ultra-light): Kokoro 82M 4-bit   │
-│  Expressive (Emotion control): Chatterbox v3 0.5B          │
-└─────────────────────────────────────────────────────────────┘
-```
-
-**Combined Resource Profile (with Whisper Base default):**
-- **RAM**: ~1.6 GB (well within 16GB unified memory)
-- **Storage**: ~1.5 GB (well within 512GB SSD)
-- **Models**: 4 quantized MLX models, single `mlx_audio` dependency
-- **Licensing**: All Apache 2.0 / MIT compatible
-- **Streaming**: Native generator API on Qwen3-TTS and Maya2
-- **Cloning**: Zero-shot with authorized reference audio + transcript
-- **Hindi/Hinglish**: Native via Maya2 (11 Indic languages) and Kokoro
-
-### Fallback Stack: Piper (if MLX-Audio fails)
-- ONNX Runtime, 100+ languages, sentence streaming
-- No cloning — requires separate fine-tuning pipeline
-- GPL-3.0 engine license review needed
-
----
-
-## M5A Acceptance Criteria
-
-- [x] Research completed for ≥7 candidate technologies
-- [x] Comparison matrix covers all required criteria
-- [x] Apple Silicon compatibility verified (MLX/MPS/ONNX)
-- [x] Hindi/Hinglish support assessed per candidate
-- [x] Zero-shot voice cloning with authorized samples verified
-- [x] Streaming support documented
-- [x] Licensing analyzed for commercial/non-commercial
-- [x] Resource estimates computed with Whisper Base/Small
-- [x] Top 3 recommendations ranked with rationale
-- [x] No model weights downloaded without approval
-
----
-
-## Next Steps (M5B)
-
-1. Design replaceable `SpeechSynthesizer` protocol/adapter interface
-2. Implement MLX-Audio adapter with multi-model routing (language → model)
-3. Add speaker profile management (authorized reference samples + transcripts)
-4. Implement streaming audio buffer with playback cancellation
-5. Add model loading/unloading with resource management
-6. Integrate with existing turn loop (THINKING → SPEAKING state)
-7. Write synthetic fixture tests (no live audio)
-8. Benchmark latency (time-to-first-audio, RTF) on M5 MacBook Air

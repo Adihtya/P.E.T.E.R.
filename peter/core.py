@@ -15,6 +15,7 @@ class Assistant:
     speak: Callable[[str], None]
     recognizer: SpeechRecognizer | None = None
     report_error: Callable[[str], None] = print
+    stream_reply: Callable[[str, TurnToken], None] | None = None
     _machine: StateMachine = field(default_factory=StateMachine, init=False)
     _token: TurnToken | None = field(default=None, init=False)
 
@@ -49,7 +50,10 @@ class Assistant:
             if reply.should_speak:
                 self._machine.transition(S.SPEAKING)
                 token.checkpoint()
-                self.speak(reply.text)
+                if self.stream_reply is None:
+                    self.speak(reply.text)
+                else:
+                    self.stream_reply(reply.text, token)
                 token.checkpoint()
         return True
 

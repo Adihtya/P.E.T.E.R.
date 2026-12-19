@@ -64,3 +64,7 @@ For experimental Hindi input, add `--language hi --devanagari` to the transcript
 ## Compare local recognition models
 
 Base remains the default. To check the optional Small weights without recording, run `python3 -B -m peter.asr_model --model small`. For an explicit trial, run `python3 -B -m peter.transcribe --model small --language hi --limit 5` and press Enter only when ready. See [paired synthetic results](docs/evaluation/M4I.md). Neither profile authorizes commands.
+
+## Voice synthesis architecture
+
+M5B adds an optional [voice router](peter/synthesis.py) and silent test backend. No custom speech is generated yet. The normal CLI remains text-only. See [architecture](docs/ARCHITECTURE.md) and the [reviewed candidate comparison](docs/research/M5A-TTS-Comparison.md).

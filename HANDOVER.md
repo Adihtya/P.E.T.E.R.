@@ -1,7 +1,7 @@
-# Handover · M5A complete
+# Handover · M5B complete
 
-Read AGENTS.md and SECURITY.md. Base and Small are verified under private/models. See docs/evaluation/M4I.md and TESTING.md. Base remains the default. Small is optional for reviewed transcription. Neither is reliable enough for unattended commands. The normal CLI stays text-only. No live consent remains.
+Read AGENTS.md and SECURITY.md. Base and Small remain local. The default CLI is text-only. M5B has a silent mock and a synthetic test suite. The full 101-test run passed. No TTS backend installed. See docs/ARCHITECTURE.md and docs/research/M5A-TTS-Comparison.md.
 
-M5A research complete: docs/research/M5A-TTS-Comparison.md compares 8 TTS candidates. Top recommendation: MLX-Audio multi-model stack (Qwen3-TTS for English streaming/cloning, Maya2 for Hindi/Hinglish streaming/cloning, Kokoro for preset fallback). All Apache 2.0 / MIT licensed. Combined RAM ~1.6 GB with Whisper Base. No model weights downloaded. Piper (ONNX) and F5-TTS (MPS) documented as fallbacks. XTTS-v2 excluded (no MPS). OpenVoice V2 cross-lingual only for Hindi.
+Next is M5C. Establish speaker authorization and the intended local reference source first. For a Maya2 trial target a clean 3–10 second single-speaker clip, exact transcript and reference language. Prepare mono 24 kHz PCM16 separately from the 16 kHz ASR path. Do not record, play audio, install ML packages, download weights or train without approval. Keep NED independent.
 
-Next is M5B architecture: replaceable SpeechSynthesizer protocol, multi-model routing, speaker profiles, streaming buffer, model lifecycle, integration with turn loop. Keep samples private. Obtain approval before new weights. Keep NED separate and verify each phase push.
+M5D should test one local engine offline before conditioning in M5E. M5F should evaluate perceived identity and pronunciation on matched English, Hindi and mixed-language prompts. M5G should profile streaming, cancellation and memory. M5H should review acceptance with the owner.

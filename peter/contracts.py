@@ -100,6 +100,8 @@ class SpeechRecognizer(Protocol):
 
 
 class SpeechSynthesizer(Protocol):
+    """One configured voice. Output is mono PCM16 in playback order."""
+
     def synthesize(self, text: str) -> Iterator[AudioFrame]: ...
 
 

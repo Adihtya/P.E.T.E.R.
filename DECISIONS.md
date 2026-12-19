@@ -28,3 +28,7 @@ Retain the original defaults. A fixed prompt improved Hindi word edits but degra
 Aditya approved the [Small conversion](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin) at the same revision as Base. Local verification requires 487601967 bytes and SHA-256 1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b. Both files remain under ignored private/models. No redistribution.
 
 Keep Base as the default. Small reduced Hindi and Hinglish word edits but took over five and eight seconds respectively at the median on fresh CPU trials. It tied Base in English. Offer Small explicitly for reviewed transcription. Neither model has command authority.
+
+## M5B · One backend per turn
+
+Prefer a single multilingual voice candidate before splitting English and Hindi across engines. Maya2 Native is a research candidate only. See the [license and resource review](docs/research/M5A-TTS-Comparison.md). No dependency or weight approval is implied. Prioritize a stable speaker across languages, graceful cancellation and no network access. Compare peak RSS and system pressure, cold and warm latency to first chunk, generated duration and real-time factor before enabling model reuse.

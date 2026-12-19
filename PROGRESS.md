@@ -118,4 +118,10 @@ Verified both local checksums. [Paired comparison](docs/evaluation/M4I.md) cover
 
 ## 2026-12-19 · M5A
 
-Researched 8 locally runnable TTS candidates: MLX-Audio suite (Kokoro, Qwen3-TTS, Maya2, Chatterbox, Audio8, Voxtral, Svara, rumik-oss, Phonon, CSM), Piper (ONNX), F5-TTS (MPS), XTTS-v2, OpenVoice V2, Kokoro standalone. Compiled comparison matrix covering naturalness, custom voice creation, authorized voice cloning, English/Hindi/Hinglish pronunciation, emotional expression, speaker consistency, Apple Silicon compatibility, MPS/MLX acceleration, RAM/storage requirements, streaming support, time to first audio, real-time factor, licensing, commercial usage, offline operation, maintainability. Created docs/research/M5A-TTS-Comparison.md. Top recommendation: MLX-Audio multi-model stack (Qwen3-TTS 1.7B CustomVoice for English streaming/cloning, Maya2 2.5B for 11 Indic languages streaming/cloning, Kokoro 82M 4-bit for preset fallback, Chatterbox v3 for emotion). Combined RAM ~1.6 GB with Whisper Base. All Apache 2.0 / MIT licensed. Piper (ONNX) and F5-TTS (MPS/CC-BY-NC) documented as fallbacks. XTTS-v2 excluded (no MPS). OpenVoice V2 cross-lingual only for Hindi. No model weights downloaded. All 88 tests still pass.
+The original M5A comparison covered eight TTS approaches. M5B supersedes the multi-model recommendation, Qwen3 variant descriptions and unmeasured combined memory estimate. See [corrected research](docs/research/M5A-TTS-Comparison.md).
+
+## M5B · Voice architecture complete
+
+13 focused tests passed. All 101 tests passed in 26.490 s with native and both ASR profiles enabled. Silent routing took 3.16 µs per call in the best of five 10,000-call runs. This excludes speech generation, actual model loading and audio I/O. No real reference, TTS weights, live recording or playback. See TESTING.md.
+
+The consumer requests one chunk at a time, so a slower consumer naturally limits production. Why does the whole-clip bridge still delay the first audible sound? Next is M5C reference preparation after speaker choice and consent.

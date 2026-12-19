@@ -79,3 +79,13 @@ The optional devanagari flag supplies a fixed bilingual example to whisper-cli a
 ## M4I model selection
 
 The transcription CLI passes an allowlisted model name through listen_once to LocalRecognizer. Preflight validates the selected local file before capture. Missing or corrupt weights fail without downloading or switching models. Both backends share the CPU command, WAV pipe and cancellation behavior. The comparison runs each model in its own Python worker so child peak memory excludes the other model and voice synthesis.
+
+## M5B synthesis boundary
+
+Assistant.turn → stream_reply(text, token) → bound speaker and language → backend factory → PCM iterator → consumer.
+
+The optional callback runs only in SPEAKING. The original string callback remains the default. VoiceRouter is single-owner. Select en, hi or hinglish explicitly. No automatic language guessing or speaker substitution. A factory receives the speaker, requested language and active token. It must clean up partial loads and translate expected engine failures to AdapterError. The router closes the iterator before closing the backend on completion, cancellation or sink failure. Use one router in the assistant. No persistent model cache.
+
+Text normalization applies NFC and collapses whitespace. The router rejects empty, control-containing or over-1,000-character replies. Model-specific number pronunciation is deferred. The pull iterator lets the consumer set the pace without a background queue. Output must remain mono PCM16 at one rate from 8 to 48 kHz. Limits are one second per chunk, 3,000 chunks and 30 seconds total. The optional deliver_clip bridge buffers at most 2,880,000 bytes of PCM payload before calling the M3 player. Copies and object overhead cost extra. Live incremental playback remains future work.
+
+Consent is a caller attestation, not speaker authentication. Only register an authorized reference from a trusted local workflow. Profiles are in memory. Forgetting removes the router's reference and does not erase other copies. Only cancellation may cross threads. A blocking backend must check the supplied token itself. The silent mock returns two 20 ms blocks with no speech. No model downloads, voice enrollment or live output happen in M5B.
