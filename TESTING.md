@@ -95,3 +95,8 @@ Run `python3 -B -m unittest discover -s tests -p test_voice_reference.py -v` and
 ```sh
 python3 -B -m timeit -n 1 -r 3 -s 'from peter.resample import AudioFrame, reference_audio, TurnToken; frame=AudioFrame(bytes(range(256))*1875,48000)' 'reference_audio(frame,TurnToken())'
 ```
+
+## M5D · Offline Maya2 preset check
+
+Run `python3 -B -m unittest discover -s tests -p test_maya.py` without weights.
+For the approved Mac experiment use Python 3.12 with mlx-audio==0.6.12, [Maya2 Native](https://huggingface.co/maya-research/maya2-native/tree/87a83efdd6551e038246b6b37836a6264713eec3) under private/models/maya2-native including backbone, voices and config files. Cache the Mimi tokenizer `tokenizer-e351c8d8-checkpoint125.safetensors` from kyutai/moshiko-pytorch-bf16 under HF_HOME=$PWD/private/maya-cache. Run `/usr/bin/time -l private/maya-env/bin/python -B -m peter.maya`. Require successful exit and nonconstant audio. Record duration, peak, wall time and maximum resident size. This does not measure speaker similarity.

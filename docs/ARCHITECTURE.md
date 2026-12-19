@@ -95,3 +95,7 @@ Consent is a caller attestation, not speaker authentication. Only register an au
 voice_reference.prepare accepts a file stem, language and explicit caller authorization. It limits file sizes, reads the typed transcript and mono WAV, checks levels, resamples in memory and returns a Reference plus source Levels. No reference is registered. The source is never passed through Whisper. The existing windowed-sinc filter caches coefficients by input rate, phase and target rate. The 24 kHz path has an 11.1 kHz cutoff for downsampling. Recognition retains the 16 kHz target and 7.4 kHz cutoff. Direct 24 kHz input is preserved. The longest prepared PCM payload is 480,000 bytes.
 
 RMS is the square root of the mean squared sample amplitude. Both peak and RMS divide by 32,768 before converting to decibels. Reject constant signals before and after conversion. These checks cannot distinguish speech from noise. Enrollment and real speaker selection remain separate decisions.
+
+## M5D · English preset diagnostic
+
+Run peter.maya as a separate process so offline Hugging Face settings precede MLX imports. MayaPreset checks both local shards and the tokenizer against pinned sizes and SHA-256 values before loading. The preset accepts only Siddhant and English and rejects reference profiles. VoiceRouter bounds the PCM16 chunks. The engine generates a whole result before splitting, so cancellation can be delayed during inference. The measuring sink discards the clip after reporting levels and time. Offline library settings are not a network sandbox.

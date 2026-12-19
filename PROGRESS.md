@@ -131,3 +131,11 @@ The consumer requests one chunk at a time, so a slower consumer naturally limits
 Built an opt-in reference checker with in-memory conversion, source level reporting and authorization checks. Nine focused tests passed in 0.331 s, seven recognition resampling tests passed and all 110 native-enabled tests passed in 11.615 s. The first fixture dropped four samples at 44.1 kHz. Corrected the fixture and covered one sample below the minimum. Five seconds of synthetic audio converted in 197 ms best of three. No real reference used, no speaker selected or enrolled.
 
 Why would sending a voice reference through the 16 kHz recognition path first lose detail that conversion back to 24 kHz cannot restore?
+
+## M5D · Local preset synthesis
+
+Six focused tests passed in 0.003 s. All 116 tests passed in 10.915 s including native and both ASR profiles. Partial weights were rejected. After transfer recovery, both Maya2 shards and the tokenizer passed SHA-256 verification. The first English preset run produced 2.640 s of audio at −9.6 dBFS peak. Verification, loading and synthesis took 40.071 s. macOS reported a peak memory footprint of 5,839,852,344 bytes. No playback or reference conditioning. Speech quality remains untested.
+
+Repeat verification passed 6 focused tests in 0.004 s and all 116 tests in 10.208 s. A second process generated 2.560 s at −8.7 dBFS in 8.058 s including verification and loading. Peak footprint was 5,932,127,032 bytes. These two timings do not isolate generation speed.
+
+Why might loading the model for every reply make a conversation slower?
