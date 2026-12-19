@@ -105,3 +105,5 @@ private/maya-env/bin/python -B -m peter.qwen --reference sample --authorized
 The diagnostic reads the prepared English WAV and transcript, then saves one
 new owner-only WAV under private/voices. It uses the shared MLX environment.
 No playback, enrollment or change to the default assistant occurs.
+
+The default greeting addresses the owner as “Boss”.

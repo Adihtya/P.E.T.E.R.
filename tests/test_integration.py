@@ -75,6 +75,6 @@ class IntegrationTests(TestCase):
         result = subprocess.run([sys.executable, "-B", "-m", "peter"], check=True,
                                 input="नमस्ते\nopen Safari\n/quit\nhi\n",
                                 text=True, capture_output=True, timeout=5)
-        self.assertEqual(result.stdout.count("Hello, Aditya!"), 1)
+        self.assertEqual(result.stdout.count("Hello, Boss!"), 1)
         self.assertIn("only respond to greetings", result.stdout)
         self.assertEqual(result.stderr, "")

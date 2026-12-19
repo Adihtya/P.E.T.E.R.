@@ -127,3 +127,7 @@ PCM and the transcript in memory. Only the PCM chunk conversion helper is
 shared with peter.maya. No Maya weights are loaded. The sink rejects constant
 or full-scale output and matches the previous previews' peak amplitude of
 4400 before saving. Peak matching does not guarantee equal perceived loudness.
+
+## Preferred address
+
+basic_reply uses “Boss” for supported greetings. The address is presentation only and grants no permissions.

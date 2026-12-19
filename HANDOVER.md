@@ -13,3 +13,5 @@ No automatic playback. Evaluate both styles on new sentences before claiming
 general tone control. Keep Maya files and the shared environment intact.
 
 The Qwen adapter is available for English. Check the model-type warning and memory footprint before integration.
+
+Address the owner as “Boss” in both professional and friendly greetings.

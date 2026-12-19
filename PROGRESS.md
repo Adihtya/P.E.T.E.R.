@@ -171,3 +171,7 @@ Transformers warned of a model type mismatch on both loads. Naturalness
 and speaker similarity await listening. No playback or training.
 
 Why can two clips with the same peak level sound different in loudness?
+
+## 2026-12-20 · Preferred address
+
+Changed greetings to “Boss”. The CLI smoke check and 20 focused tests passed. All 121 tests passed in 9.388 s. Both private greeting replacements matched their prompts with Whisper Small. No playback.

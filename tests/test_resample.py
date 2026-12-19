@@ -66,4 +66,4 @@ class ResampleTests(TestCase):
         assistant.turn()
         frames = recognizer.transcribe.call_args.args[0].frames
         self.assertEqual(frames, (AudioFrame(bytes(640)),) * 2)
-        self.assertEqual(replies, ["Hello, Aditya!"])
+        self.assertEqual(replies, ["Hello, Boss!"])
