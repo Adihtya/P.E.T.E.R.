@@ -109,3 +109,7 @@ It needs no separate speaker encoder and makes no permanent weight changes.
 The router bounds output before level checks and a unique 0600 WAV write.
 The normal assistant has no access to the authorization flag. Offline settings
 apply to the standalone process. File permissions do not encrypt the preview.
+
+## Preferred address
+
+basic_reply uses “Boss” for supported greetings. The address is presentation only and grants no permissions.

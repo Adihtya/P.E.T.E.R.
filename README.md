@@ -86,3 +86,5 @@ With the M5D setup and permission for the specific speaker, run
 This uses the local WAV and matching text described above. Each run saves a new
 owner-only preview under private/voices. It persists until removed. No playback
 or enrollment occurs. Omitting both flags runs the preset diagnostic.
+
+The default greeting addresses the owner as “Boss”.

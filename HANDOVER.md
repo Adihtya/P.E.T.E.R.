@@ -6,3 +6,5 @@ greeting. No new speaker encoder, enrollment or playback. No live consent is
 active. Keep all voice material private. See TESTING.md and PROGRESS.md.
 Next is M5F English, Hindi and Hinglish evaluation. Ask before audible review.
 Keep NED separate and preserve unrelated files.
+
+Use “Boss” when addressing the owner in both professional and friendly greetings.

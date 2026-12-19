@@ -150,3 +150,7 @@ normalization. Base returned nine words without an exact match. No listening
 test or speaker similarity assessment. Next is M5F multilingual evaluation.
 
 Why can two voices transcribe to the same words and still sound different?
+
+## 2026-12-20 · Preferred address
+
+Changed greetings to “Boss”. The CLI smoke check and 20 focused tests passed. All 121 tests passed in 9.388 s. Both private greeting replacements matched their prompts with Whisper Small. No playback.
