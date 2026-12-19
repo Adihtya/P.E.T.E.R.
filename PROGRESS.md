@@ -158,3 +158,10 @@ Professional lasts 2.880 s and friendly lasts 3.520 s. Four focused tests
 passed in 0.003 s and 125 full tests passed in 11.403 s. No playback.
 These are delivery references for future speech. Can a fixed recording alone
 control the tone of a new sentence?
+
+## 2026-12-20 · English voice scope
+
+The owner chose English only for V1 after reviewing the M5F trials. Hindi and
+Hinglish are deferred. Keep prior results, models and voice samples local.
+M5G will evaluate English delivery, latency and memory use. This documentation
+change leaves runtime behavior unchanged.

@@ -2,6 +2,12 @@
 
 Aditya Chaudhari's local Mac assistant project. Milestone 2 provides a terminal harness with lifecycle checks, cooperative cancellation and a synthetic audio test path. V1 is still in development.
 
+## Current voice scope
+
+V1 focuses on English conversation. Use a professional, friendly tone and address
+the owner as “Boss”. Qwen3-TTS is the preferred English candidate. The normal
+CLI is still text-only. Hindi and Hinglish remain future goals.
+
 ## Try it
 
 From the project directory with Python 3.14 (tested on 3.14.7), run the following commands. Only the Python standard library is used.

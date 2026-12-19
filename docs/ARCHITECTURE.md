@@ -117,3 +117,10 @@ It validates the file and returns an AudioUtterance for the existing player.
 Only explicit --play invokes playback. Missing clips fail without substitution.
 Reusing the exact audio preserves delivery without running a model. New sentences
 still require synthesis and separate evaluation. The normal CLI is unchanged.
+
+## V1 voice scope
+
+Plan only an English route for the conversational voice loop. Keep the language
+interfaces and standalone diagnostics available for later evaluation. Do not
+automatically change languages, speakers or engines. Retain the approved fixed
+greetings as listening references for professional and friendly delivery.
