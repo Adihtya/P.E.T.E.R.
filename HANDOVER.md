@@ -1,17 +1,11 @@
-# Handover · English voice only for V1
+# Handover · M5G English benchmark
 
-Read AGENTS.md and SECURITY.md. Leave merges to Aditya. No live consent is active.
-Keep NED separate and preserve unrelated files and private assets.
+Read AGENTS.md and SECURITY.md. Leave merging to Aditya. No live consent.
+Keep NED separate, preserve all models and private greetings and defer
+multilingual expansion. English only. Address the owner as “Boss”.
 
-M5F multilingual trials are historical. Defer Hindi, Hinglish and further model
-downloads. Next is M5G English evaluation with Qwen3-TTS. The Qwen adapter and Boss text greeting are included.
-Review the model-type warning and memory footprint before integration.
-See docs/evaluation/M5F.md for the multilingual results.
-Address the owner as “Boss”. Measure first audio latency, repeat generation
-time and peak memory. Review pacing on new English sentences with the owner.
-Ask before audible playback. See TESTING.md and PROGRESS.md.
-
-The owner prefers both Qwen greetings. Preserve professional for planning
-and friendly for returning to work as suggested uses. See README.md.
-No automatic playback. Evaluate both styles on new sentences before claiming
-general tone control. Keep Maya files and the shared environment intact.
+Next is M5H voice acceptance. Review the professional and friendly previews
+with the owner, including pacing and chunk boundaries. Limited streaming
+is a candidate. See docs/evaluation/M5G.md for the warning and measurements.
+First PCM is not audible latency. The CLI is still text-only and the existing
+playback bridge buffers whole clips. Ask before audible playback.

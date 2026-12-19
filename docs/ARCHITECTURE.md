@@ -147,3 +147,12 @@ Plan only an English route for the conversational voice loop. Keep the language
 interfaces and standalone diagnostics available for later evaluation. Do not
 automatically change languages, speakers or engines. Retain the approved fixed
 greetings as listening references for professional and friendly delivery.
+
+## M5G · Bounded English benchmark
+
+QwenReference.synthesize has an optional stream flag. The benchmark owns a
+single model and cancellation token for three sequential prompts. It collects
+up to ten seconds of PCM per prompt and records first-frame and completion
+times separately. The limited profile changes the process-wide MLX cache
+only in the standalone command. No background service or playback is started.
+The whole-clip playback bridge still buffers until generation ends.

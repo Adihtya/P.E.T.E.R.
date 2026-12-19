@@ -118,3 +118,9 @@ The default greeting addresses the owner as “Boss”.
 
 See the [six private preview trials](docs/evaluation/M5F.md) and TESTING.md.
 This diagnostic leaves the CLI and approved greetings unchanged. English uses the included Qwen adapter. Hindi and Hinglish use the installed Maya2 engine.
+
+## M5G · English streaming
+
+The [English benchmark](docs/evaluation/M5G.md) compares whole clips and
+streaming without playback. See TESTING.md for the opt-in command. The CLI
+remains text-only.

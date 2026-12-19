@@ -135,3 +135,13 @@ Maya2 and Whisper Small available, run
 Repeat with hinglish. For en the local Qwen weights are required. Run one language at a time. Each creates two private WAVs.
 Only metrics and random file names are printed by the evaluator. Never log
 reference or recognition text. See docs/evaluation/M5F.md for limitations.
+
+## M5G
+
+Run unittest discovery with test_voice_bench.py and test_qwen.py. With the
+authorized Qwen setup run
+`/usr/bin/time -l private/maya-env/bin/python -B -m peter.voice_bench limited --reference sample --authorized`.
+Repeat in separate processes for whole and stream. Add --save only to keep
+three owner-only previews per process. For the M5G comparison use whole,
+stream, limited with saving, then reverse without saving. Use the M5E Qwen
+recognition check with the three LINES prompts. Do not play automatically.
