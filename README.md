@@ -94,6 +94,20 @@ Use `python3 -B -m peter.greetings professional` for the morning greeting or
 Both commands check the file silently. Add `--play` to play once on the default
 output. The local files under private/voices/greetings are excluded from Git.
 
+## Qwen3-TTS English comparison
+
+After [local setup](TESTING.md), use only with the speaker's permission.
+
+```
+private/maya-env/bin/python -B -m peter.qwen --reference sample --authorized
+```
+
+The diagnostic reads the prepared English WAV and transcript, then saves one
+new owner-only WAV under private/voices. It uses the shared MLX environment.
+No playback, enrollment or change to the default assistant occurs.
+
+The default greeting addresses the owner as “Boss”.
+
 ## M5F · Multilingual voice evaluation
 
 See the [six private preview trials](docs/evaluation/M5F.md) and TESTING.md.

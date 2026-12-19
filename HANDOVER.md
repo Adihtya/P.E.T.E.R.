@@ -12,7 +12,8 @@ and friendly for returning to work as suggested uses. See README.md.
 No automatic playback. Evaluate both styles on new sentences before claiming
 general tone control. Keep Maya files and the shared environment intact.
 
-M5F supersedes the earlier next step. See docs/evaluation/M5F.md. PR #3 supplies
-the optional English adapter. Preserve both Boss greeting files and all models.
-Review the new previews before M5G performance tuning. No consent for live
-playback or recording. No multilingual backend selected.
+The Qwen adapter is available for English. Check the model-type warning and memory footprint before integration.
+
+Address the owner as “Boss” in both professional and friendly greetings.
+
+M5F trials are recorded in docs/evaluation/M5F.md. Keep the Boss greetings intact.
