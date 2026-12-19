@@ -183,3 +183,10 @@ slow pipe timeout. Seven evaluation tests passed in 0.143 s on system Python
 and 0.141 s on Python 3.12. Seven resampling tests passed. All 132 tests passed
 in 11.648 s. Both English lines matched. Hindi and mixed speech need listening
 review. Why might an accurate spoken English word score as an edit in Hinglish?
+
+## 2026-12-20 · English voice scope
+
+The owner chose English only for V1 after reviewing the M5F trials. Hindi and
+Hinglish are deferred. Keep prior results, models and voice samples local.
+M5G will evaluate English delivery, latency and memory use. This documentation
+change leaves runtime behavior unchanged.

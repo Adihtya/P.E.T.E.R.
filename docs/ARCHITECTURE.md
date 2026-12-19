@@ -140,3 +140,10 @@ requires the optional Qwen adapter. No silent substitution occurs. Trials
 write new private previews without changing the selected greetings.
 For subprocess input, a worker owns one communicate call while the caller checks
 the deadline and cancellation. This avoids losing pending writes on Python 3.12.
+
+## V1 voice scope
+
+Plan only an English route for the conversational voice loop. Keep the language
+interfaces and standalone diagnostics available for later evaluation. Do not
+automatically change languages, speakers or engines. Retain the approved fixed
+greetings as listening references for professional and friendly delivery.
