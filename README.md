@@ -8,6 +8,22 @@ V1 focuses on English conversation. Use a professional, friendly tone and addres
 the owner as “Boss”. Qwen3-TTS is the preferred English candidate. The normal
 CLI is still text-only. Hindi and Hinglish remain future goals.
 
+## One English voice turn
+
+With local Whisper Base, Qwen, Samantha and an authorized reference installed,
+run this silent check from the project directory.
+
+```sh
+private/maya-env/bin/python -B -m peter.voice_turn --reference sample --authorized
+```
+
+For one live greeting, append `--live` in an interactive terminal. Check your
+headphones and volume before typing YES. Wait for “Recording” and say “Hello,
+Peter”. Enter finishes early, Ctrl-C cancels. The microphone captures up to
+three seconds. The reply plays once on the default output. No live recordings
+or transcripts are saved. Other phrases receive a fixed fallback. No commands
+are executed. The ordinary text CLI is unchanged.
+
 ## Try it
 
 From the project directory with Python 3.14 (tested on 3.14.7), run the following commands. Only the Python standard library is used.
