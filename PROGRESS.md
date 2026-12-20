@@ -295,3 +295,11 @@ Four focused tests passed in 0.002 s and all 190 tests passed in 11.105 s.
 Verified a terminal follow-up and a silent generated voice answer.
 See docs/evaluation/V1.md. Next measure live capture and first audible reply
 with fresh permission.
+
+## Mac control panel
+
+The first four focused tests passed in 1.849 s. After adding launcher and
+recording marker coverage, all 196 tests passed in 16.064 s with desktop,
+Swift, ASR, Small and rendering enabled. Verified the launcher plist and
+running process after opening it. Tested local streaming and simulated denials.
+Live device use and real panel launches remain untested.

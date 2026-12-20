@@ -257,3 +257,13 @@ print immediately. Voice uses a completed short response and existing Qwen
 playback. Synthetic greeting checks remain deterministic. No tool calls.
 Recent context includes up to four truncated ordinary exchanges. The request
 uses a 4096-token context and a five-minute model keep-alive.
+
+## Mac panel
+
+Tk owns the window. A single worker submits text to Peter and queues chunks
+and approval requests back to the window. Every approval has a separate
+response queue. The worker waits for a decision. Denial ends that request.
+Dictation creates a draft only. A temporary empty marker from the native
+capture helper signals engine startup. Playback sends at most 240 characters
+to the existing voice environment over stdin. The user-local launcher relies
+on absolute paths to Python and the checkout.

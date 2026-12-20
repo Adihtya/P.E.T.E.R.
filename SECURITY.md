@@ -36,3 +36,10 @@ a code suggested by the model. Only use the fresh code in an action prompt
 you initiated. Ordinary questions and recent chat go to that service, so
 avoid secrets. Clear chat resets application history. It cannot wipe service
 caches or terminal scrollback.
+
+Panel approvals are separate modal prompts. Verify the requested effect
+before typing a code. The panel does not grant blanket Mac control. It
+can start its own loopback Ollama service with approval and stops that
+instance on exit. A pre-existing service remains untouched. The launcher
+runs the current checkout, so keep that directory trusted. Dictated drafts
+and preference replies are visible onscreen until cleared.

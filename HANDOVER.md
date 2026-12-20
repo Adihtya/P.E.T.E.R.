@@ -12,3 +12,7 @@ and latency before expanding scope.
 M13 live time requests missed twice. Both permissions are spent. Next use
 the README live command in Terminal with one turn, waiting for Recording
 before speaking. Do not infer live success from synthetic results.
+
+The Mac panel is installed under ~/Applications/P.E.T.E.R.app and uses the
+checkout. Restart it after code changes. Next check dictation into a draft
+and short playback with separate fresh consent. Keep the permission prompts.

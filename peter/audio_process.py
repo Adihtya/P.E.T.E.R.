@@ -1,4 +1,5 @@
 """Bounded subprocess communication for local audio adapters."""
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 from time import monotonic
@@ -8,7 +9,8 @@ from .errors import AdapterError
 
 
 def _run(command: list[str], timeout: float, token: TurnToken,
-         payload: bytes | None = None, *, interactive: bool = False) -> bytes:
+         payload: bytes | None = None, *, interactive: bool = False,
+         poll: Callable[[], None] | None = None) -> bytes:
     token.checkpoint()
     deadline = monotonic() + timeout
     stdin = subprocess.PIPE if payload is not None else subprocess.DEVNULL
@@ -23,6 +25,8 @@ def _run(command: list[str], timeout: float, token: TurnToken,
                 pending = pool.submit(child.communicate, payload) if payload is not None else None
                 while True:
                     token.checkpoint()
+                    if poll:
+                        poll()
                     if monotonic() >= deadline:
                         raise AdapterError("Audio helper timed out.")
                     try:
