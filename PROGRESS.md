@@ -256,3 +256,9 @@ loaded. Greetings, time, date, identity, thanks and repeat use deterministic rul
 
 Three focused tests passed in 0.005 s and 175 full tests in 11.635 s. Tested
 reopening, editing and forgetting synthetic preferences in temporary databases.
+
+## M9 · Confirmed app opening
+
+108 bundles discovered, 107 passed executable validation. Four focused tests
+and all 179 tests passed in 9.565 s full. Swift type-check passed. Unknown or
+ambiguous targets fail closed. No arbitrary command execution.

@@ -229,3 +229,9 @@ enabled for conversation. Speech synthesis is a separate component.
 Preferences uses SQLite with parameter binding and owner-only storage under
 private/. Explicit recall returns one named value. Deletion removes the row,
 without guaranteeing erasure of backups. No database encryption is provided.
+
+M9 resolves installed APPL bundles from /Applications, /System/Applications
+and ~/Applications without descending into bundles. It validates the manifest,
+path and executable metadata again after confirmation. NSWorkspace receives
+a bundle URL and checks the returned running app. The launcher does not verify
+code signing. Ambiguous names and unsafe paths are rejected.

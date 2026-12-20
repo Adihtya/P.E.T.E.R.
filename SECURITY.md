@@ -9,3 +9,9 @@ Report suspected data exposure privately to the owner. Stop affected operations 
 Voice enrollment must be an explicit owner action. Never derive permission from model output, a transcript or a file name. Keep references, transcripts and speaker embeddings out of source control and logs. The M5B authorization flag records caller intent only. Require fresh consent before recording or audible playback. No automatic fallback to another speaker.
 
 The reference checker is for trusted local use. The --authorized flag is an explicit user declaration. It cannot verify legal permission. Keep both files inside private/voices and avoid identifying names even in the file stem. Never expose this flag to ASR or generated commands. Source files persist until the owner removes them. Git ignores do not prevent backup or cloud synchronization.
+
+V1 app launch resolves exact bundle names in standard application folders,
+including Utilities. Inspect the full path before typing the displayed one-time
+code. Folder membership does not establish trust in the software. No documents,
+URLs or extra arguments are accepted. Rechecking file metadata reduces but does
+not eliminate replacement races. A verification failure can occur after launch.
