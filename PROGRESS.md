@@ -262,3 +262,9 @@ reopening, editing and forgetting synthetic preferences in temporary databases.
 108 bundles discovered, 107 passed executable validation. Four focused tests
 and all 179 tests passed in 9.565 s full. Swift type-check passed. Unknown or
 ambiguous targets fail closed. No arbitrary command execution.
+
+## M10 · Shared request handling
+
+Four request tests passed in 0.006 s. All 183 tests passed in 10.120 s.
+Confirmed memory operations stay outside repeat history. Only direct user
+input can propose opening an app.

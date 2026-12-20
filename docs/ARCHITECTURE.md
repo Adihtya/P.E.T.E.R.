@@ -235,3 +235,7 @@ and ~/Applications without descending into bundles. It validates the manifest,
 path and executable metadata again after confirmation. NSWorkspace receives
 a bundle URL and checks the returned running app. The launcher does not verify
 code signing. Ambiguous names and unsafe paths are rejected.
+
+Peter.answer resolves direct application and memory intents before passing other
+text to Conversation. Generated responses and memory contents never re-enter
+the parser. Every disclosure, deletion, save and launch needs a new typed code.
