@@ -10,6 +10,7 @@ from time import perf_counter
 from .asr_eval import synthesize
 from .asr_scores import words
 from .assistant import Peter
+from .local_chat import LocalChat
 from .capture import capture
 from .config import AssistantConfig
 from .contracts import AudioFrame, AudioUtterance
@@ -87,7 +88,7 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
             engine = QwenReference(speaker, language, token)
         return ReplyVoice(engine, token)
 
-    peter = Peter()
+    peter = Peter(generate=LocalChat(voice=True) if live else None)
     input_end = 0.0
 
     def listen() -> AudioUtterance:

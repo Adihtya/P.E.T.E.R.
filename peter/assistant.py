@@ -3,23 +3,26 @@ from collections.abc import Callable
 import re
 
 from . import apps
-from .conversation import Conversation
+from .conversation import Conversation, Generate
 from .errors import AdapterError
 from .memory import Preferences, key_name
 
 
 class Peter:
     def __init__(self, store: Preferences | None = None,
-                 approve: Callable[[str], bool] = apps.confirm):
+                 approve: Callable[[str], bool] = apps.confirm, *,
+                 generate: Generate | None = None):
         self.store = store if store is not None else Preferences()
         self.approve = approve
-        self.chat = Conversation()
+        self.chat = Conversation(generate)
 
     def answer(self, text: str) -> str:
         if len(text) > 1000 or not text.isprintable():
             return "Please use a short, plain request, Boss."
-        line = " ".join(text.split()).rstrip(".!?")
+        line = " ".join(text.split())
         line = re.sub(r"^(?:hey,? )?peter[, ]+|^please ", "", line, flags=re.I)
+        question = line
+        line = line.rstrip(".!?")
         try:
             match = re.fullmatch(r"(?:open|launch) (.+)", line, re.I)
             if match:
@@ -53,4 +56,7 @@ class Peter:
         if line.casefold() == "clear chat":
             self.chat.clear()
             return "Session history cleared, Boss."
-        return self.chat.answer(line)
+        try:
+            return self.chat.answer(question if self.chat.generate else line)
+        except AdapterError:
+            return "Local chat could not finish, Boss. Check Ollama or try a shorter question."

@@ -287,3 +287,11 @@ startup. Manual review and live voice acceptance remain.
 Four conversation tests passed in 0.001 s and 186 full tests in 9.581 s.
 Synthetic time routing improved from 2/4 to 4/4. Both live attempts missed.
 See docs/evaluation/V1.md. Next check user-timed capture in Terminal.
+
+## M14 · Local conversational answers
+
+Added the approved local Gemma 4 E4B through Ollama for text and live voice.
+Four focused tests passed in 0.002 s and all 190 tests passed in 11.105 s.
+Verified a terminal follow-up and a silent generated voice answer.
+See docs/evaluation/V1.md. Next measure live capture and first audible reply
+with fresh permission.
