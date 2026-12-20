@@ -29,6 +29,14 @@ press Enter to end the session. Each reply plays once on the default output. No 
 or transcripts are saved. Other phrases receive a fixed fallback. No commands
 are executed. The ordinary text CLI is unchanged.
 
+## M6C · Optional streaming
+
+Append `--stream` to the English session command to send each generated
+chunk to the player. Without `--live` it renders silently. With `--live` the
+same per-turn YES is required. The player can begin before the reply is
+complete, so a later error may leave a partial spoken reply. Omit `--stream`
+for whole-clip validation before playback. See [measurements](docs/evaluation/M6C.md).
+
 ## Try it
 
 From the project directory with Python 3.14 (tested on 3.14.7), run the following commands. Only the Python standard library is used.

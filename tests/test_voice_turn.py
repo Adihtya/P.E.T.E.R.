@@ -130,3 +130,25 @@ class VoiceTurnTests(TestCase):
         self.backend.close.assert_called_once()
         self.play.assert_called_once()
         self.assertEqual(self.answer.call_count, 2)
+
+    def test_streaming_refusal(self):
+        self.answer.return_value = ""
+        with patch.object(v.stream_player, "compile_player") as compile_player:
+            with self.assertRaises(v.AdapterError):
+                v.run("test", authorized=True, live=True, stream=True)
+            compile_player.assert_not_called()
+        self.capture.assert_not_called()
+
+    def test_streaming_live_consent_per_turn(self):
+        self.answer.side_effect = ["YES", ""]
+        with patch.object(v.stream_player, "compile_player") as compiler, \
+                patch.object(v.stream_player, "render") as render:
+            render.return_value = v.stream_player.Render(2, .1, .2, b"")
+            v.run("test", authorized=True, live=True, stream=True, turns=2)
+            compiler.assert_called_once()
+            render.assert_called_once()
+            self.assertIs(render.call_args.kwargs["live"], True)
+        self.assertEqual(self.answer.call_count, 2)
+        self.capture.assert_called_once()
+        self.play.assert_not_called()
+        self.backend.close.assert_called_once()

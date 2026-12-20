@@ -194,3 +194,26 @@ its model for each transcription.
 A terminal YES permits only one capture and one reply. Refusal, cancellation,
 missing speech or failure stops the session without retries. No transcript
 history is carried over. The ordinary CLI remains text-only.
+
+## M6C · Optional incremental playback
+
+With --stream the router hands frames to stream_player.render instead of
+deliver_clip. Compile the Swift helper once into a temporary directory per
+session. Start a separate helper per reply so cancellation and failure cannot
+carry queued samples into the next turn. No automatic retry or fallback.
+
+Each stdin packet begins with an unsigned little-endian 32-bit byte length.
+Payloads are 24 kHz mono PCM16 up to 15,360 bytes (320 ms). Zero ends the
+reply. Swift returns byte 1 for each scheduled chunk after any offline checks
+and byte 2 after draining. Python polls cancellation during pipe waits and
+requires a clean exit. The helper bounds the reply at 30 seconds and holds
+at most three scheduled buffers. Each live completion returns a semaphore
+permit. Waiting for all permits drains the queue, then the barrier releases
+them before destruction.
+
+Offline mode retains up to 1,024 samples until the next buffer is scheduled,
+then checks each sample within half a PCM16 step. Python retains the input PCM
+only in offline mode to check the words. The live path checks clipping per
+chunk. Earlier output cannot be recalled if a later chunk fails. A late
+producer can still leave gaps. Cancellation cannot interrupt blocking model
+computation immediately. Whole-clip mode remains the default.

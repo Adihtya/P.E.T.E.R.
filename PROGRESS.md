@@ -1,5 +1,13 @@
 # Progress
 
+## M6C · Incremental playback
+
+[Offline and output-only results](docs/evaluation/M6C.md). Eight native and
+transport tests passed in 0.775 s, 14 voice-turn tests in 0.016 s and 168
+full tests in 12.032 s. Fixed an offline boundary mismatch and a live shutdown
+crash. Warm first acknowledgements took 337 and 338 ms after recognition.
+Why could the player run out of audio even with a fast first chunk?
+
 ## M6B · Repeated English voice turns
 
 [Six synthetic turns](docs/evaluation/M6B.md) passed across two sessions.
