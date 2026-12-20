@@ -275,3 +275,9 @@ All 184 tests passed in 9.469 s. Three silent greeting turns verified in
 7.976, 3.694 and 3.204 s. The app list showed 107 eligible entries.
 One approved interactive Calculator request returned a verified running
 bundle at /System/Applications/Calculator.app. No live audio used.
+
+## M12 · English V1 candidate
+
+The cross-session preference test passed in 0.007 s. All 185 tests passed in
+10.804 s. See [acceptance results](docs/evaluation/V1.md) and README.md for
+startup. Manual review and live voice acceptance remain.

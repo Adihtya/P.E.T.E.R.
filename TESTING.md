@@ -186,3 +186,11 @@ the M6B command with --stream. Check all three offline greetings and compare
 the first acknowledgement with completion for each reply. Live mode needs
 fresh consent for every turn. A device completion callback cannot establish
 physical audibility or perceived quality.
+
+## V1 acceptance
+
+Run `python3 -B -m unittest discover -s tests -p test_release.py` to check
+preferences across sessions with temporary storage. Follow the full suite
+with the README silent voice command plus `--turns 3 --stream`. Do not add
+`--live` for automation. List apps with `python3 -B -m peter --apps`.
+Real launches require fresh, app-specific approval. See docs/evaluation/V1.md.

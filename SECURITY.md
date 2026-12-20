@@ -15,3 +15,17 @@ including Utilities. Inspect the full path before typing the displayed one-time
 code. Folder membership does not establish trust in the software. No documents,
 URLs or extra arguments are accepted. Rechecking file metadata reduces but does
 not eliminate replacement races. A verification failure can occur after launch.
+
+## V1 permissions
+
+Each save, recall, deletion or app launch requires a fresh typed code. Review
+the full prompt. Audio consent alone grants none of these permissions. The
+code prevents accidental approval and does not authenticate the operator.
+The owner-only private/preferences.sqlite3 file is unencrypted. Recall can
+speak values aloud. Clear chat does not erase preferences. Use forget for
+each key. Deletion does not remove backups or terminal scrollback.
+
+Only launch trusted apps. Installed apps can have their own startup actions
+and network access. Bundle checks do not establish publisher trust. No files,
+URLs or shell arguments are forwarded. Check the actual outcome before
+retrying if speech or launch verification fails.
