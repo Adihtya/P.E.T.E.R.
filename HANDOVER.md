@@ -1,11 +1,11 @@
-# Handover · M6B English sessions
+# Handover · M6C incremental playback
 
-Read AGENTS.md and SECURITY.md. Leave merging to Aditya. Keep NED separate,
-preserve private files and address the owner as “Boss”. English only.
-No live consent remains. See README.md, TESTING.md and docs/evaluation/M6B.md.
+Read AGENTS.md and SECURITY.md. Leave merges to Aditya. English only, address
+the owner as “Boss”. Preserve all private assets and keep NED separate.
+No live consent remains. Both approved preview plays are spent.
 
-The session holds one Qwen engine for up to ten greeting turns. Recognition
-and native helpers still start per operation. No conversational memory or
-actions. The Transformers model-type warning remains unresolved. Suggested
-M6C work is measuring capture, recognition and playback overhead separately
-and testing a bounded audio queue offline. Ask before live validation.
+See docs/evaluation/M6C.md. --stream is opt-in. Whole clips remain default.
+Next proposed milestone is M6D, measuring recognition startup and streaming
+underruns. Obtain fresh consent before live capture or playback. The saved
+preview test did not exercise live model timing. The Transformers warning
+persists. No new weights, commands or conversation memory.

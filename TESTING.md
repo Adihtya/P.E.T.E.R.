@@ -177,3 +177,12 @@ in separate processes. Do not append --live for automated checks.
 
 Expect three verified greetings. Verify per-turn permission, cleanup, stopping
 and token isolation with mocks. See docs/evaluation/M6B.md for timing boundaries.
+
+## M6C
+
+Run `PETER_TEST_RENDER=1 python3 -B -m unittest discover -s tests -p test_stream_player.py`
+and repeat with test_voice_turn.py. For the authorized synthetic session use
+the M6B command with --stream. Check all three offline greetings and compare
+the first acknowledgement with completion for each reply. Live mode needs
+fresh consent for every turn. A device completion callback cannot establish
+physical audibility or perceived quality.

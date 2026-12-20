@@ -1,6 +1,7 @@
 """Bounded local English voice session. Synthetic input and silent rendering by default."""
 import argparse
 from collections.abc import Iterator
+from contextlib import nullcontext
 from dataclasses import dataclass
 import os
 import sys
@@ -17,6 +18,7 @@ from .playback import play, verify_offline
 from .qwen import QwenReference
 from .recognition import LocalRecognizer
 from .resample import prepare_audio
+from . import stream_player
 from .synthesis import Speaker, TurnToken, VoiceRouter, deliver_clip
 from .voice_reference import ROOT, levels, prepare
 
@@ -65,7 +67,8 @@ def confirm() -> bool:
         "on the default output, or Enter to stop: ") == "YES"
 
 
-def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1) -> None:
+def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
+        stream: bool = False) -> None:
     if type(turns) is not int or not 1 <= turns <= MAX_TURNS:
         raise AdapterError("Invalid turn count.")
     if authorized is not True:
@@ -88,15 +91,38 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1)
             engine = QwenReference(speaker, language, token)
         return ReplyVoice(engine, token)
 
+    input_end = 0.0
+
     def listen() -> AudioUtterance:
-        if not live:
-            return synthesize(FIXTURE, "Samantha")
-        return prepare_audio(capture(3, consent=True, interactive=True))
+        nonlocal input_end
+        before = perf_counter()
+        audio = (prepare_audio(capture(3, consent=True, interactive=True))
+                 if live else synthesize(FIXTURE, "Samantha"))
+        input_end = perf_counter()
+        print(f"Input preparation {input_end-before:.3f} s.")
+        return audio
 
     def respond(text: str) -> str:
+        print(f"Recognition {perf_counter()-input_end:.3f} s.")
         if not live and words(text) != words(FIXTURE):
             raise AdapterError("Synthetic input mismatch.")
         return reply(text)
+
+    def verify_reply(pcm: AudioFrame, token: TurnToken) -> None:
+        heard = recognizer.transcribe(prepare_audio(pcm, token=token))
+        if words(heard.text) != words(basic_reply("hello")):
+            raise AdapterError("Synthetic reply mismatch.")
+        print(f"Offline greeting verified, {len(pcm.samples)/48000:.3f} s audio.")
+
+    def send_chunks(frames: Iterator[AudioFrame], token: TurnToken) -> None:
+        nonlocal completed
+        setup = perf_counter() - ready_start
+        result = stream_player.render(binary, frames, token, live=live)
+        print(f"First player acknowledgement {setup+result.first_ack:.3f} s, "
+              f"complete {setup+result.elapsed:.3f} s.")
+        if not live:
+            verify_reply(AudioFrame(result.pcm, 24000), token)
+        completed = True
 
     def output(clip: AudioUtterance, token: TurnToken) -> None:
         nonlocal completed
@@ -108,40 +134,43 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1)
             count, peak = verify_offline(clip, token)
             if not 0 < peak < 1:
                 raise AdapterError("Offline rendering failed.")
-            heard = recognizer.transcribe(prepare_audio(pcm, token=token))
-            if words(heard.text) != words(basic_reply("hello")):
-                raise AdapterError("Synthetic reply mismatch.")
-            print(f"Offline greeting verified, {count/24000:.3f} s audio.")
+            verify_reply(pcm, token)
         completed = True
 
-    router = VoiceRouter({"en": borrow}, deliver_clip(output))
+    router = VoiceRouter({"en": borrow}, send_chunks if stream else deliver_clip(output))
     router.register(Speaker("local", ref))
     assistant = Assistant(listen, respond, lambda _: None, recognizer,
                           report_error=print, stream_reply=router.bind("local", "en"))
-    try:
-        for index in range(turns):
-            if index and live and not confirm():
-                break
-            if index:
-                start = perf_counter()
-            completed = False
-            assistant.turn()
-            if not completed:
-                raise AdapterError("No reply completed.")
-            print(f"Turn {index+1} completed in {perf_counter()-start:.3f} s.")
-    finally:
-        if engine is not None:
-            engine.close()
+    compiled = perf_counter()
+    with stream_player.compile_player() if stream else nullcontext() as binary:
+        if stream:
+            print(f"Player compilation {perf_counter()-compiled:.3f} s.")
+        try:
+            for index in range(turns):
+                if index and live and not confirm():
+                    break
+                if index:
+                    start = perf_counter()
+                completed = False
+                assistant.turn()
+                if not completed:
+                    raise AdapterError("No reply completed.")
+                print(f"Turn {index+1} completed in {perf_counter()-start:.3f} s.")
+        finally:
+            if engine is not None:
+                engine.close()
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--reference", required=True)
     parser.add_argument("--authorized", required=True, action="store_true")
+    parser.add_argument("--stream", action="store_true", help="Opt in to incremental playback")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--turns", type=int, choices=range(1, MAX_TURNS + 1), default=1)
     args = parser.parse_args(argv)
-    run(args.reference, authorized=args.authorized, live=args.live, turns=args.turns)
+    run(args.reference, authorized=args.authorized, live=args.live, turns=args.turns,
+        stream=args.stream)
 
 
 if __name__ == "__main__":
