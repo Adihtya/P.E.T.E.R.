@@ -225,3 +225,7 @@ interval to the gap estimate. It cannot measure physical device underruns.
 Conversation.answer is a text-only interface with a four-exchange in-memory
 window. Only repeat uses this history in rule mode. No language model is
 enabled for conversation. Speech synthesis is a separate component.
+
+Preferences uses SQLite with parameter binding and owner-only storage under
+private/. Explicit recall returns one named value. Deletion removes the row,
+without guaranteeing erasure of backups. No database encryption is provided.

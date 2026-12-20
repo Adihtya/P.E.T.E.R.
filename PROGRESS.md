@@ -251,3 +251,8 @@ within 847.43, 826.96 and 824.01 ms total. Keep the subprocess for now.
 
 Three focused and 172 full tests passed (9.454 s full). No conversational model
 loaded. Greetings, time, date, identity, thanks and repeat use deterministic rules.
+
+## M8 · Explicit local memory
+
+Three focused tests passed in 0.005 s and 175 full tests in 11.635 s. Tested
+reopening, editing and forgetting synthetic preferences in temporary databases.
