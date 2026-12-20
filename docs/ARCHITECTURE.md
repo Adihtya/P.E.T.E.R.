@@ -217,3 +217,7 @@ only in offline mode to check the words. The live path checks clipping per
 chunk. Earlier output cannot be recalled if a later chunk fails. A late
 producer can still leave gaps. Cancellation cannot interrupt blocking model
 computation immediately. Whole-clip mode remains the default.
+
+M6D estimates starvation by adding each packet duration to a simulated play
+clock starting at first acknowledgement. A late packet adds the uncovered
+interval to the gap estimate. It cannot measure physical device underruns.

@@ -83,3 +83,14 @@ class NativeStreamTests(TestCase):
         result = sp.render(self.binary, iter(frames), sp.TurnToken())
         self.assertEqual(result.samples, 57600)
         self.assertEqual(result.pcm, b"".join(f.samples for f in frames))
+
+class ClockTests(TestCase):
+    def test_buffered_time_offsets_late_packet(self):
+        clock = sp.PlaybackClock()
+        clock.accept(10, .32)
+        clock.accept(10.1, .32)
+        clock.accept(10.6, .32)
+        self.assertEqual(clock.gap, 0)
+        clock.accept(11, .1)
+        clock.accept(11.2, .1)
+        self.assertAlmostEqual(clock.gap, .14)

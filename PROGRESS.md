@@ -239,3 +239,10 @@ with limited streaming. Peak footprint was about 4.35 GB. Four benchmark
 tests and six Qwen tests passed. All 142 tests passed in 11.093 s.
 The model-type warning remains. Why does earlier PCM availability help
 only if the player can consume chunks?
+
+## M6D · Recognition and buffer timing
+
+Three synthetic greeting turns passed with 0.000 s estimated gap per turn.
+Whisper Base CLI separately reported load times of 39.35, 46.65 and 45.66 ms
+within 847.43, 826.96 and 824.01 ms total. Keep the subprocess for now.
+169 tests passed in 10.603 s. No live device test.

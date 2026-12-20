@@ -121,6 +121,7 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
         print(f"First player acknowledgement {setup+result.first_ack:.3f} s, "
               f"complete {setup+result.elapsed:.3f} s.")
         if not live:
+            print(f"Estimated playback gap {result.estimated_gap:.3f} s.")
             verify_reply(AudioFrame(result.pcm, 24000), token)
         completed = True
 
