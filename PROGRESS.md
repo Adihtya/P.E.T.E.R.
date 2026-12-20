@@ -246,3 +246,8 @@ Three synthetic greeting turns passed with 0.000 s estimated gap per turn.
 Whisper Base CLI separately reported load times of 39.35, 46.65 and 45.66 ms
 within 847.43, 826.96 and 824.01 ms total. Keep the subprocess for now.
 169 tests passed in 10.603 s. No live device test.
+
+## M7 · Rule-based conversation
+
+Three focused and 172 full tests passed (9.454 s full). No conversational model
+loaded. Greetings, time, date, identity, thanks and repeat use deterministic rules.

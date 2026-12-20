@@ -221,3 +221,7 @@ computation immediately. Whole-clip mode remains the default.
 M6D estimates starvation by adding each packet duration to a simulated play
 clock starting at first acknowledgement. A late packet adds the uncovered
 interval to the gap estimate. It cannot measure physical device underruns.
+
+Conversation.answer is a text-only interface with a four-exchange in-memory
+window. Only repeat uses this history in rule mode. No language model is
+enabled for conversation. Speech synthesis is a separate component.
