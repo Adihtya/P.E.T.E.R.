@@ -1,5 +1,7 @@
-"""One local English greeting. Synthetic input and silent rendering by default."""
+"""Bounded local English voice session. Synthetic input and silent rendering by default."""
 import argparse
+from collections.abc import Iterator
+from dataclasses import dataclass
 import os
 import sys
 from time import perf_counter
@@ -7,10 +9,11 @@ from time import perf_counter
 from .asr_eval import synthesize
 from .asr_scores import words
 from .capture import capture
+from .config import AssistantConfig
 from .contracts import AudioFrame, AudioUtterance
 from .core import Assistant, basic_reply
 from .errors import AdapterError, OperationCancelled
-from .playback import _render, play
+from .playback import play, verify_offline
 from .qwen import QwenReference
 from .recognition import LocalRecognizer
 from .resample import prepare_audio
@@ -39,12 +42,35 @@ def configure_cache() -> None:
     mx.set_cache_limit(256 * 1024 * 1024)
 
 
-def run(reference: str, *, authorized: bool, live: bool = False) -> None:
+MAX_TURNS = AssistantConfig().max_session_turns
+
+
+@dataclass
+class ReplyVoice:
+    """A single turn borrows the session model without owning its lifetime."""
+    engine: QwenReference
+    token: TurnToken
+
+    def synthesize(self, text: str) -> Iterator[AudioFrame]:
+        return self.engine.synthesize(text, stream=True, token=self.token)
+
+    def close(self) -> None:
+        # VoiceRouter closes the iterator. The session closes the shared engine.
+        pass
+
+
+def confirm() -> bool:
+    return sys.stdin.isatty() and input(
+        "Type YES for one microphone capture (up to 3 seconds) and one audible reply "
+        "on the default output, or Enter to stop: ") == "YES"
+
+
+def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1) -> None:
+    if type(turns) is not int or not 1 <= turns <= MAX_TURNS:
+        raise AdapterError("Invalid turn count.")
     if authorized is not True:
         raise AdapterError("Reference authorization required.")
-    if live and (not sys.stdin.isatty() or input(
-            "Type YES for one microphone capture (up to 3 seconds) and one audible reply "
-            "on the default output: ") != "YES"):
+    if live and not confirm():
         raise AdapterError("Live turn cancelled.")
     os.environ.update(HF_HOME=str(ROOT.parent / "qwen-cache"), HF_HUB_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1")
@@ -52,7 +78,15 @@ def run(reference: str, *, authorized: bool, live: bool = False) -> None:
     ref, _ = prepare(reference, "en", authorized=authorized)
     recognizer = LocalRecognizer("en")
     configure_cache()
-    completed = False
+    engine: QwenReference | None = None
+    ready_start = 0.0
+
+    def borrow(speaker: Speaker, language: str, token: TurnToken) -> ReplyVoice:
+        nonlocal engine, ready_start
+        ready_start = perf_counter()
+        if engine is None:
+            engine = QwenReference(speaker, language, token)
+        return ReplyVoice(engine, token)
 
     def listen() -> AudioUtterance:
         if not live:
@@ -67,26 +101,37 @@ def run(reference: str, *, authorized: bool, live: bool = False) -> None:
     def output(clip: AudioUtterance, token: TurnToken) -> None:
         nonlocal completed
         pcm = check_output(clip)
+        print(f"Reply ready in {perf_counter()-ready_start:.3f} s.")
         if live:
             play(clip, token)
         else:
-            count, peak = _render(clip, token, offline=True).split()
-            if int(count) != len(pcm.samples) // 2 or not 0 < float(peak) < 1:
+            count, peak = verify_offline(clip, token)
+            if not 0 < peak < 1:
                 raise AdapterError("Offline rendering failed.")
             heard = recognizer.transcribe(prepare_audio(pcm, token=token))
             if words(heard.text) != words(basic_reply("hello")):
                 raise AdapterError("Synthetic reply mismatch.")
-            print(f"Offline greeting verified, {int(count)/24000:.3f} s audio.")
+            print(f"Offline greeting verified, {count/24000:.3f} s audio.")
         completed = True
 
-    router = VoiceRouter({"en": QwenReference}, deliver_clip(output))
+    router = VoiceRouter({"en": borrow}, deliver_clip(output))
     router.register(Speaker("local", ref))
     assistant = Assistant(listen, respond, lambda _: None, recognizer,
                           report_error=print, stream_reply=router.bind("local", "en"))
-    assistant.turn()
-    if not completed:
-        raise AdapterError("No reply completed.")
-    print(f"One turn completed in {perf_counter()-start:.3f} s.")
+    try:
+        for index in range(turns):
+            if index and live and not confirm():
+                break
+            if index:
+                start = perf_counter()
+            completed = False
+            assistant.turn()
+            if not completed:
+                raise AdapterError("No reply completed.")
+            print(f"Turn {index+1} completed in {perf_counter()-start:.3f} s.")
+    finally:
+        if engine is not None:
+            engine.close()
 
 
 def main(argv=None):
@@ -94,8 +139,9 @@ def main(argv=None):
     parser.add_argument("--reference", required=True)
     parser.add_argument("--authorized", required=True, action="store_true")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--turns", type=int, choices=range(1, MAX_TURNS + 1), default=1)
     args = parser.parse_args(argv)
-    run(args.reference, authorized=args.authorized, live=args.live)
+    run(args.reference, authorized=args.authorized, live=args.live, turns=args.turns)
 
 
 if __name__ == "__main__":

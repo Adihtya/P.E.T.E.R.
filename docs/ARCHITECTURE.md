@@ -179,3 +179,18 @@ up to ten seconds of PCM per prompt and records first-frame and completion
 times separately. The limited profile changes the process-wide MLX cache
 only in the standalone command. No background service or playback is started.
 The whole-clip playback bridge still buffers until generation ends.
+
+## M6B · Repeated English turns
+
+voice_turn.run reuses one Assistant and one English speaker. The router factory
+loads Qwen on the first reply and lends it to one ReplyVoice at a time. Each
+wrapper passes the current turn token to synthesis. Closing a wrapper leaves
+the shared model intact. A finally block releases model and reference bindings
+when the session stops. The command exits after the configured limit.
+Generation requests 320 ms chunks. The sink still checks the whole waveform
+before playback. The recognizer object is shared, but whisper-cli reloads
+its model for each transcription.
+
+A terminal YES permits only one capture and one reply. Refusal, cancellation,
+missing speech or failure stops the session without retries. No transcript
+history is carried over. The ordinary CLI remains text-only.

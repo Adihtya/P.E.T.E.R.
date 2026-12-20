@@ -49,20 +49,22 @@ class QwenReference:
         self.audio = mx.array(array("h", ref.audio.samples).tolist(), dtype=mx.float32) / 32768
         self.transcript = ref.transcript
 
-    def synthesize(self, text: str, *, stream: bool = False):
+    def synthesize(self, text: str, *, stream: bool = False,
+                   token: TurnToken | None = None):
         if self.model is None:
             raise AdapterError("Qwen backend closed.")
-        self.token.checkpoint()
+        token = token or self.token
+        token.checkpoint()
         with closing(self.model.generate(
             stream=stream, streaming_interval=0.32,
             text=text, lang_code="english", max_tokens=100,
             ref_audio=self.audio, ref_text=self.transcript, verbose=False,
         )) as results:
             for result in results:
-                self.token.checkpoint()
+                token.checkpoint()
                 if result.sample_rate != 24000 or result.audio.ndim != 1:
                     raise AdapterError("Unexpected Qwen audio format.")
-                yield from frames(result.audio.tolist(), self.token)
+                yield from frames(result.audio.tolist(), token)
 
     def close(self):
         self.model = self.audio = self.transcript = None
