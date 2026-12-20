@@ -24,15 +24,15 @@ class VoiceTurnTests(TestCase):
         self.synth.return_value = v.AudioUtterance((self.capture.return_value,))
         self.asr = mock("LocalRecognizer").return_value.transcribe
         self.asr.side_effect = [Transcript("Hello, Peter."), Transcript("Hello, Boss!")]
-        self.backend = mock("QwenReference").return_value
+        self.factory = mock("QwenReference")
+        self.backend = self.factory.return_value
         self.backend.synthesize.return_value = iter([v.AudioFrame(b"\x00\x00\x01\x00", 24000)])
-        self.render = mock("_render")
-        self.render.return_value = b"2 0.00003"
+        self.render = mock("verify_offline")
+        self.render.return_value = (2, 0.00003)
 
     def test_silent_default(self):
         v.main(["--reference", "test", "--authorized"])
         self.render.assert_called_once()
-        self.assertTrue(self.render.call_args.kwargs["offline"])
         self.assertEqual(self.asr.call_count, 2)
         self.capture.assert_not_called()
         self.play.assert_not_called()
@@ -42,7 +42,8 @@ class VoiceTurnTests(TestCase):
     def test_one_confirmed_turn(self):
         v.run("test", authorized=True, live=True)
         self.capture.assert_called_once_with(3, consent=True, interactive=True)
-        self.backend.synthesize.assert_called_once_with("Hello, Boss!")
+        self.assertEqual(self.backend.synthesize.call_args.args, ("Hello, Boss!",))
+        self.assertTrue(self.backend.synthesize.call_args.kwargs["stream"])
         self.play.assert_called_once()
         self.render.assert_not_called()
         self.synth.assert_not_called()
@@ -81,3 +82,51 @@ class VoiceTurnTests(TestCase):
         with self.assertRaises(v.AdapterError):
             v.run("test", authorized=True)
         self.play.assert_not_called()
+
+    def test_reuse_and_fresh_tokens(self):
+        self.backend.synthesize.side_effect = lambda *a, **kw: iter([
+            v.AudioFrame(b"\x00\x00\x01\x00", 24000)])
+        self.asr.side_effect = [Transcript("Hello, Peter."), Transcript("Hello, Boss!")] * 3
+        v.main(["--reference", "test", "--authorized", "--turns", "3"])
+        self.factory.assert_called_once()
+        self.backend.close.assert_called_once()
+        tokens = [call.kwargs["token"] for call in self.backend.synthesize.call_args_list]
+        self.assertEqual(len(set(tokens)), 3)
+        self.assertEqual(self.render.call_count, 3)
+        self.capture.assert_not_called()
+        self.play.assert_not_called()
+
+    def test_stop_before_second_capture(self):
+        self.answer.side_effect = ["YES", ""]
+        v.run("test", authorized=True, live=True, turns=3)
+        self.assertEqual(self.answer.call_count, 2)
+        self.capture.assert_called_once()
+        self.play.assert_called_once()
+        self.backend.close.assert_called_once()
+
+    def test_cancel_second_turn_no_retry(self):
+        self.asr.side_effect = [Transcript("hello"), v.OperationCancelled()]
+        with self.assertRaises(v.AdapterError):
+            v.run("test", authorized=True, live=True, turns=3)
+        self.assertEqual(self.answer.call_count, 2)
+        self.assertEqual(self.capture.call_count, 2)
+        self.play.assert_called_once()
+        self.backend.close.assert_called_once()
+
+    def test_limits_checked_before_consent(self):
+        for count in (0, -1, True, v.MAX_TURNS + 1):
+            with self.assertRaises(v.AdapterError):
+                v.run("test", authorized=True, live=True, turns=count)
+        self.answer.assert_not_called()
+        self.prepare.assert_not_called()
+
+    def test_second_synthesis_failure_releases_engine(self):
+        self.asr.side_effect = [Transcript("hi"), Transcript("hello")]
+        self.backend.synthesize.side_effect = [
+            iter([v.AudioFrame(b"\x00\x00\x01\x00", 24000)]), v.AdapterError("failed")]
+        with self.assertRaises(v.AdapterError):
+            v.run("test", authorized=True, live=True, turns=3)
+        self.factory.assert_called_once()
+        self.backend.close.assert_called_once()
+        self.play.assert_called_once()
+        self.assertEqual(self.answer.call_count, 2)

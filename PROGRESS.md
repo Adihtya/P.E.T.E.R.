@@ -1,5 +1,13 @@
 # Progress
 
+## M6B · Repeated English voice turns
+
+[Six synthetic turns](docs/evaluation/M6B.md) passed across two sessions.
+Qwen stayed loaded. Complete follow-up replies took 0.709–0.914 s to prepare.
+12 session tests passed in 0.012 s, six Qwen tests in 0.002 s, and all 158
+tests passed in 9.201 s. No live use. Why does each turn need a new cancellation
+token even when it uses the same speech model?
+
 ## 2026-12-20 · M6A English voice turn
 
 Two synthetic turns passed with Whisper Base, Qwen and silent native rendering.

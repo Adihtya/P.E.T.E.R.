@@ -1,11 +1,11 @@
-# Handover · M5G English benchmark
+# Handover · M6B English sessions
 
-Read AGENTS.md and SECURITY.md. Leave merging to Aditya. No live consent.
-Keep NED separate, preserve all models and private greetings and defer
-multilingual expansion. English only. Address the owner as “Boss”.
+Read AGENTS.md and SECURITY.md. Leave merging to Aditya. Keep NED separate,
+preserve private files and address the owner as “Boss”. English only.
+No live consent remains. See README.md, TESTING.md and docs/evaluation/M6B.md.
 
-Next is M5H voice acceptance. Review the professional and friendly previews
-with the owner, including pacing and chunk boundaries. Limited streaming
-is a candidate. See docs/evaluation/M5G.md for the warning and measurements.
-First PCM is not audible latency. The CLI is still text-only and the existing
-playback bridge buffers whole clips. Ask before audible playback.
+The session holds one Qwen engine for up to ten greeting turns. Recognition
+and native helpers still start per operation. No conversational memory or
+actions. The Transformers model-type warning remains unresolved. Suggested
+M6C work is measuring capture, recognition and playback overhead separately
+and testing a bounded audio queue offline. Ask before live validation.

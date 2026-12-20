@@ -164,3 +164,16 @@ Repeat in separate processes for whole and stream. Add --save only to keep
 three owner-only previews per process. For the M5G comparison use whole,
 stream, limited with saving, then reverse without saving. Use the M5E Qwen
 recognition check with the three LINES prompts. Do not play automatically.
+
+## M6B
+
+Run `python3 -B -m unittest discover -s tests -p test_voice_turn.py` and repeat
+for test_qwen.py. With the authorized local M6A setup run the following twice
+in separate processes. Do not append --live for automated checks.
+
+```sh
+/usr/bin/time -l private/maya-env/bin/python -B -m peter.voice_turn --reference sample --authorized --turns 3
+```
+
+Expect three verified greetings. Verify per-turn permission, cleanup, stopping
+and token isolation with mocks. See docs/evaluation/M6B.md for timing boundaries.
