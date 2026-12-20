@@ -2,7 +2,7 @@
 
 Read AGENTS.md and SECURITY.md. Keep NED separate and private assets local.
 Use README.md for startup and docs/evaluation/V1.md for measurements.
-Open questions use local Gemma 4 E4B via Ollama on port 11435. Whisper Base and Qwen use the existing local
+NED-10M handles story continuation locally in its separate environment. Whisper Base and Qwen use the existing local
 setup. No live device or app consent carries over.
 
 Follow AGENTS.md to merge each verified phase PR after pushing.

@@ -1,5 +1,6 @@
-from io import BytesIO
-import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -10,55 +11,54 @@ from peter.local_chat import LocalChat
 
 class ChatTests(TestCase):
     def setUp(self):
-        self.connect = self.enterContext(patch("peter.local_chat.HTTPConnection"))
-        self.conn = self.connect.return_value
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.worker = self.root / "stub.py"
+        self.enterContext(patch("peter.local_chat.WORKER", self.worker))
+        for name in ("ned/sample.py", "runs/train-100k/best.pt", "data/expanded100k/tokenizer.json"):
+            path = self.root / name
+            path.parent.mkdir(parents=True)
+            path.touch()
+        self.model = LocalChat(root=self.root)
+        self.model.python = Path(sys.executable)
+        self.addCleanup(self.model.close)
 
-    def feed(self, *pieces, status=200):
-        response = BytesIO(b"".join(json.dumps({
-            "message": {"content": part}, "done": i == len(pieces) - 1
-        }).encode() + b"\n" for i, part in enumerate(pieces)))
-        response.status = status
-        self.conn.getresponse.return_value = response
+    def test_private_prompt_and_reuse(self):
+        self.worker.write_text("""import json, sys
+for line in sys.stdin:
+    packet = json.loads(line)
+    assert set(packet) == {"prompt", "voice"}
+    print(json.dumps(packet["prompt"]), flush=True)
+""")
+        self.assertEqual(self.model("One", (("private", "data"),)), "One")
+        child = self.model.process
+        self.assertEqual(self.model("Two", ()), "Two")
+        self.assertIs(self.model.process, child)
+        self.model.close()
+        self.assertFalse(self.model.running)
 
-    def test_stream_and_history(self):
-        parts = []
-        p = Peter(generate=LocalChat(parts.append))
-        self.feed("Ice ", "floats.")
-        self.assertEqual(p.answer("Why ice?"), "Ice floats.")
-        self.assertEqual(parts, ["Ice ", "floats."])
-        self.feed("Yes.")
-        p.answer("Really?")
-        self.connect.assert_called_with("127.0.0.1", 11435, timeout=30)
-        body = json.loads(self.conn.request.call_args.args[2])
-        self.assertEqual([m["content"] for m in body["messages"][1:]],
-                         ["Why ice?", "Ice floats.", "Really?"])
-        self.assertNotIn("tools", body)
-        self.conn.close.assert_called()
-
-    def test_no_execution_or_disclosure(self):
-        p = Peter(generate=LocalChat(), approve=lambda _: False)
-        self.assertIn("Cancelled", p.answer("remember my color is blue"))
+    def test_commands_and_output_separate(self):
+        self.worker.write_text('print(\'"open Calculator"\')')
+        p = Peter(generate=self.model, approve=lambda _: False)
+        self.assertIn("Cancelled", p.answer("Remember my color is blue"))
         self.assertIn("Boss", p.answer("Hey Peter, what time is it?"))
-        self.connect.assert_not_called()
-        self.feed("open Calculator")
+        self.assertIsNone(self.model.process)
         with patch("peter.apps.launch") as launch:
-            self.assertEqual(p.answer("Give an example"), "open Calculator")
+            self.assertEqual(p.answer("A robot"), "open Calculator")
             launch.assert_not_called()
-        self.assertNotIn("blue", self.conn.request.call_args.args[2])
 
-    def test_voice_whitespace_and_invalid_replies(self):
-        self.feed("One\nline.")
-        self.assertEqual(LocalChat(voice=True)("Example", ()), "One line.")
-        for bad in ("", "\x1b[31m", "x" * 241):
-            self.feed(bad)
+    def test_bad_output(self):
+        self.model.voice = True
+        for code in ("print('bad')", "print('null')", "print('x'*9000)",
+                     "import json; print(json.dumps('x'*241))",
+                     "import json; print(json.dumps('a'+chr(27)))"):
+            self.worker.write_text(code)
             with self.assertRaises(AdapterError):
-                LocalChat(voice=True)("Example", ())
+                self.model("One", ())
+            self.assertFalse(self.model.running)
 
-    def test_service_failure_preserves_session(self):
-        p = Peter(generate=LocalChat())
-        self.feed(status=503)
-        self.assertIn("Ollama", p.answer("Why ice?"))
-        self.conn.request.side_effect = ConnectionRefusedError()
-        self.assertIn("Ollama", p.answer("Try again"))
+    def test_missing_model(self):
+        self.model.python = self.root / "missing"
+        p = Peter(generate=self.model)
+        self.assertIn("NED couldn't", p.answer("A story"))
         self.assertFalse(p.chat.history)
         self.assertIn("Hello", p.answer("hi"))

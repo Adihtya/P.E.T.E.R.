@@ -4,7 +4,6 @@ import sys
 
 from .assistant import Peter
 from .local_chat import LocalChat
-from .contracts import AssistantResponse
 from .core import Assistant
 from .errors import AdapterError, OperationCancelled
 
@@ -28,24 +27,15 @@ def main() -> None:
                 continue
             print(path.stem)
         return
-    chunks: list[str] = []
-
-    def emit(part: str) -> None:
-        chunks.append(part)
-        print(part, end="", flush=True)
-
-    peter = Peter(generate=LocalChat(emit))
-
-    def respond(question: str) -> AssistantResponse:
-        chunks.clear()
-        reply = peter.answer(question)
-        if chunks:
-            print()
-        return AssistantResponse(reply, should_speak=not chunks or "".join(chunks).strip() != reply)
-
-    assistant = Assistant(lambda: input("You> "), respond, print)
-    while assistant.turn():
-        pass
+    model = LocalChat()
+    peter = Peter(generate=model)
+    print("NED-10M • Experimental story continuation. Try: Once upon a time")
+    assistant = Assistant(lambda: input("You> "), peter.answer, print)
+    try:
+        while assistant.turn():
+            pass
+    finally:
+        model.close()
 
 
 if __name__ == "__main__":

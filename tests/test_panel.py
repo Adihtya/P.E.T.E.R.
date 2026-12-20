@@ -36,6 +36,7 @@ class PanelTests(TestCase):
         root = panel.tk.Tk()
         self.addCleanup(root.destroy)
         p = panel.Panel(root)
+        self.addCleanup(p.ned.close)
         p.peter.store = Preferences(Path(self.enterContext(TemporaryDirectory())) / "test.db")
 
         def settle():
@@ -47,10 +48,13 @@ class PanelTests(TestCase):
 
         root.update()
         self.assertGreater(p.listing.size(), 0)
-        p.draft("Explain a triangle in one sentence.")
+        p.draft("Once upon a time")
         p.send()
         settle()
-        self.assertTrue(p.partial)
+        self.assertTrue(p.ned.running)
+        self.assertTrue(p.last)
+        p.toggle()
+        self.assertFalse(p.ned.running)
         self.assertEqual(p.log.get("1.0", "end").count(p.last), 1)
         with patch.object(panel.simpledialog, "askstring", return_value=None), \
                 patch.object(panel, "capture") as mic, patch.object(panel.subprocess, "run") as run:

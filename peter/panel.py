@@ -1,7 +1,4 @@
 """Mac desktop client. All Tk calls run on the main thread."""
-from http.client import HTTPConnection, HTTPException
-import json
-import os
 from pathlib import Path
 from queue import Queue, Empty
 import secrets
@@ -13,7 +10,7 @@ from tkinter import simpledialog, ttk
 from . import apps
 from .assistant import Peter
 from .capture import capture
-from .local_chat import LocalChat, MODEL
+from .local_chat import LocalChat
 from .recognition import LocalRecognizer
 from .resample import prepare_audio
 
@@ -29,19 +26,6 @@ def confirm(root, description: str) -> bool:
         f"{description}\n\nType {code} to allow once. Cancel denies this request.",
         parent=root)
     return entered == code
-
-
-def available() -> bool:
-    conn = HTTPConnection("127.0.0.1", 11435, timeout=1)
-    try:
-        conn.request("GET", "/api/tags")
-        response = conn.getresponse()
-        return response.status == 200 and any(
-            item["name"] == MODEL for item in json.loads(response.read(262144))["models"])
-    except (OSError, ValueError, TypeError, KeyError, HTTPException):
-        return False
-    finally:
-        conn.close()
 
 
 def eligible():
@@ -78,10 +62,10 @@ class Panel:
         self.root = root
         self.events = Queue()
         self.busy = False
-        self.server = None
+        self.ned = LocalChat()
         self.last = ""
         self.names = []
-        self.peter = Peter(approve=self.approve, generate=LocalChat(self.emit))
+        self.peter = Peter(approve=self.approve, generate=self.ned)
         root.title("P.E.T.E.R")
         root.geometry("1000x690")
         root.minsize(860, 600)
@@ -106,8 +90,8 @@ class Panel:
             return widget
 
         label(side, "P.E.T.E.R", 23, MINT)
-        self.model = label(side, "Checking Gemma…")
-        self.service = button(side, "Start local chat", self.toggle, fill="x")
+        self.model = label(side, "Checking NED…")
+        self.service = button(side, "Check NED files", self.toggle, fill="x")
         label(side, "APPLICATIONS")
         self.search = ttk.Entry(side)
         self.search.pack(fill="x", pady=3)
@@ -146,33 +130,20 @@ class Panel:
         self.root.after(30, self.poll)
         self.refresh()
 
+    def model_status(self):
+        status = "Loaded" if self.ned.running else ("On disk" if self.ned.installed else "Missing")
+        self.model.config(text=f"NED-10M   ·   {status}")
+        self.service.config(text="Unload NED" if self.ned.running else "Check NED files")
+
     def refresh(self):
-        if self.server and self.server.poll() is not None:
-            self.server = None
-        self.model.config(text="●  Gemma 4   ·   Ready" if available() else "○  Gemma 4   ·   Offline")
-        self.service.config(text="Stop local chat…" if self.server else "Start / check local chat…")
+        self.model_status()
         self.names = sorted(eligible(), key=str.casefold)
         self.filter()
 
     def toggle(self):
-        if self.busy:
-            return
-        if self.server and self.server.poll() is None:
-            if confirm(self.root, "Stop this panel’s Ollama service? Other local sessions may disconnect."):
-                self.server.terminate()
-                self.server = None
-                self.root.after(700, self.refresh)
-        elif available():
+        if not self.busy:
+            self.ned.close()
             self.refresh()
-            self.status.config(text="Local chat is already running.")
-        elif confirm(self.root, "Start local Ollama on this Mac only, port 11435?"):
-            try:
-                self.server = subprocess.Popen(["/usr/local/bin/ollama", "serve"],
-                    env=dict(os.environ, OLLAMA_HOST="127.0.0.1:11435", OLLAMA_NO_CLOUD="1"),
-                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                self.root.after(1200, self.refresh)
-            except OSError:
-                self.status.config(text="Could not start Ollama.")
 
     def filter(self, event=None):
         self.listing.delete(0, "end")
@@ -202,7 +173,7 @@ class Panel:
         self.log.delete("1.0", "end")
         self.log.config(state="disabled")
         self.append("P.E.T.E.R\n", "head")
-        self.append("Hello, Boss. What would you like to work on?\n\n")
+        self.append("Hello, Boss. NED continues stories. Try “Once upon a time…”\n\n")
 
     def draft(self, text):
         if not self.busy:
@@ -210,9 +181,6 @@ class Panel:
             self.entry.insert(0, text)
             self.entry.focus_set()
             self.entry.selection_range(0, "end")
-
-    def emit(self, part):
-        self.events.put(("chunk", part))
 
     def approve(self, description):
         response = Queue()
@@ -248,9 +216,6 @@ class Panel:
                     response.put(allowed)
                 elif kind == "status":
                     self.status.config(text=value)
-                elif kind == "chunk":
-                    self.partial += value
-                    self.append(value)
                 else:
                     self.busy = False
                     self.entry.config(state="normal")
@@ -276,13 +241,12 @@ class Panel:
         self.append("YOU\n", "head")
         self.append(text + "\n\n")
         self.append("P.E.T.E.R\n", "head")
-        self.partial = ""
         self.last = ""
 
         def finish(reply):
             self.last = reply
-            if self.partial.strip() != reply:
-                self.append(("\n" if self.partial else "") + reply)
+            self.model_status()
+            self.append(reply)
             self.append("\n\n")
         self.work("Working…", lambda: self.peter.answer(text), finish)
 
@@ -308,8 +272,7 @@ class Panel:
         if self.busy:
             self.status.config(text="Wait for the current request to finish before closing.")
             return
-        if self.server and self.server.poll() is None:
-            self.server.terminate()
+        self.ned.close()
         self.root.destroy()
 
 

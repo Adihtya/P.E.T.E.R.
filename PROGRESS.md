@@ -303,3 +303,11 @@ recording marker coverage, all 196 tests passed in 16.064 s with desktop,
 Swift, ASR, Small and rendering enabled. Verified the launcher plist and
 running process after opening it. Tested local streaming and simulated denials.
 Live device use and real panel launches remain untested.
+
+## NED-10M integration
+
+Replaced Gemma and its dedicated Ollama service with an on-demand local
+NED worker across panel, terminal and voice. Four focused tests passed in
+0.101 s. All 196 tests passed in 13.494 s including the real panel. See
+docs/evaluation/V1.md. Next assess story quality separately from instruction
+following. No changes to NED, model downloads or training.

@@ -248,7 +248,7 @@ dispatch. Live YES covers one recording and reply. A separate terminal code
 authorizes each app or preference operation. --apps only enumerates bundles.
 Audio failure after dispatch cannot undo a completed action.
 
-## M14 · Local generation
+## M14 · Local generation (historical, superseded by NED)
 
 Terminal and live voice inject LocalChat into Peter and Conversation. Ordinary
 questions reach the existing generator callback after explicit commands and
@@ -260,10 +260,22 @@ uses a 4096-token context and a five-minute model keep-alive.
 
 ## Mac panel
 
-Tk owns the window. A single worker submits text to Peter and queues chunks
+Tk owns the window. A single worker submits text to Peter and queues results
 and approval requests back to the window. Every approval has a separate
 response queue. The worker waits for a decision. Denial ends that request.
 Dictation creates a draft only. A temporary empty marker from the native
 capture helper signals engine startup. Playback sends at most 240 characters
 to the existing voice environment over stdin. The user-local launcher relies
 on absolute paths to Python and the checkout.
+
+## NED-10M integration
+
+Peter injects LocalChat into Conversation. LocalChat starts ned_worker.py
+with the sibling project's isolated interpreter, loading only on demand.
+One JSON request contains the current prompt and voice flag. The worker
+loads the trusted train-100k checkpoint and verifies the expanded tokenizer.
+It encodes a [1, T] input with T at most 256, samples up to 64 new tokens
+(20 for live voice), and returns one decoded continuation. Reuse keeps
+weights warm. Only repeat uses prior replies. Generated text is display or
+speech data and never re-enters command dispatch. Missing files or invalid
+output produce an error without a fallback model. No training or HTTP.

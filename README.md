@@ -1,6 +1,6 @@
 # P.E.T.E.R
 
-English V1 release candidate for Aditya’s Mac. Open questions use local Gemma 4 E4B.
+English V1 release candidate for Aditya’s Mac. NED-10M generates local English story continuations.
 Whisper Base recognizes speech and Qwen3-TTS speaks with an authorized reference.
 Hindi and Hinglish are deferred. See [acceptance checks](docs/evaluation/V1.md).
 
@@ -11,7 +11,7 @@ the launcher uses the project checkout and installed Python. To create it
 once, run `python3 -B -m peter.install_panel` from the project. For a direct
 launch use `python3 -B -m peter.panel`.
 
-- Start or check local chat, then type a question and press Return.
+- Try “Once upon a time” and press Return. Unload NED releases its worker.
 - Search installed apps by name. Select a result and review the exact path.
 - Memory buttons prepare examples. Edit the draft and send to request a change.
 - Dictate into an empty draft. Wait for Recording now, speak, review, then send.
@@ -21,17 +21,12 @@ launch use `python3 -B -m peter.panel`.
 
 ## Terminal startup
 
-Use the installed Ollama and gemma4:e4b model. If the dedicated service is
-stopped, start it in a separate terminal and leave it running. Ctrl-C stops it.
-
-```sh
-OLLAMA_HOST=127.0.0.1:11435 OLLAMA_NO_CLOUD=1 OLLAMA_CONTEXT_LENGTH=2048 ollama serve
-```
-
-Text streams as generated. Live voice waits for a short answer before synthesis.
-Try “Explain recursion” followed by “Give me an example with folders”.
-The model has no web feed and can make mistakes. Local rules handle the clock,
-greetings and explicit commands even when the service is unavailable.
+The first open-ended prompt starts a CPU worker in `~/ned-lm/.venv`.
+It requires the owner's trusted NED checkout, `runs/train-100k/best.pt`
+and `data/expanded100k` tokenizer. Each prompt stands alone. NED generates
+story fragments and may repeat itself or invent details. It cannot reliably
+answer questions or follow instructions. Responses arrive as a single block.
+The clock, greetings and confirmed commands work independently of NED.
 
 Run `python3 -B -m peter` from the project directory. Try these requests.
 
