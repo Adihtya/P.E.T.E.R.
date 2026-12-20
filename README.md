@@ -4,7 +4,22 @@ English V1 release candidate for Aditya’s Mac. Open questions use local Gemma 
 Whisper Base recognizes speech and Qwen3-TTS speaks with an authorized reference.
 Hindi and Hinglish are deferred. See [acceptance checks](docs/evaluation/V1.md).
 
-## Start here
+## Mac control panel
+
+Open P.E.T.E.R.app in your home Applications folder. On this configured Mac
+the launcher uses the project checkout and installed Python. To create it
+once, run `python3 -B -m peter.install_panel` from the project. For a direct
+launch use `python3 -B -m peter.panel`.
+
+- Start or check local chat, then type a question and press Return.
+- Search installed apps by name. Select a result and review the exact path.
+- Memory buttons prepare examples. Edit the draft and send to request a change.
+- Dictate into an empty draft. Wait for Recording now, speak, review, then send.
+- Speak reply plays one short answer with the authorized sample. Headphones
+  may be active. Each recording and playback needs a new code.
+- Clear chat removes visible messages and session context. Saved preferences remain.
+
+## Terminal startup
 
 Use the installed Ollama and gemma4:e4b model. If the dedicated service is
 stopped, start it in a separate terminal and leave it running. Ctrl-C stops it.

@@ -1,5 +1,6 @@
 """Explicit, one-shot native-rate capture. No audio files or automatic retries."""
 import argparse
+from collections.abc import Callable
 from pathlib import Path
 import sys
 import tempfile
@@ -22,6 +23,7 @@ def _decode(data: bytes, seconds: int, *, variable: bool = False) -> AudioFrame:
 
 
 def capture(seconds: int, *, consent: bool, token: TurnToken | None = None,
+            ready: Callable[[], None] | None = None,
             interactive: bool = False, config: AssistantConfig = AssistantConfig()) -> AudioFrame:
     """Call only after explicit consent. The returned block uses the device rate."""
     if consent is not True:
@@ -30,10 +32,11 @@ def capture(seconds: int, *, consent: bool, token: TurnToken | None = None,
         raise ValueError("Recording duration outside configured limits.")
     if interactive and not sys.stdin.isatty():
         raise AdapterError("Interactive capture requires a terminal.")
-    return _capture(seconds, token or TurnToken(), synthetic=False, interactive=interactive)
+    return _capture(seconds, token or TurnToken(), synthetic=False, interactive=interactive, ready=ready)
 
 
-def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bool = False) -> AudioFrame:
+def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bool = False,
+             ready: Callable[[], None] | None = None) -> AudioFrame:
     if synthetic and seconds not in (1, 2):
         raise ValueError("Synthetic fixtures are one or two seconds long")
     try:
@@ -50,7 +53,17 @@ def _capture(seconds: int, token: TurnToken, *, synthetic: bool, interactive: bo
                 args = ["--pipeline-fixture" if seconds == 2 else "--synthetic"]
             else:
                 args = [mode, str(seconds)]
-            data = _run([binary, *args], seconds + 35, token, interactive=interactive)
+            if ready and not synthetic and not interactive:
+                marker = Path(tmp) / "ready"
+
+                def check():
+                    if marker.exists():
+                        marker.unlink()
+                        ready()
+
+                data = _run([binary, "--panel", str(seconds)], seconds + 35, token, poll=check)
+            else:
+                data = _run([binary, *args], seconds + 35, token, interactive=interactive)
             return _decode(data, seconds, variable=interactive)
     except OSError as exc:
         raise AdapterError("Unable to launch native capture helper.") from exc

@@ -199,3 +199,8 @@ Run `python3 -B -m unittest discover -s tests -p test_local_chat.py` for
 mocked streaming and failure checks. For a separate local integration check
 use the README service and ask the recursion question and folder follow-up.
 Check that text streams once and the second answer uses the first topic.
+
+With local Gemma running on port 11435, set PETER_TEST_PANEL=1 for the
+desktop integration test. Run python3 -B -m unittest discover -s tests
+-p test_panel.py on a Mac desktop. This opens a temporary window, sends
+a synthetic question and simulates denied approvals. No devices required.

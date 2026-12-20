@@ -70,6 +70,12 @@ func record(_ seconds: Int, interactive: Bool) -> Clip? {
         input.removeTap(onBus: 0)
     }
     do { try engine.start() } catch { return nil }
+    if CommandLine.arguments[1] == "--panel" {
+        let marker = URL(fileURLWithPath: CommandLine.arguments[0])
+            .deletingLastPathComponent().appendingPathComponent("ready")
+        do { try Data().write(to: marker, options: .withoutOverwriting) }
+        catch { return nil }
+    }
     let deadline = DispatchTime.now() + .seconds(seconds + 1)
     var stopped = false
     if interactive {
@@ -143,7 +149,7 @@ if args.count == 2 && args[1] == "--synthetic" {
 } else if args.count == 2 && args[1] == "--pipeline-fixture" {
     result = pipelineFixture()
 } else {
-    guard args.count == 3, ["--record", "--talk"].contains(args[1]), let seconds = Int(args[2]),
+    guard args.count == 3, ["--record", "--talk", "--panel"].contains(args[1]), let seconds = Int(args[2]),
           (1...30).contains(seconds) else { exit(2) }
     let interactive = args[1] == "--talk"
     if interactive && isatty(STDIN_FILENO) == 0 { exit(5) }
