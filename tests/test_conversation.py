@@ -26,3 +26,12 @@ class ConversationTests(TestCase):
         c = Conversation()
         c.answer("a" * 1001)
         self.assertFalse(c.history)
+
+    def test_spoken_time_variants(self):
+        c = Conversation(clock=lambda: datetime(2026, 1, 5, 13, 30))
+        for phrase in ("What's the time?", "What’s the time?", "What time is it, Peter?",
+                       "Could you tell me the time please?", "What time is it right now?"):
+            with self.subTest(phrase=phrase):
+                self.assertIn("01:30 PM", c.answer(phrase))
+        for phrase in ("What time is it in Paris?", "What time is it and open Notes?"):
+            self.assertEqual(c.answer(phrase), c.answer("unsupported"))

@@ -281,3 +281,9 @@ bundle at /System/Applications/Calculator.app. No live audio used.
 The cross-session preference test passed in 0.007 s. All 185 tests passed in
 10.804 s. See [acceptance results](docs/evaluation/V1.md) and README.md for
 startup. Manual review and live voice acceptance remain.
+
+## M13 · Time request acceptance
+
+Four conversation tests passed in 0.001 s and 186 full tests in 9.581 s.
+Synthetic time routing improved from 2/4 to 4/4. Both live attempts missed.
+See docs/evaluation/V1.md. Next check user-timed capture in Terminal.
