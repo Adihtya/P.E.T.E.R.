@@ -1,11 +1,10 @@
-# Handover · M6C incremental playback
+# Handover · English V1 release candidate
 
-Read AGENTS.md and SECURITY.md. Leave merges to Aditya. English only, address
-the owner as “Boss”. Preserve all private assets and keep NED separate.
-No live consent remains. Both approved preview plays are spent.
+Read AGENTS.md and SECURITY.md. Keep NED separate and private assets local.
+Use README.md for startup and docs/evaluation/V1.md for measurements.
+Conversation is rule-based. Whisper Base and Qwen use the existing local
+setup. No live device or app consent carries over.
 
-See docs/evaluation/M6C.md. --stream is opt-in. Whole clips remain default.
-Next proposed milestone is M6D, measuring recognition startup and streaming
-underruns. Obtain fresh consent before live capture or playback. The saved
-preview test did not exercise live model timing. The Transformers warning
-persists. No new weights, commands or conversation memory.
+Follow AGENTS.md to merge each verified phase PR after pushing.
+Next, check real voice requests with fresh consent and evaluate recognition
+and latency before expanding scope.

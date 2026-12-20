@@ -76,5 +76,5 @@ class IntegrationTests(TestCase):
                                 input="नमस्ते\nopen Safari\n/quit\nhi\n",
                                 text=True, capture_output=True, timeout=5)
         self.assertEqual(result.stdout.count("Hello, Boss!"), 1)
-        self.assertIn("only respond to greetings", result.stdout)
+        self.assertTrue("Cancelled" in result.stdout or "couldn't verify" in result.stdout)
         self.assertEqual(result.stderr, "")

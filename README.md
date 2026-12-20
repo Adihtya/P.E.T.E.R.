@@ -1,12 +1,27 @@
 # P.E.T.E.R
 
-Aditya Chaudhari's local Mac assistant project. Milestone 2 provides a terminal harness with lifecycle checks, cooperative cancellation and a synthetic audio test path. V1 is still in development.
+English V1 release candidate for Aditya’s Mac. Conversation uses local rules.
+Whisper Base recognizes speech and Qwen3-TTS speaks with an authorized reference.
+Hindi and Hinglish are deferred. See [acceptance checks](docs/evaluation/V1.md).
 
-## Current voice scope
+## Start here
 
-V1 focuses on English conversation. Use a professional, friendly tone and address
-the owner as “Boss”. Qwen3-TTS is the preferred English candidate. The normal
-CLI is still text-only. Hindi and Hinglish remain future goals.
+Run `python3 -B -m peter` from the project directory. Try these requests.
+
+- “Hello Peter”, “What time is it?”, “Repeat that”, “Clear chat”
+- “Remember my favorite color is blue”, “What is my favorite color?”, “Forget my favorite color”
+- “Open Calculator” or “Open Brave”. List eligible names with `python3 -B -m peter --apps`.
+
+Review the exact path or preference in the terminal. Type the displayed code
+once to approve or press Enter to cancel. Use /quit to leave text mode.
+Preferences are unencrypted. Avoid secrets.
+
+For up to five live turns on this configured Mac, use the following command
+only if you have permission to use the sample.
+
+```sh
+private/maya-env/bin/python -B -m peter --voice --reference sample --authorized --turns 5 --seconds 6 --stream --live
+```
 
 ## English voice sessions
 
@@ -18,16 +33,14 @@ private/maya-env/bin/python -B -m peter.voice_turn --reference sample --authoriz
 ```
 
 One turn is the default. Add `--turns 3` for three turns in one process.
-The range is 1–10. Qwen stays loaded until the session ends. There is no
-conversation memory. See the [M6B measurements](docs/evaluation/M6B.md).
+The range is 1–10. Qwen stays loaded until the session ends. The last four ordinary exchanges stay in session memory. See the [M6B measurements](docs/evaluation/M6B.md).
 
 For a live session, append `--live` in an interactive terminal. Check your
 headphones and volume before typing YES. Wait for “Recording” and say “Hello,
 Peter”. Enter finishes early, Ctrl-C cancels. The microphone captures up to
-three seconds per turn. Each turn needs a fresh YES. At the next consent prompt,
+three seconds by default (--seconds accepts 1–10). Each turn needs a fresh YES. At the next consent prompt,
 press Enter to end the session. Each reply plays once on the default output. No live recordings
-or transcripts are saved. Other phrases receive a fixed fallback. No commands
-are executed. The ordinary text CLI is unchanged.
+or transcripts are saved. Voice and text share the same requests and separate action prompts.
 
 ## M6C · Optional streaming
 
@@ -46,7 +59,7 @@ python3 -m unittest discover -s tests -v
 python3 -m peter
 ```
 
-Try Hi, Hello, Namaste or नमस्ते. Type /quit to leave. Other text gets a fixed fallback. The harness has no audio, learned model, persistent memory or computer controls. It makes no network calls and writes no transcripts. Terminal scrollback may retain text.
+Terminal scrollback may retain typed requests and replies.
 
 Keep future recordings, weights and databases under private/. Ignore rules are a precaution, not access control.
 

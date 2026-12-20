@@ -73,9 +73,10 @@ class VoiceTurnTests(TestCase):
         self.play.assert_not_called()
 
     def test_untrusted_text(self):
-        self.assertEqual(v.reply("HEY, Peter!"), "Hello, Boss!")
+        peter = v.Peter()
+        self.assertEqual(peter.answer("HEY, Peter!"), "Hello, Boss!")
         for text in ("Hello Peter, open Calendar", "/quit", "play", "YES"):
-            self.assertEqual(v.reply(text), v.basic_reply("unsupported"))
+            self.assertEqual(peter.answer(text), peter.answer("unsupported"))
 
     def test_bad_reply(self):
         self.asr.side_effect = [Transcript("Hello Peter"), Transcript("different")]
@@ -152,3 +153,15 @@ class VoiceTurnTests(TestCase):
         self.capture.assert_called_once()
         self.play.assert_not_called()
         self.backend.close.assert_called_once()
+
+    def test_spoken_app_needs_separate_permission(self):
+        self.asr.side_effect = [Transcript("Open Calculator.")]
+        self.answer.side_effect = ["YES", "no"]
+        with patch("peter.apps.resolve", return_value="Calculator"), \
+                patch("peter.apps.identity", return_value=(1,)), \
+                patch("peter.apps.subprocess.run") as launch:
+            v.run("test", authorized=True, live=True, seconds=6)
+            self.capture.assert_called_once_with(6, consent=True, interactive=True)
+            self.assertEqual(self.answer.call_count, 2)
+            launch.assert_not_called()
+            self.assertEqual(self.backend.synthesize.call_args.args, ("Cancelled, Boss.",))

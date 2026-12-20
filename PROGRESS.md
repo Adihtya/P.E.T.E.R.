@@ -239,3 +239,45 @@ with limited streaming. Peak footprint was about 4.35 GB. Four benchmark
 tests and six Qwen tests passed. All 142 tests passed in 11.093 s.
 The model-type warning remains. Why does earlier PCM availability help
 only if the player can consume chunks?
+
+## M6D · Recognition and buffer timing
+
+Three synthetic greeting turns passed with 0.000 s estimated gap per turn.
+Whisper Base CLI separately reported load times of 39.35, 46.65 and 45.66 ms
+within 847.43, 826.96 and 824.01 ms total. Keep the subprocess for now.
+169 tests passed in 10.603 s. No live device test.
+
+## M7 · Rule-based conversation
+
+Three focused and 172 full tests passed (9.454 s full). No conversational model
+loaded. Greetings, time, date, identity, thanks and repeat use deterministic rules.
+
+## M8 · Explicit local memory
+
+Three focused tests passed in 0.005 s and 175 full tests in 11.635 s. Tested
+reopening, editing and forgetting synthetic preferences in temporary databases.
+
+## M9 · Confirmed app opening
+
+108 bundles discovered, 107 passed executable validation. Four focused tests
+and all 179 tests passed in 9.565 s full. Swift type-check passed. Unknown or
+ambiguous targets fail closed. No arbitrary command execution.
+
+## M10 · Shared request handling
+
+Four request tests passed in 0.006 s. All 183 tests passed in 10.120 s.
+Confirmed memory operations stay outside repeat history. Only direct user
+input can propose opening an app.
+
+## M11 · Integrated English sessions
+
+All 184 tests passed in 9.469 s. Three silent greeting turns verified in
+7.976, 3.694 and 3.204 s. The app list showed 107 eligible entries.
+One approved interactive Calculator request returned a verified running
+bundle at /System/Applications/Calculator.app. No live audio used.
+
+## M12 · English V1 candidate
+
+The cross-session preference test passed in 0.007 s. All 185 tests passed in
+10.804 s. See [acceptance results](docs/evaluation/V1.md) and README.md for
+startup. Manual review and live voice acceptance remain.

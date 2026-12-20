@@ -22,6 +22,20 @@ class Render:
     first_ack: float
     elapsed: float
     pcm: bytes  # Only retained for the silent verification pass.
+    estimated_gap: float = 0.0
+
+
+@dataclass
+class PlaybackClock:
+    """Estimate starvation assuming immediate playback of the first packet."""
+    end: float | None = None
+    gap: float = 0.0
+
+    def accept(self, at: float, seconds: float) -> None:
+        if self.end is None:
+            self.end = at
+        self.gap += max(0.0, at - self.end)
+        self.end = max(at, self.end) + seconds
 
 
 @contextmanager
@@ -56,6 +70,7 @@ def render(binary: Path, frames: Iterator[AudioFrame], token: TurnToken, *,
     start = monotonic()
     total = 0
     saved = bytearray()
+    clock = PlaybackClock()
     try:
         with subprocess.Popen([str(binary), "--play" if live is True else "--offline"],
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -73,8 +88,10 @@ def render(binary: Path, frames: Iterator[AudioFrame], token: TurnToken, *,
                     if -32768 in samples or 32767 in samples:
                         raise AdapterError("Clipped streaming audio.")
                     exchange(writer, reader, data, token)
+                    at = monotonic()
+                    clock.accept(at, len(data) / 48000)
                     if not total:
-                        first = monotonic() - start
+                        first = at - start
                     total += len(data)
                     if not live:
                         saved.extend(data)
@@ -84,7 +101,7 @@ def render(binary: Path, frames: Iterator[AudioFrame], token: TurnToken, *,
                 if child.wait(timeout=3):
                     raise AdapterError("Streaming player failed.")
                 token.checkpoint()
-                return Render(total // 2, first, monotonic() - start, bytes(saved))
+                return Render(total // 2, first, monotonic() - start, bytes(saved), clock.gap)
             finally:
                 if child.poll() is None:
                     child.kill()

@@ -217,3 +217,33 @@ only in offline mode to check the words. The live path checks clipping per
 chunk. Earlier output cannot be recalled if a later chunk fails. A late
 producer can still leave gaps. Cancellation cannot interrupt blocking model
 computation immediately. Whole-clip mode remains the default.
+
+M6D estimates starvation by adding each packet duration to a simulated play
+clock starting at first acknowledgement. A late packet adds the uncovered
+interval to the gap estimate. It cannot measure physical device underruns.
+
+Conversation.answer is a text-only interface with a four-exchange in-memory
+window. Only repeat uses this history in rule mode. No language model is
+enabled for conversation. Speech synthesis is a separate component.
+
+Preferences uses SQLite with parameter binding and owner-only storage under
+private/. Explicit recall returns one named value. Deletion removes the row,
+without guaranteeing erasure of backups. No database encryption is provided.
+
+M9 resolves installed APPL bundles from /Applications, /System/Applications
+and ~/Applications without descending into bundles. It validates the manifest,
+path and executable metadata again after confirmation. NSWorkspace receives
+a bundle URL and checks the returned running app. The launcher does not verify
+code signing. Ambiguous names and unsafe paths are rejected.
+
+Peter.answer resolves direct application and memory intents before passing other
+text to Conversation. Generated responses and memory contents never re-enter
+the parser. Every disclosure, deletion, save and launch needs a new typed code.
+
+## M11 · Shared terminal and voice entry
+
+The default CLI and --voice each construct one Peter per session. Only direct
+requests reach Peter.answer. Silent voice checks validate the greeting before
+dispatch. Live YES covers one recording and reply. A separate terminal code
+authorizes each app or preference operation. --apps only enumerates bundles.
+Audio failure after dispatch cannot undo a completed action.
