@@ -247,3 +247,13 @@ requests reach Peter.answer. Silent voice checks validate the greeting before
 dispatch. Live YES covers one recording and reply. A separate terminal code
 authorizes each app or preference operation. --apps only enumerates bundles.
 Audio failure after dispatch cannot undo a completed action.
+
+## M14 · Local generation
+
+Terminal and live voice inject LocalChat into Peter and Conversation. Ordinary
+questions reach the existing generator callback after explicit commands and
+local rules. A fixed loopback HTTP connection streams JSON lines. Text chunks
+print immediately. Voice uses a completed short response and existing Qwen
+playback. Synthetic greeting checks remain deterministic. No tool calls.
+Recent context includes up to four truncated ordinary exchanges. The request
+uses a 4096-token context and a five-minute model keep-alive.

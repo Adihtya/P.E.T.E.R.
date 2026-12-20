@@ -29,3 +29,10 @@ Only launch trusted apps. Installed apps can have their own startup actions
 and network access. Bundle checks do not establish publisher trust. No files,
 URLs or shell arguments are forwarded. Check the actual outcome before
 retrying if speech or launch verification fails.
+
+Gemma runs via a trusted local Ollama service on 127.0.0.1:11435. Other local
+processes may access that port. Treat generated text as untrusted. Never type
+a code suggested by the model. Only use the fresh code in an action prompt
+you initiated. Ordinary questions and recent chat go to that service, so
+avoid secrets. Clear chat resets application history. It cannot wipe service
+caches or terminal scrollback.

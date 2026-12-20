@@ -194,3 +194,8 @@ preferences across sessions with temporary storage. Follow the full suite
 with the README silent voice command plus `--turns 3 --stream`. Do not add
 `--live` for automation. List apps with `python3 -B -m peter --apps`.
 Real launches require fresh, app-specific approval. See docs/evaluation/V1.md.
+
+Run `python3 -B -m unittest discover -s tests -p test_local_chat.py` for
+mocked streaming and failure checks. For a separate local integration check
+use the README service and ask the recursion question and folder follow-up.
+Check that text streams once and the second answer uses the first topic.

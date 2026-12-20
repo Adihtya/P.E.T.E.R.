@@ -1,10 +1,22 @@
 # P.E.T.E.R
 
-English V1 release candidate for Aditya’s Mac. Conversation uses local rules.
+English V1 release candidate for Aditya’s Mac. Open questions use local Gemma 4 E4B.
 Whisper Base recognizes speech and Qwen3-TTS speaks with an authorized reference.
 Hindi and Hinglish are deferred. See [acceptance checks](docs/evaluation/V1.md).
 
 ## Start here
+
+Use the installed Ollama and gemma4:e4b model. If the dedicated service is
+stopped, start it in a separate terminal and leave it running. Ctrl-C stops it.
+
+```sh
+OLLAMA_HOST=127.0.0.1:11435 OLLAMA_NO_CLOUD=1 OLLAMA_CONTEXT_LENGTH=2048 ollama serve
+```
+
+Text streams as generated. Live voice waits for a short answer before synthesis.
+Try “Explain recursion” followed by “Give me an example with folders”.
+The model has no web feed and can make mistakes. Local rules handle the clock,
+greetings and explicit commands even when the service is unavailable.
 
 Run `python3 -B -m peter` from the project directory. Try these requests.
 
