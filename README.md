@@ -172,3 +172,10 @@ This diagnostic leaves the CLI and approved greetings unchanged. English uses th
 The [English benchmark](docs/evaluation/M5G.md) compares whole clips and
 streaming without playback. See TESTING.md for the opt-in command. The CLI
 remains text-only.
+
+### Checking local time
+
+Ask “What's the time?” or “What time is it, Peter?” For a user-timed test,
+use the live command above with `--turns 1`. Wait for Recording in Terminal
+before speaking and press Enter when finished. Live time recognition
+remains unverified. See [M13 results](docs/evaluation/V1.md).

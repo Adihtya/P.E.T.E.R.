@@ -9,6 +9,16 @@ History = tuple[tuple[str, str], ...]
 Generate = Callable[[str, History], str]
 
 
+def _asks_time(key: str) -> bool:
+    for suffix in (" please peter", " peter please", " peter", " please"):
+        key = key.removesuffix(suffix)
+    return key in {
+        "time", "what time is it", "what time is it now", "what time is it right now",
+        "what is the time", "what s the time", "whats the time", "tell me the time",
+        "can you tell me the time", "could you tell me the time",
+    }
+
+
 class Conversation:
     def __init__(self, generate: Generate | None = None, clock=datetime.now):
         self.generate = generate
@@ -27,7 +37,7 @@ class Conversation:
             return self.history[-1][1] if self.history else "Nothing to repeat yet, Boss."
         if key in {"hello", "hey", "hi", "hello peter", "hey peter", "hi peter", "namaste", "नमस्ते"}:
             result = "Hello, Boss!"
-        elif key in {"what time is it", "what time is it now", "time", "tell me the time"}:
+        elif _asks_time(key):
             result = self.clock().strftime("It's %I:%M %p, Boss.")
         elif key in {"what day is it", "what is the date", "date", "what day is it today"}:
             result = self.clock().strftime("Today is %A, %B %d, Boss.")
