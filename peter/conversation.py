@@ -25,7 +25,7 @@ class Conversation:
         key = " ".join(words(text))
         if key in {"repeat", "repeat that", "say that again"}:
             return self.history[-1][1] if self.history else "Nothing to repeat yet, Boss."
-        if key in {"hello", "hey", "hi", "hello peter", "hey peter", "hi peter"}:
+        if key in {"hello", "hey", "hi", "hello peter", "hey peter", "hi peter", "namaste", "नमस्ते"}:
             result = "Hello, Boss!"
         elif key in {"what time is it", "what time is it now", "time", "tell me the time"}:
             result = self.clock().strftime("It's %I:%M %p, Boss.")

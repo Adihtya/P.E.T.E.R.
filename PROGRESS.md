@@ -268,3 +268,10 @@ ambiguous targets fail closed. No arbitrary command execution.
 Four request tests passed in 0.006 s. All 183 tests passed in 10.120 s.
 Confirmed memory operations stay outside repeat history. Only direct user
 input can propose opening an app.
+
+## M11 · Integrated English sessions
+
+All 184 tests passed in 9.469 s. Three silent greeting turns verified in
+7.976, 3.694 and 3.204 s. The app list showed 107 eligible entries.
+One approved interactive Calculator request returned a verified running
+bundle at /System/Applications/Calculator.app. No live audio used.

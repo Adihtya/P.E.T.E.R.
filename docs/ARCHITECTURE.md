@@ -239,3 +239,11 @@ code signing. Ambiguous names and unsafe paths are rejected.
 Peter.answer resolves direct application and memory intents before passing other
 text to Conversation. Generated responses and memory contents never re-enter
 the parser. Every disclosure, deletion, save and launch needs a new typed code.
+
+## M11 · Shared terminal and voice entry
+
+The default CLI and --voice each construct one Peter per session. Only direct
+requests reach Peter.answer. Silent voice checks validate the greeting before
+dispatch. Live YES covers one recording and reply. A separate terminal code
+authorizes each app or preference operation. --apps only enumerates bundles.
+Audio failure after dispatch cannot undo a completed action.

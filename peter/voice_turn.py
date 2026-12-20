@@ -9,6 +9,7 @@ from time import perf_counter
 
 from .asr_eval import synthesize
 from .asr_scores import words
+from .assistant import Peter
 from .capture import capture
 from .config import AssistantConfig
 from .contracts import AudioFrame, AudioUtterance
@@ -23,13 +24,6 @@ from .synthesis import Speaker, TurnToken, VoiceRouter, deliver_clip
 from .voice_reference import ROOT, levels, prepare
 
 FIXTURE = "Hello, Peter."
-
-
-def reply(text: str) -> str:
-    tokens = words(text)
-    if tokens and tokens[0] in ("hello", "hi", "hey") and tokens[1:] in ([], ["peter"]):
-        return basic_reply("hello")
-    return basic_reply("unsupported")
 
 
 def check_output(clip: AudioUtterance) -> AudioFrame:
@@ -61,19 +55,21 @@ class ReplyVoice:
         pass
 
 
-def confirm() -> bool:
+def confirm(seconds: int) -> bool:
     return sys.stdin.isatty() and input(
-        "Type YES for one microphone capture (up to 3 seconds) and one audible reply "
+        f"Type YES for one microphone capture (up to {seconds} seconds) and one audible reply "
         "on the default output, or Enter to stop: ") == "YES"
 
 
 def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
-        stream: bool = False) -> None:
+        stream: bool = False, seconds: int = 3) -> None:
+    if type(seconds) is not int or not 1 <= seconds <= 10:
+        raise AdapterError("Invalid recording limit.")
     if type(turns) is not int or not 1 <= turns <= MAX_TURNS:
         raise AdapterError("Invalid turn count.")
     if authorized is not True:
         raise AdapterError("Reference authorization required.")
-    if live and not confirm():
+    if live and not confirm(seconds):
         raise AdapterError("Live turn cancelled.")
     os.environ.update(HF_HOME=str(ROOT.parent / "qwen-cache"), HF_HUB_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1")
@@ -91,12 +87,13 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
             engine = QwenReference(speaker, language, token)
         return ReplyVoice(engine, token)
 
+    peter = Peter()
     input_end = 0.0
 
     def listen() -> AudioUtterance:
         nonlocal input_end
         before = perf_counter()
-        audio = (prepare_audio(capture(3, consent=True, interactive=True))
+        audio = (prepare_audio(capture(seconds, consent=True, interactive=True))
                  if live else synthesize(FIXTURE, "Samantha"))
         input_end = perf_counter()
         print(f"Input preparation {input_end-before:.3f} s.")
@@ -106,7 +103,7 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
         print(f"Recognition {perf_counter()-input_end:.3f} s.")
         if not live and words(text) != words(FIXTURE):
             raise AdapterError("Synthetic input mismatch.")
-        return reply(text)
+        return peter.answer(text)
 
     def verify_reply(pcm: AudioFrame, token: TurnToken) -> None:
         heard = recognizer.transcribe(prepare_audio(pcm, token=token))
@@ -148,7 +145,7 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
             print(f"Player compilation {perf_counter()-compiled:.3f} s.")
         try:
             for index in range(turns):
-                if index and live and not confirm():
+                if index and live and not confirm(seconds):
                     break
                 if index:
                     start = perf_counter()
@@ -169,9 +166,10 @@ def main(argv=None):
     parser.add_argument("--stream", action="store_true", help="Opt in to incremental playback")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--turns", type=int, choices=range(1, MAX_TURNS + 1), default=1)
+    parser.add_argument("--seconds", type=int, choices=range(1, 11), default=3)
     args = parser.parse_args(argv)
     run(args.reference, authorized=args.authorized, live=args.live, turns=args.turns,
-        stream=args.stream)
+        stream=args.stream, seconds=args.seconds)
 
 
 if __name__ == "__main__":
