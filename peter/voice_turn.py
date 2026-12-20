@@ -88,7 +88,8 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
             engine = QwenReference(speaker, language, token)
         return ReplyVoice(engine, token)
 
-    peter = Peter(generate=LocalChat(voice=True) if live else None)
+    model = LocalChat(voice=True) if live else None
+    peter = Peter(generate=model)
     input_end = 0.0
 
     def listen() -> AudioUtterance:
@@ -156,6 +157,8 @@ def run(reference: str, *, authorized: bool, live: bool = False, turns: int = 1,
                     raise AdapterError("No reply completed.")
                 print(f"Turn {index+1} completed in {perf_counter()-start:.3f} s.")
         finally:
+            if model is not None:
+                model.close()
             if engine is not None:
                 engine.close()
 

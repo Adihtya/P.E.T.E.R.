@@ -59,4 +59,4 @@ class Peter:
         try:
             return self.chat.answer(question if self.chat.generate else line)
         except AdapterError:
-            return "Local chat could not finish, Boss. Check Ollama or try a shorter question."
+            return "NED couldn't continue that, Boss. Check the local model or try another prompt."
